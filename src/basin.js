@@ -1,6 +1,7 @@
+import {emptyPiece} from './placeholder.js'
 import * as T from 'three'
 import {binary} from './asset.js'
-import {bridges,ranges} from './route.js'
+import {bridges,ranges,SET_PIECES} from './route.js'
 import {common,skyFunctions} from './light.js'
 
 const vertex=/*glsl*/`
@@ -251,6 +252,8 @@ async function chart(name){
 }
 
 export async function loadBasin(u){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('basin')
   const [lake,cape]=await Promise.all([chart('lago'),chart('promontorio')])
   return new Basin(lake,u,cape)
 }

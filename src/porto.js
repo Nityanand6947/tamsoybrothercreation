@@ -1,3 +1,5 @@
+import {emptyPiece} from './placeholder.js'
+import {SET_PIECES} from './route.js'
 // Porto di Khopoli. The island, bridge and fleet share one indexed draw.
 // See art/porto.py for the waterline survey and named, editable boats.
 import * as T from 'three'
@@ -133,6 +135,8 @@ function readPort(data){
 }
 
 export async function loadPorto(u){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('porto')
   const res=await binary('./models/porto.bin')
   if(!res.ok)throw Error('Could not read the Khopoli boatyard')
   const {geometry,east,north,angle}=readPort(await res.arrayBuffer())

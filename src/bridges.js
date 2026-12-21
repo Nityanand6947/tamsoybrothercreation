@@ -1,3 +1,4 @@
+import {emptyPiece} from './placeholder.js'
 // I ponti del Bhor Sandhya. All eleven spans are authored against the same
 // elevation, heading and bank survey as the drive. See art/Viaducts.blend.
 import * as T from 'three'
@@ -323,6 +324,12 @@ export function readSurvey(buffer,material){
 }
 
 export async function loadBridges(u,images){
+  // The viaducts are pre-surveyed against a specific road -- each span's
+  // deck, piers and bank were exported from art/Viaducts.blend for exact
+  // arc-length positions. They cannot be carried onto a different road, so
+  // while `bridges` is empty there is nothing to place. OSM carries
+  // bridge=yes on the real ways; rebuilding these from it is the next job.
+  if(!bridges.length)return emptyPiece('bridges')
   const [buffer,atlas]=await Promise.all([
     binary('./models/bridges.bin').then(async response=>{
       if(!response.ok)throw Error('Bridge geometry unavailable')

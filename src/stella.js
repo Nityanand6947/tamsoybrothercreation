@@ -1,9 +1,10 @@
+import {emptyPiece} from './placeholder.js'
 // Korlai Dipstambh • final approach, lookout and rotating Fresnel lantern.
 // The meshes and hand-drawn atlas are built by art/stella.py in Blender.
 import * as T from 'three'
 import {binary} from './asset.js'
 import {materialImage} from './surface-images.js'
-import {heading,roadPoint} from './route.js'
+import {heading,roadPoint,SET_PIECES} from './route.js'
 import {common} from './light.js'
 
 const FINISH=24000
@@ -293,6 +294,8 @@ function lanternGlow(u){
 }
 
 export async function loadStella(u,images){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('stella')
   const [atlas,data]=await Promise.all([
     materialImage('stella.webp',images),
     binary('./models/stella.bin').then(response=>{

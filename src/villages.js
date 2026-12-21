@@ -1,10 +1,11 @@
+import {emptyPiece} from './placeholder.js'
 // Pawna Sarovar towns. The authored kit and its atlas live in art/Villages.blend.
 // Each street block has one draw per pass. Merge the models on demand so the
 // rest of the 24 km drive never pays for a full town's detailed geometry.
 import * as T from 'three'
 import {binary} from './asset.js'
 import {materialImage} from './surface-images.js'
-import {towns,heading,curve,grade,bank,roadPoint,random,clamp} from './route.js'
+import {towns,heading,curve,grade,bank,roadPoint,random,clamp,SET_PIECES} from './route.js'
 import {common} from './light.js'
 
 const V=T.Vector3, cm=(r,g=r,b=r)=>[r,g,b]
@@ -575,6 +576,8 @@ function roadside(start,end,id){
 }
 
 export async function loadVillages(u,renderer,images){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('villages')
   const [buffer,atlas]=await Promise.all([
     binary('./models/villages.bin').then(r=>{
       if(!r.ok)throw new Error('Village models unavailable')

@@ -1,8 +1,9 @@
+import {emptyPiece} from './placeholder.js'
 // Cascata dei Faggi. The mesh contains a physical travel time along each
 // ribbon, so foam accelerates over the lip and stretches during the drop.
 import * as T from 'three'
 import {binary} from './asset.js'
-import {roadPoint,heading,creekHead,random} from './route.js'
+import {roadPoint,heading,creekHead,random,SET_PIECES} from './route.js'
 import {FALL,IMPACT} from './falls-site.js'
 import {common} from './light.js'
 
@@ -211,6 +212,8 @@ function spray(u){
 }
 
 export async function loadCascata(u){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('cascata')
   const req=await binary('./models/cascata.bin')
   if(!req.ok)throw Error('Missing cascade meshes')
   const buf=await req.arrayBuffer()

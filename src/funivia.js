@@ -1,8 +1,9 @@
+import {emptyPiece} from './placeholder.js'
 // Bhor Ghat • detachable gondola. The .blend and the browser
 // share one arc-length table. Nothing gets regenerated as the driver moves.
 import * as T from 'three'
 import {binary} from './asset.js'
-import {roadPoint} from './route.js'
+import {roadPoint,SET_PIECES} from './route.js'
 import {common} from './light.js'
 
 function unpack(buffer) {
@@ -221,6 +222,8 @@ export function readFunivia(buffer,u={}){
 }
 
 export async function loadFunivia(u){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('funivia')
   const response=await binary('./models/funivia.bin')
   if(!response.ok)throw Error('Missing Aquile lift model')
   const buffer=await response.arrayBuffer()

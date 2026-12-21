@@ -1,3 +1,4 @@
+import {emptyPiece} from './placeholder.js'
 // GHAT • Gallerie del Bhor Sandhya
 // The artist file stores each tunnel against the same survey used for
 // driving. GAL1 encodes the unrolled (lateral, station, height) vertices
@@ -5,7 +6,7 @@
 import * as T from 'three'
 import {binary} from './asset.js'
 import {materialImage} from './surface-images.js'
-import {tunnels,roadPoint,heading,grade,bank} from './route.js'
+import {tunnels,roadPoint,heading,grade,bank,SET_PIECES} from './route.js'
 import {common} from './light.js'
 import {tunnelLampColors} from './tunnels-light.js'
 
@@ -174,6 +175,8 @@ export function readTunnelSurvey(buffer,materials=[]){
 }
 
 export async function loadTunnels(u,images){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('tunnels')
   const [buffer,atlas]=await Promise.all([
     binary('./models/tunnels.bin').then(async response=>{
       if(!response.ok)throw Error('Tunnel survey unavailable')

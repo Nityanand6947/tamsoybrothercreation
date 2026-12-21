@@ -1,3 +1,5 @@
+import {emptyPiece} from './placeholder.js'
+import {SET_PIECES} from './route.js'
 // Bhor Ghat, metre 18 234. A single batch with four articulated
 // parts. The same pivot hierarchy is keyed in art/Osservatorio.blend.
 import * as T from 'three'
@@ -167,6 +169,8 @@ function readSite(data){
 }
 
 export async function loadObservatory(u){
+  // Pinned to the invented road; see SET_PIECES in route.js.
+  if(!SET_PIECES)return emptyPiece('osservatorio')
   const res=await binary('./models/osservatorio.bin')
   if(!res.ok)throw Error('Could not read the astronomical station')
   const site=readSite(await res.arrayBuffer())
