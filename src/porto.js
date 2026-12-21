@@ -1,4 +1,4 @@
-// Porto di San Luca. The island, bridge and fleet share one indexed draw.
+// Porto di Khopoli. The island, bridge and fleet share one indexed draw.
 // See art/porto.py for the waterline survey and named, editable boats.
 import * as T from 'three'
 import {binary} from './asset.js'
@@ -102,10 +102,10 @@ const fragment=/*glsl*/`
 
 function readPort(data){
   const view=new DataView(data)
-  if(view.getUint32(0,true)!==0x31545250)throw Error('Missing Porto di San Luca header')
+  if(view.getUint32(0,true)!==0x31545250)throw Error('Missing Porto di Khopoli header')
   const count=view.getUint32(4,true),indices=view.getUint32(8,true)
   const east=view.getFloat32(12,true),north=view.getFloat32(16,true),angle=view.getFloat32(20,true)
-  if(view.getUint32(24,true)!==8||data.byteLength!==28+20*count+indices*2)throw Error('Invalid Porto di San Luca mesh')
+  if(view.getUint32(24,true)!==8||data.byteLength!==28+20*count+indices*2)throw Error('Invalid Porto di Khopoli mesh')
   const bytes=new Uint8Array(data),normals=new Int8Array(data),shorts=new Int16Array(data)
   const points=new Float32Array(count*3),norm=new Int8Array(count*3)
   const tint=new Uint8Array(count*4),rig=new Int16Array(count*4)
@@ -134,16 +134,16 @@ function readPort(data){
 
 export async function loadPorto(u){
   const res=await binary('./models/porto.bin')
-  if(!res.ok)throw Error('Could not read the San Luca boatyard')
+  if(!res.ok)throw Error('Could not read the Khopoli boatyard')
   const {geometry,east,north,angle}=readPort(await res.arrayBuffer())
   const motions=Array.from({length:9},()=>new T.Vector3())
   const material=new T.ShaderMaterial({
-    name:'San Luca / enamel, stone and varnish',
+    name:'Khopoli / enamel, stone and varnish',
     uniforms:{...u,moorings:{value:motions}},
     side:T.DoubleSide,vertexShader:vertex,fragmentShader:common+fragment,
   })
   const root=new T.Group()
-  root.name='Porto di San Luca'
+  root.name='Porto di Khopoli'
   root.position.set(east,0,-north)
   root.rotation.y=angle
   root.visible=false

@@ -12,13 +12,16 @@ import {selectRims} from './rim.js'
 import {attachCabin,glazing} from './glazing.js'
 
 export const lineup = [
-  {name:'Corsa 6S', year:'2025', type:'Twin-turbo flat six', power:518, weight:1510, speed:305, grip:1.08, edge:.994, tint:0},
-  {name:'Falco R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:335, grip:1.16, edge:1.04, tint:1},
-  {name:'Strale 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:278, grip:.98, edge:.955, tint:3},
+  {name:'Shakti 6S', year:'2025', type:'Twin-turbo flat six', power:518, weight:1510, speed:305, grip:1.08, edge:.994, tint:0},
+  {name:'Garud R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:335, grip:1.16, edge:1.04, tint:1},
+  {name:'Baan 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:278, grip:.98, edge:.955, tint:3},
 ]
 export const colours=[
-  ['Titanium','#626a76'],['Vermilion','#ab1e0a'],['Giallo','#f2a218'],['Alpine','#0e5148'],
-  ['Porcelain','#d6d3cc'],['Midnight','#15191f'],['Riviera','#184e8a'],['Barolo','#6f1223'],
+  // Same eight hues, named for what they are here rather than in Italy:
+  // sindoor is vermilion, haldi turmeric, kajal kohl, neel indigo, jamun the
+  // deep purple-red of the fruit, chandan sandalwood.
+  ['Titanium','#626a76'],['Sindoor','#ab1e0a'],['Haldi','#f2a218'],['Sahyadri','#0e5148'],
+  ['Chandan','#d6d3cc'],['Kajal','#15191f'],['Neel','#184e8a'],['Jamun','#6f1223'],
 ]
 export function paint(p){
   const rgb=typeof p==='string'?p:colours[p][1]
@@ -135,7 +138,7 @@ void main(){
   float metal=float(m==4||m==5||m==15||m==17);
 #ifndef LITE
   if(vWheel.x>=0.){
-    // Keep an anodised finish on the Strale spokes and Falco centre lock.
+    // Keep an anodised finish on the Baan spokes and Garud centre lock.
     // A selected wheel colour also tints the machined flats between the
     // boss and the turned lip, leaving the hardware in its native finish.
     if(m==13||m==16)metal=.59;

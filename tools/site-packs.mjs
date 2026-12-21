@@ -42,7 +42,7 @@ export async function buildPacks(root){
   }
   const manifest={files,groups}
   const markup=[
-    '<script type="application/json" id="strada-packs">'+JSON.stringify(manifest)+'</script>',
+    '<script type="application/json" id="ghat-packs">'+JSON.stringify(manifest)+'</script>',
     ...[...hints,'models/cockpit.bin','models/tunnels.bin','models/bridges.bin','models/lago.bin'].map(name=>
       '<link rel="preload" href="./'+name+'" as="fetch" crossorigin="anonymous" fetchpriority="low">')
   ]

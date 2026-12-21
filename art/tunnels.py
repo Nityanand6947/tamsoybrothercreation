@@ -1,4 +1,4 @@
-"""STRADA | Gallerie del Passo Sera
+"""GHAT | Gallerie del Bhor Sandhya
 The ten surveyed road tunnels. All artwork and meshes originate here.
 
 From the game root, after installing the project's dependencies:
@@ -23,8 +23,8 @@ MARK=time.perf_counter()
 N=496
 MARGIN=8
 NAMES=(
-    'Riva Bianca','Bosco dei Faggi','Vallombrosa','San Luca','Valgrande',
-    'Rocca Alta','Passo delle Aquile','Col di Ferro','Punta del Faro','Stella Maris'
+    'Riva Bianca','Bosco dei Faggi','Vallombrosa','Khopoli','Valgrande',
+    'Rocca Alta','Bhor Ghat','Col di Ferro','Punta del Faro','Stella Maris'
 )
 # Sample both the banked datum and the exposed cut faces at the exact
 # tessellation of the road. Blender +Y is the game's forward direction (−Z).
@@ -1562,7 +1562,7 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
     scene=bpy.context.scene
-    scene.name='STRADA • Gallerie del Passo Sera'
+    scene.name='GHAT • Gallerie del Bhor Sandhya'
     scene.unit_settings.system='METRIC'
     scene.render.threads_mode='FIXED'
     scene.render.threads=2

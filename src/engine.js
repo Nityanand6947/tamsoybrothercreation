@@ -154,8 +154,8 @@ export class MotorSynth{
 export const motorWorklet='const Power='+PowerUnit.toString()+';\nconst Surface='+RoadNoise.toString()+
   ';\nconst Traffic='+Opponents.toString()+';\nconst Weather='+RainSynth.toString()+
   ';\nconst Field='+Ambience.toString()+';\nconst Synth='+MotorSynth.toString()+';\n'+
-  'class Verona extends AudioWorkletProcessor{'+
+  'class Tejas extends AudioWorkletProcessor{'+
     'constructor(options){super();this.synth=new Synth(sampleRate,options.processorOptions.bank,Power,Surface,Traffic,Weather,Field);'+
     'this.port.onmessage=e=>this.synth.set(e.data)}'+
     'process(inputs,outputs){const stereo=outputs[0];this.synth.process(stereo[0],stereo[1]||stereo[0]);return true}'+
-  '}registerProcessor("verona",Verona);'
+  '}registerProcessor("tejas",Tejas);'

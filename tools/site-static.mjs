@@ -9,7 +9,7 @@ const root=fileURLToPath(new URL('../',import.meta.url))
 const input=path.resolve(root,'dist')
 const worker=process.argv[3]==='worker'
 const scratch=process.argv[3]==='stage'
-const project=scratch?path.resolve(root,'temp','strada-worker'):path.resolve(root,'sites',process.argv[3]==='preview'?'strada-passo-sera':'strada-release')
+const project=scratch?path.resolve(root,'temp','ghat-worker'):path.resolve(root,'sites',process.argv[3]==='preview'?'ghat-bhor-sandhya':'ghat-release')
 const manifest=JSON.parse(await readFile(path.join(project,'.openai','hosting.json'),'utf8'))
 if(worker||scratch){assert.equal(manifest.d1,'DB');assert(!manifest.static)}
 else assert.equal(manifest.static.directory,'dist')
@@ -26,13 +26,13 @@ const lines=[
   '<meta name="referrer" content="no-referrer">',
   '<meta name="description" content="Take the wheel on a 24 km drive from an alpine lake to the Italian coast. Three sports cars, six stages, time trials and racing.">',
   '<meta property="og:type" content="website">',
-  '<meta property="og:title" content="Strada — Passo Sera">',
-  '<meta property="og:description" content="Drive the 24 km mountain road to Punta Stella in your browser.">',
+  '<meta property="og:title" content="Ghat — Bhor Sandhya">',
+  '<meta property="og:description" content="Drive the 24 km mountain road to Korlai Dipstambh in your browser.">',
   '<meta property="og:url" content="'+url.origin+'/">',
-  '<meta property="og:image" content="'+url.origin+'/strada.png">',
+  '<meta property="og:image" content="'+url.origin+'/ghat.png">',
   '<meta property="og:image:width" content="1440">',
   '<meta property="og:image:height" content="810">',
-  '<meta property="og:image:alt" content="Corsa 6S in the morning light on the forest road">',
+  '<meta property="og:image:alt" content="Shakti 6S in the morning light on the forest road">',
   '<meta name="twitter:card" content="summary_large_image">',
   '<!-- Three.js\n'+license+'\n-->'
 ]
@@ -63,7 +63,7 @@ for(const name of await readdir(path.join(dist,'models'))){
   if(!packs.files['models/'+name]&&!/^set-[a-z]+-[a-f0-9]{16}\.bin$/.test(name))continue
   await unlink(path.join(dist,key))
 }
-await copyFile(path.join(root,'media','Strada.png'),path.join(dist,'strada.png'))
+await copyFile(path.join(root,'media','Ghat.png'),path.join(dist,'ghat.png'))
 await writeFile(path.join(dist,'index.html'),page)
 for(const name of await readdir(path.join(dist,'assets'))){
   const key=path.join('assets',name)

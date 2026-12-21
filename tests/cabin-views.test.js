@@ -95,7 +95,7 @@ test('Looking left and right from the driver seat stays inside, glancing back cl
   assert.equal(calls.length,6)
 })
 
-test('The Strale lever follows the H plate even for an automatic two-gear downshift',()=>{
+test('The Baan lever follows the H plate even for an automatic two-gear downshift',()=>{
   const out=new Vector4()
   const positions=[[0,0],[-.055,-.063],[-.055,.063],[0,-.063],[0,.063],[.055,-.063]]
   for(const [gear,p] of positions.entries())assert.deepEqual(consoleTravel({gear},2,out).toArray().slice(2),p)

@@ -45,7 +45,7 @@ test('All garage choices reuse both linked programs and retain independent wing 
   for(const car of player)car.material.dispose()
 })
 
-test('Only the Corsa player shell receives active aero, without any extra meshes or attributes',()=>{
+test('Only the Shakti player shell receives active aero, without any extra meshes or attributes',()=>{
   for(const data of cars.flat()){
     const car=vehicle(data),source=car.material.vertexShader
     assert.equal(car.shell.geometry,data.body)

@@ -26,7 +26,7 @@ for(const dir of ['plates','models','surface','sound']){
   }
 }
 order.push(modulePath)
-const temporary=folder+'/Strada.partial'
+const temporary=folder+'/Ghat.partial'
 const handle=await open(temporary,'w')
 try{
   await handle.writeFile(initial+'\n<!-- Three.js\n'+licence+'\n-->\n')
@@ -42,10 +42,10 @@ try{
   await handle.writeFile('<script>\n('+boot.toString()+')()\n</script>\n</body>\n</html>\n')
   console.log('Bundled',order.length,'files in',((await handle.stat()).size/1048576).toFixed(2),'MiB')
 }finally{await handle.close()}
-await rename(temporary,folder+'/Strada.html')
+await rename(temporary,folder+'/Ghat.html')
 
 async function boot(){
-  const files=window.__stradaFiles=Object.create(null)
+  const files=window.__ghatFiles=Object.create(null)
   const screen=document.getElementById('load')
   const label=document.getElementById('loadMessage')
   function bytes(s){

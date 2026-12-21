@@ -63,7 +63,7 @@ export function attachCalipers(car){
   geometry.boundingSphere=car.data.body.boundingSphere.clone()
   geometry.boundingSphere.radius+=.2
   const mesh=new T.Mesh(geometry,car.material)
-  mesh.name='Verona · fixed calipers'
+  mesh.name='Tejas · fixed calipers'
   car.add(mesh)
   car.material.addEventListener('dispose',()=>geometry.dispose())
 

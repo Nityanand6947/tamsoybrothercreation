@@ -146,7 +146,7 @@ void glove(vec3 p,vec3 d,vec4 frame,float depth,float side,inout vec2 hit,inout 
 }
 
 // Signed distance to the hoop centreline in its rotating frame.
-// The Corsa bottom flattens over the last 18 mm. Fit the Falco's
+// The Shakti bottom flattens over the last 18 mm. Fit the Garud's
 // asymmetric superellipse with a fourth power and a corner correction.
 float hoop(vec2 at,bool vintage,bool track){
   if(track){
@@ -226,11 +226,11 @@ void cabinParts(vec3 p,vec3 d,bool vintage,bool track,inout vec2 hit,inout vec3 
       }
     }
   }
-  // Passenger-side instrument on the Corsa, twin gauges in the classic.
+  // Passenger-side instrument on the Shakti, twin gauges in the classic.
   if(!track)cushion(p-vec3(.014,.773,-.694),d,vec3(vintage?.112:.051,.078,.096),12.,hit,uvw);
 
   // Suspended mirror and stem. The exterior roof pressing constrains
-  // its mounting height, especially under the Falco's lower header.
+  // its mounting height, especially under the Garud's lower header.
   float z=d.z-.228*d.x;
   if(abs(z)>.04){
     float t=(-.236-p.z+.228*(p.x+.047))/z;

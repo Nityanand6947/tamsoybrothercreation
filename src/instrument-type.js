@@ -91,7 +91,7 @@ const race={
   N:[83,'M4 106 L4 1 L14 1 L69 99 L79 99 L79 -6'],
   R:[81,'M5 106 L5 1 L56 1 C69 1 75 7 75 20 L75 36 C75 49 69 55 56 55 L5 55 M43 55 L79 103']
 }
-// The hand-printed numerals on the Strale keep the open bowls and narrow
+// The hand-printed numerals on the Baan keep the open bowls and narrow
 // proportions of a mechanical speedometer, including its little foot on 1.
 const classic={
   0:[59,'M29.5 0 C48 0 56 18 56 50 C56 82 48 100 29.5 100 C11 100 3 82 3 50 C3 18 11 0 29.5 0 Z'],

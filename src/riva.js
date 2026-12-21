@@ -1,4 +1,4 @@
-// Riva • Lago di Sera to Punta Stella. Three layers use the game's original
+// Riva • Pawna Sarovar to Korlai Dipstambh. Three layers use the game's original
 // Blender scree and foliage swatches. A fourth draw fits the tree bases
 // to the relief beneath the car.
 import * as T from 'three'
@@ -45,7 +45,7 @@ const variants=['RIVA_ROCK','RIVA_BRUSH','RIVA_TREE']
 export class Riva{
   constructor(habitat,u,survey){
     this.root=new T.Group()
-    this.root.name='Riva • Lago di Sera'
+    this.root.name='Riva • Pawna Sarovar'
     this.regional=!!survey
     this.sites=survey??rivaSites()
     this.depth={value:new T.Vector2()}

@@ -47,7 +47,7 @@ async function route(req,env,now){
   // Browser clients must be same-origin. A cookie never grants a seat.
   const origin=req.headers.get('Origin')
   if((origin&&origin!==new URL(req.url).origin)||req.headers.get('Sec-Fetch-Site')==='cross-site')return deny()
-  if(!env.DB||!validHash(env.STRADA_HOST_SHA256))return json({error:'offline'},503)
+  if(!env.DB||!validHash(env.GHAT_HOST_SHA256))return json({error:'offline'},503)
   let msg
   try{msg=await body(req)}catch{return bad()}
   if(!msg||!validHash(msg.room)||!validToken(msg.key)||!allowed(msg.seat,2))return bad()
@@ -56,7 +56,7 @@ async function route(req,env,now){
   const db=env.DB
   const get=(sql,...params)=>db.prepare(sql).bind(...params).first()
   if(op==='create'){
-    if(!host||!validToken(msg.host)||await digest('host/'+msg.host)!==env.STRADA_HOST_SHA256)return deny()
+    if(!host||!validToken(msg.host)||await digest('host/'+msg.host)!==env.GHAT_HOST_SHA256)return deny()
     if(!validSetup(msg.setup))return bad()
     const {sector,weather,sky,car}=msg.setup
     const setup=JSON.stringify({sector,weather,sky,car,motion:msg.motion===2?2:undefined})

@@ -141,7 +141,7 @@ function signalChecks(){
   assert(state.sample(s)[30]<-.48,'Left wheels should make more spray')
   assert(railAt(28,-1)&&!railAt(28,1)&&!railAt(1531,-1),'Roadside fixture mismatch')
   s.d=8208.227
-  assert(state.sample(s)[35]>state.packet[36],'San Luca fountain is left of the car')
+  assert(state.sample(s)[35]>state.packet[36],'Khopoli fountain is left of the car')
   s.d=1531
   const tunnel=state.sample(s,4)
   assert(tunnel[14]===1&&tunnel[5]<before[5]&&state.tunnel>.9)
@@ -485,8 +485,8 @@ async function browserChecks(){
     const bytes=await readFile(path.join(here,'public','sound',track+'.mp3'))
     samples.push(['sound/'+track+'.mp3',bytes.subarray(0,320000).toString('base64')])
   }
-  const injection='globalThis.__stradaFiles={}; for(const [key,b64] of '+JSON.stringify(samples)+')'+
-    '__stradaFiles[key]=URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:"audio/mpeg"}))'
+  const injection='globalThis.__ghatFiles={}; for(const [key,b64] of '+JSON.stringify(samples)+')'+
+    '__ghatFiles[key]=URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:"audio/mpeg"}))'
   const browser=await chromium.launch({
     channel:'chrome',headless:true,
     args:['--mute-audio','--disable-gpu','--renderer-process-limit=1']
@@ -684,7 +684,7 @@ async function renderCalls(p){
 async function stressMix(p){
   const rows=await p.evaluate(async()=>{
     const {AudioDirector,Drive,MotorSynth,engineBank}=AudioCheck
-    const score=await (await fetch(__stradaFiles['sound/Highline.mp3'])).arrayBuffer()
+    const score=await (await fetch(__ghatFiles['sound/Highline.mp3'])).arrayBuffer()
     const result=[]
     for(const sr of [44100,96000]){
       const length=Math.ceil(sr*1.17)
@@ -759,7 +759,7 @@ async function renderWorld(p){
     source.buffer=buf
     source.connect(a.engine)
     source.start()
-    score.buffer=await ac.decodeAudioData(await (await fetch(__stradaFiles['sound/Afterglow.mp3'])).arrayBuffer())
+    score.buffer=await ac.decodeAudioData(await (await fetch(__ghatFiles['sound/Afterglow.mp3'])).arrayBuffer())
     score.connect(a.score)
     score.start(0,1.2)
     a.cues.bell({d:9065,vel:54})

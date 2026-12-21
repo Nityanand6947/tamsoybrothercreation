@@ -1,4 +1,4 @@
-// Passo Sera • a shot list and deterministically driven picture cars.
+// Bhor Sandhya • a shot list and deterministically driven picture cars.
 // Authored only for the film. There is no prerecorded animation in the game.
 import {Vector3,Quaternion,Euler} from 'three'
 import {Drive,TICK} from '../src/drive.js'

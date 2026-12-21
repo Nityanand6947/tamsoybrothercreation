@@ -131,7 +131,7 @@ export async function playDuo({origin,host,root='dist',relay=false,live=false,re
     const c=await browser.newContext({viewport:mobile?phone:desktop,deviceScaleFactor:mobile&&retina?3:1,isMobile:mobile,
       hasTouch:mobile,acceptDownloads:false})
     await c.addInitScript(({mobile,relay,retina})=>{
-      const key='strada-passo-sera-1'
+      const key='ghat-bhor-sandhya-1'
       if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({quality:mobile&&retina?0:1,car:mobile?1:0,frameLimit:1,muted:true,
         motion:false,traffic:false,weather:mobile?1:0,sky:mobile?2:0}))
       if(relay)Object.defineProperty(window,'RTCPeerConnection',{value:undefined})

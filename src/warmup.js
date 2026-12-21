@@ -28,7 +28,7 @@ const tick=()=>new Promise(resolve=>setTimeout(resolve,0))
 // Texture upload and program linking are the two steps that can otherwise
 // stall the very first drive. No animation or frame is drawn in this stage.
 export async function warmDevice(g,progress,interior=false){
-  const r=g.r,trace=globalThis.__stradaBootTrace
+  const r=g.r,trace=globalThis.__ghatBootTrace
   if(!r.compileAsync)return
   const scene=g.scene
   const [resolve,isolate,scatter,film,air]=g.optics.passes

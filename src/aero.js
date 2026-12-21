@@ -1,4 +1,4 @@
-// The Corsa's liftWing() in art/coachwork.py is packed in assembly order.
+// The Shakti's liftWing() in art/coachwork.py is packed in assembly order.
 // Identify its vertex spans once, before damage can deform the body. The
 // blade, stays, seals and pinned hinges are all part of one indexed draw.
 function locateWing(data){
@@ -105,7 +105,7 @@ export function attachAero(car,sharedLayout){
   const rig=locateWing(car.data)
   // The garage prelinks one player vertex layout. Stationary wings
   // bind a permanent identity pose. The uniform guard skips even the
-  // vertex ID check, so the Corsa ranges never address another body.
+  // vertex ID check, so the Shakti ranges never address another body.
   const layout=rig||(!car.data.lite&&sharedLayout&&locateWing(sharedLayout))
   if(!layout)return
   const source=rigShader(car.material.vertexShader,layout)

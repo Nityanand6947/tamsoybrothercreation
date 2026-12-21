@@ -145,7 +145,7 @@ export class RainSynth{
     this.tail=Math.max(0,this.tail-n)
     const dt=this.step,w=this.sine
     let level=start,cab=x[14],speed=x[3],front=x[34],proximity=x[19]
-    // A quieter touring cabin, a lighter track shell and the Strale's
+    // A quieter touring cabin, a lighter track shell and the Baan's
     // less insulated panels and lower-pitched mechanical linkage.
     const shell=car===2?.971:car===1?.904:.831
     const glass=car===2?.638:car===1?.69:.728

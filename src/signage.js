@@ -117,6 +117,10 @@ function destination(c,sheet,name){
   box(c,.132,.211,.374,.442,.023,'#104577')
   roadType(c,'SP',.319,.329,.152,.288,white,12)
   roadType(c,'24',.319,.535,.164,.288,white,11)
+  // Set in capitals, which is what the glyph set has and what a road sign
+  // uses. Done here rather than in roadType, where it would also capitalise
+  // the 'km' that has its own lowercase glyphs.
+  name=name.toUpperCase()
   const split=name.lastIndexOf(' ')
   if(name.length>13&&split>0){
     roadType(c,name.slice(0,split),1.405,h/2-.138,.207,1.56,white)

@@ -1,4 +1,4 @@
-// Punta Stella finish survey and repeatable browser views.
+// Korlai Dipstambh finish survey and repeatable browser views.
 // node tools/check-stella.mjs survey   emits the 2 m survey used by art/stella.py
 // node tools/check-stella.mjs audit    checks the exported geometry and sight lines (default, no renderer)
 // node tools/check-stella.mjs framing  projects the silhouette and low sun into each finish shot

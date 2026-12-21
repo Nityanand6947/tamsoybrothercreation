@@ -1,4 +1,4 @@
-// Passo Sera trailer. Run node tools/trailer-sfx.mjs input.json output.wav.
+// Bhor Sandhya trailer. Run node tools/trailer-sfx.mjs input.json output.wav.
 // A 40-second, 60 fps edit drives the same worklet and contact surfaces as
 // the game. This offline path never opens a browser or an output device.
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'

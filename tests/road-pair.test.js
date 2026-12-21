@@ -38,7 +38,7 @@ test('Invite parsing validates the entire fragment and keeps host and seat keys 
   for(let n=0;n<100;n++){
     const c=newRoom(),h=newTicket()
     assert.equal(normalizeCode(roomText(c).toLowerCase()),c)
-    assert.equal(normalizeCode('https://strada.example/#join='+c),c)
+    assert.equal(normalizeCode('https://ghat.example/#join='+c),c)
     assert.ok(validTicket(h))
     assert.deepEqual(arrival('#host='+h),{host:h,code:''})
     assert.deepEqual(arrival('#join='+c),{host:'',code:c})

@@ -27,7 +27,7 @@ for folder,name in [('art',p) for p in ('cockpit.py','cockpit-hands.py','cockpit
     source=(root/folder/name).read_text(encoding='utf-8')
     assert bpy.data.texts[name].as_string().strip()==source.strip(),'Rebuild after editing '+name
 assert all(i.source!='FILE' for i in bpy.data.images),'Unexpected bitmap dependency'
-for index,car in enumerate(('Corsa 6S','Falco R','Strale 82')):
+for index,car in enumerate(('Shakti 6S','Garud R','Baan 82')):
     assert car in sc.collection.children
     for key,angle in (('Driver',64.),('Detail',(36.8,36.,34.)[index])):
         camera=sc.objects[key+' | '+car].data

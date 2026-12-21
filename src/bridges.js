@@ -1,4 +1,4 @@
-// I ponti del Passo Sera. All eleven spans are authored against the same
+// I ponti del Bhor Sandhya. All eleven spans are authored against the same
 // elevation, heading and bank survey as the drive. See art/Viaducts.blend.
 import * as T from 'three'
 import {binary} from './asset.js'

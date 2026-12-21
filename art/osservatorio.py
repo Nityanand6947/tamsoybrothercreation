@@ -50,7 +50,7 @@ pref.save_version=0
 if hasattr(pref,'file_preview_type'):pref.file_preview_type='NONE'
 scene=bpy.context.scene
 scene.unit_settings.system='METRIC'
-scene['Site']='Passo delle Aquile, 18 234 m, left setback 20.4 m'
+scene['Site']='Bhor Ghat, 18 234 m, left setback 20.4 m'
 scene['Origin']=(EAST,NORTH,LEVEL,ANGLE)
 scene['Model source']='art/osservatorio.py'
 scene.frame_start=1;scene.frame_end=720

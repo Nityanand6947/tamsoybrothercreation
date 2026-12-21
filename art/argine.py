@@ -1,4 +1,4 @@
-"""Argine • bank habitats for the lower treeline in Strada.
+"""Argine • bank habitats for the lower treeline in Ghat.
 Geometry only. In each specimen X runs uphill, Y along the ledge, Z out
 of the rock. Sockets on a stem let the whole blade bend to the local
 ground in the game. Run Blender with --factory-startup --threads 1.
@@ -14,7 +14,7 @@ repo=Path(__file__).resolve().parents[1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 scene=bpy.context.scene
-scene.name='Argine • Passo Sera'
+scene.name='Argine • Bhor Sandhya'
 names=['Nardo • rushes and hummocks','Scaglia • mica scree','Radice • fallen timber']
 materials=[]
 for name,base in [('Saxifrage',(.211,.312,.067)),('Lichen',(.104,.128,.045)),('Gneiss',(.312,.306,.264)),('Wood',(.178,.111,.075)),('New shoots',(.183,.302,.099))]:

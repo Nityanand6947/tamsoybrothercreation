@@ -1,6 +1,6 @@
-"""STRADA • Rocca dell'Airone
+"""GHAT • Rocca dell'Airone
 
-An island fortress for the north shore of Lago di Sera. All dimensions in
+An island fortress for the north shore of Pawna Sarovar. All dimensions in
 metres. Model X is east, Y is north, Z is height above the waterline.
 
 python art/forte.py --surface
@@ -1619,7 +1619,7 @@ def build():
     if hasattr(bpy.context.preferences.filepaths,'file_preview_type'):
         bpy.context.preferences.filepaths.file_preview_type='NONE'
     scene=bpy.context.scene
-    scene.name="Rocca dell'Airone • Lago di Sera"
+    scene.name="Rocca dell'Airone • Pawna Sarovar"
     scene.unit_settings.system='METRIC'
     scene.render.threads_mode='FIXED'
     scene.render.threads=1

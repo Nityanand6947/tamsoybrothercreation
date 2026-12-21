@@ -1,4 +1,4 @@
-// Passo delle Aquile • detachable gondola. The .blend and the browser
+// Bhor Ghat • detachable gondola. The .blend and the browser
 // share one arc-length table. Nothing gets regenerated as the driver moves.
 import * as T from 'three'
 import {binary} from './asset.js'

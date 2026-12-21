@@ -14,7 +14,7 @@ function scene(t){
   const join={...guestMsg,op:'join',pin:'0382'}
   const admit={...hostMsg,op:'admit',pin:join.pin}
   const send=async (data,options={})=>{
-    const url='https://strada.example'
+    const url='https://ghat.example'
     const result=await exchange(new Request(url+'/api/drive',{method:'POST',
       headers:{'Content-Type':'application/json',Origin:options.origin??url},body:JSON.stringify(data)}),env,clock)
     assert.equal(result.headers.get('Cache-Control'),'private, no-store')
@@ -98,7 +98,7 @@ test('Server rejects oversized payloads, unexpected signals, broken fields, abse
   for(const extra of [{frame:'A'.repeat(1801)},{signal:'invalid!'},{signal:'a'.repeat(13000)},{frame:{}},{room:'52'},{key:'5'},{seat:2}]){
     assert.equal((await send({...hostMsg,op:'sync',...extra})).status,400)
   }
-  env.STRADA_HOST_SHA256=null
+  env.GHAT_HOST_SHA256=null
   assert.equal((await send(create)).status,503)
 })
 
@@ -125,7 +125,7 @@ test('A lost create or join response retries the same seat without requiring a r
   const lost=new Map()
   globalThis.fetch=async (path,options)=>{
     const data=JSON.parse(options.body)
-    const response=await exchange(new Request('https://strada.example'+path,options),env)
+    const response=await exchange(new Request('https://ghat.example'+path,options),env)
     if(data.op==='join'||data.op==='create'){
       if(!lost.has(data.op)){lost.set(data.op,data);throw Error('interrupted response')}
       assert.deepEqual(data,lost.get(data.op))
@@ -151,7 +151,7 @@ test('Closing the interface while a create request is in flight leaves no room b
   const held=new Promise(r=>release=r)
   globalThis.fetch=async (path,options)=>{
     if(JSON.parse(options.body).op==='create'){ready();await held}
-    return exchange(new Request('https://strada.example'+path,options),env)
+    return exchange(new Request('https://ghat.example'+path,options),env)
   }
   const attempt=a.begin('create',{host,setup})
   await sent

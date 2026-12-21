@@ -2,8 +2,8 @@ import {roadPoint} from './route.js'
 
 // The STR1 wheel radius is the loaded rolling radius. The two dimensions
 // below are the lip of the forging in coachwork.py and the free tread above
-// that rolling radius at one quarter weight. The taller Strale sidewall
-// yields more than the Falco's. Parked axle shares match chassis.setup.
+// that rolling radius at one quarter weight. The taller Baan sidewall
+// yields more than the Garud's. Parked axle shares match chassis.setup.
 const casings=[
   {lip:.268,stroke:.0076,front:.421},
   {lip:.279,stroke:.0068,front:.438},

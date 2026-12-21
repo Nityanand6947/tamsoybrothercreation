@@ -1,4 +1,4 @@
-"""STRADA / case di lago — handmade architectural kit and streetside props.
+"""GHAT / case di lago — handmade architectural kit and streetside props.
 
 Build the procedural tile atlas first, then model in Blender:
     python art/villages.py --atlas
@@ -412,7 +412,7 @@ def previews():
     im=bpy.data.images.load(str(SURFACE))
     im.pack()
     im.alpha_mode='CHANNEL_PACKED'
-    m=bpy.data.materials.new('Lago di Sera / stucco, stone, tile and wood')
+    m=bpy.data.materials.new('Pawna Sarovar / stucco, stone, tile and wood')
     if m.node_tree is None:m.use_nodes=True
     nodes=m.node_tree.nodes
     link=m.node_tree.links.new

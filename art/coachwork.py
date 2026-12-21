@@ -1,10 +1,10 @@
-"""Build the three Verona sports cars and their traffic variants in Blender.
+"""Build the three Tejas sports cars and their traffic variants in Blender.
 
 Model space uses metres, X across, +Y forward and Z up. Blender 5.2 example
     blender -b --factory-startup --threads 2 --python-exit-code 1 --python art/coachwork.py
 
-A full build writes art/Verona.blend and public/models/{0,1,2}{,-lite}.car.
-Use a trailing "-- 1" to export only the Falco, "body" or "low" to limit the
+A full build writes art/Tejas.blend and public/models/{0,1,2}{,-lite}.car.
+Use a trailing "-- 1" to export only the Garud, "body" or "low" to limit the
 detail level, and "preview" to target temp/v*.car instead of the game.
 "quick" skips the occlusion bake and always implies preview.
 "scene" adds a temporary .blend when exporting a subset in preview mode.
@@ -34,9 +34,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 bpy.context.preferences.filepaths.save_version = 0
 scene.unit_settings.system='METRIC'
-scene.name='Verona · Coachworks'
+scene.name='Tejas · Coachworks'
 
-MODELS = ('Corsa 6S','Falco R','Strale 82')
+MODELS = ('Shakti 6S','Garud R','Baan 82')
 LACQUER = ('Meteor grey','Vermilion','Lagoon green')
 material_cache = {}
 # Fixed shader slot order shared with motor.js and calipers.js.
@@ -729,7 +729,7 @@ def glasshouseSections():
 
 
 def cowlClearance(x,y,z):
-    # The Falco's raked lower windshield continues beneath the front hood.
+    # The Garud's raked lower windshield continues beneath the front hood.
     # Roll that hidden edge back above the wheel liners at full steering lock.
     if car!=1 or y<.89 or abs(x)<.41:return z
     clearance=wf+.016+sqrt(max(0,(wf+.026)**2-(y-axles[1])**2))
@@ -1096,8 +1096,8 @@ def corsaLights():
         legend('22 · Designation','CORSA',lambda x,z,d:onEnd(-1,x,z,.016),-.054,.563,.027,.034,.047,.0062,ALLOY,.35)
         legend('22 · Displacement','6S',lambda x,z,d:onEnd(-1,x,z,.016),.118,.563,.033,.038,.046,.0074,IVORY,.39)
     else:
-        legend('22 · Rear casting  /  Verona','VERONA',lambda x,z,d:lens(x,z,.009+d),0,.679,.0255,.046,.099,.0058,IVORY,raised=True)
-        legend('22 · Type designation  /  Corsa','CORSA',lambda x,z,d:onEnd(-1,x,z,.005+d),-.054,.563,.027,.034,.047,.0052,ALLOY,.35,True)
+        legend('22 · Rear casting  /  Tejas','VERONA',lambda x,z,d:lens(x,z,.009+d),0,.679,.0255,.046,.099,.0058,IVORY,raised=True)
+        legend('22 · Type designation  /  Shakti','CORSA',lambda x,z,d:onEnd(-1,x,z,.005+d),-.054,.563,.027,.034,.047,.0052,ALLOY,.35,True)
         legend('22 · Type designation  /  6S','6S',lambda x,z,d:onEnd(-1,x,z,.005+d),.118,.563,.033,.038,.046,.0064,IVORY,.39,True)
 
 
@@ -1253,7 +1253,7 @@ def chargeCooler():
     tube('24 · Deck lid  /  shut line',outline[:len(outline)//2]+outline[len(outline)//2+1:],.0028,DARK,5)
 
 
-def exhaustCorsa():
+def exhaustShakti():
     # Bright trapezoidal tips have a rolled rim, a dark inner bore, and twin silencers.
     U=seq(0,tau,N(36,12))[:-1]
     for s in (-1,1):
@@ -1363,7 +1363,7 @@ def roadDiffuser():
             for x in seq(.056,.944,10):
                 grid('26 · Rear corner  /  prism',[x-.009,x+.006],[-.746,-.021,.739],
                      lambda a,t:marker(a+.021*t,t,.0117+.003*(1.-t*t)),RUBY,rev=s<0)
-    exhaustCorsa()
+    exhaustShakti()
 
 
 def mirrors():
@@ -1867,7 +1867,7 @@ def falcoTail():
         p=abs(u)
         x=.936*u*(1-.017*(2*v-1)**8)
         return ribbon(x,mix(.617+.032*p**6,.77-.01*p**10,v),d)
-    grid('51 · Falco  /  light bridge',U,[0.,.09,.22,.46,.74,.92,1.] if not lod else [0.,.26,.81,1.],
+    grid('51 · Garud  /  light bridge',U,[0.,.09,.22,.46,.74,.92,1.] if not lod else [0.,.26,.81,1.],
          lambda u,v:carrier(u,v,.013+.012*(1-v*v) if not lod else .029),PIANO)
     if not lod:
         def returnFace(uv,t):
@@ -1876,51 +1876,51 @@ def falcoTail():
             back=carrier(u,v,-.014)
             return tuple(mix(Vector(lip),Vector(back),t))
         border=rectangularBorder(U,[0.,.09,.22,.46,.74,.92,1.])
-        grid('51 · Falco  /  carrier return',border,[0.,1.],returnFace,PIANO,closedU=True,rev=True)
-        grid('51 · Falco  /  bridge edging',U,[0.,.032],lambda u,v:carrier(u,v,.027),ALLOY)
-        grid('51 · Falco  /  upper seal',U,[.984,1.],lambda u,v:carrier(u,v,.016),DARK)
+        grid('51 · Garud  /  carrier return',border,[0.,1.],returnFace,PIANO,closedU=True,rev=True)
+        grid('51 · Garud  /  bridge edging',U,[0.,.032],lambda u,v:carrier(u,v,.027),ALLOY)
+        grid('51 · Garud  /  upper seal',U,[.984,1.],lambda u,v:carrier(u,v,.016),DARK)
     for s in (-1,1):
         def lamp(x,z,d):
             return ribbon(x*s,z,d)
         keys=[(.286,.719),(.326,.684),(.348,.677),(.518,.682),(.712,.699),(.817,.713),(.844,.719),(.895,.742)]
         p=curvepoints(keys,4 if not lod else 1)
         if not lod:
-            band('51 · Falco  /  blade surround',p,lamp,
+            band('51 · Garud  /  blade surround',p,lamp,
                  [(-.024,.019),(-.021,.031),(-.018,.034),(.016,.034),(.021,.029),(.022,.019)],RUBY,s<0)
-            band('51 · Falco  /  lower prism',p,lamp,[(-.022,.032),(-.019,.034),(-.01,.035)],RUBY,s<0)
-        band('51 · Falco  /  light blade',p,lamp,[(-.008,.04),(.008,.04)] if not lod else [(-.011,.051),(.011,.051)],LED,s<0)
+            band('51 · Garud  /  lower prism',p,lamp,[(-.022,.032),(-.019,.034),(-.01,.035)],RUBY,s<0)
+        band('51 · Garud  /  light blade',p,lamp,[(-.008,.04),(.008,.04)] if not lod else [(-.011,.051),(.011,.051)],LED,s<0)
         if lod:
-            band('51 · Falco  /  lower stop blade',p[1:-1],lamp,[(-.023,.051),(-.014,.051)],STOP,s<0)
+            band('51 · Garud  /  lower stop blade',p[1:-1],lamp,[(-.023,.051),(-.014,.051)],STOP,s<0)
             continue
-        band('51 · Falco  /  lower stop blade',p[1:-1],lamp,[(-.0195,.036),(-.012,.036)],STOP,s<0)
+        band('51 · Garud  /  lower stop blade',p[1:-1],lamp,[(-.0195,.036),(-.012,.036)],STOP,s<0)
         for i in range(9):
             x=.448+.042*i
             def reflector(t,k):
                 xx=x+.023*t+.021*k
                 return lamp(xx,.706+.085*(xx-.498)+k*.021,.032)
-            grid('51 · Falco  /  tail prism',[0.,1.],[0.,1.],reflector,RUBY,rev=s<0)
+            grid('51 · Garud  /  tail prism',[0.,1.],[0.,1.],reflector,RUBY,rev=s<0)
         reverse=curvepoints([(.63,.644),(.694,.65),(.747,.655),(.819,.672)],4)
-        band('51 · Falco  /  reverse bezel',reverse,lamp,
+        band('51 · Garud  /  reverse bezel',reverse,lamp,
              [(-.009,.028),(-.006,.032),(.006,.032),(.009,.028)],ALLOY,s<0)
-        band('51 · Falco  /  reverse lamp',reverse[1:-1],lamp,[(-.004,.034),(.003,.037)],WHITE,s<0)
+        band('51 · Garud  /  reverse lamp',reverse[1:-1],lamp,[(-.004,.034),(.003,.037)],WHITE,s<0)
         for x,z in reverse[2:-2:2]:
-            grid('51 · Falco  /  prism break',[-.001,.001],[-.004,.003],
+            grid('51 · Garud  /  prism break',[-.001,.001],[-.004,.003],
                  lambda u,v:lamp(x+u-.34*v,z+v,.0374),STEEL,rev=s<0)
-    legend('52 · Falco  /  rear casting','VERONA',lambda x,z,d:ribbon(x,z,.034+d),0,.687,.025,.041,.087,.0056,IVORY,raised=not lod)
+    legend('52 · Garud  /  rear casting','VERONA',lambda x,z,d:ribbon(x,z,.034+d),0,.687,.025,.041,.087,.0056,IVORY,raised=not lod)
     if lod:
-        legend('52 · Falco  /  type','FALCO',lambda x,z,d:onEnd(-1,x,z,.015),-.045,.549,.03,.042,.054,.006,IVORY,.39)
-        legend('52 · Falco  /  R','R',lambda x,z,d:onEnd(-1,x,z,.015),.139,.551,.039,.055,.06,.008,RED,.44)
+        legend('52 · Garud  /  type','FALCO',lambda x,z,d:onEnd(-1,x,z,.015),-.045,.549,.03,.042,.054,.006,IVORY,.39)
+        legend('52 · Garud  /  R','R',lambda x,z,d:onEnd(-1,x,z,.015),.139,.551,.039,.055,.06,.008,RED,.44)
     if not lod:
-        legend('52 · Falco  /  type','FALCO',lambda x,z,d:onEnd(-1,x,z,.007+d),-.045,.549,.03,.042,.054,.006,IVORY,.39,True)
-        legend('52 · Falco  /  badge backing','R',lambda x,z,d:onEnd(-1,x,z,.006+d),.137,.549,.039,.055,.06,.012,PIANO,.44,True)
-        legend('52 · Falco  /  R','R',lambda x,z,d:onEnd(-1,x,z,.009+d),.139,.551,.039,.055,.06,.0075,RED,.44,True)
+        legend('52 · Garud  /  type','FALCO',lambda x,z,d:onEnd(-1,x,z,.007+d),-.045,.549,.03,.042,.054,.006,IVORY,.39,True)
+        legend('52 · Garud  /  badge backing','R',lambda x,z,d:onEnd(-1,x,z,.006+d),.137,.549,.039,.055,.06,.012,PIANO,.44,True)
+        legend('52 · Garud  /  R','R',lambda x,z,d:onEnd(-1,x,z,.009+d),.139,.551,.039,.055,.06,.0075,RED,.44,True)
         # Reverse camera and integrated plate lamps on a cast black bridge.
-        grid('52 · Falco  /  cove',seq(-.298,.298,16),[.323,.492],lambda x,z:onEnd(-1,x,z,.007),PIANO)
+        grid('52 · Garud  /  cove',seq(-.298,.298,16),[.323,.492],lambda x,z:onEnd(-1,x,z,.007),PIANO)
         for s in (-1,1):
             def plateLamp(x,z,d):
                 return onEnd(-1,s*.156+x,z,.017+d)
-            plate('52 · Falco  /  plate lamp',rect(0,.499,.076,.022,.006,2),plateLamp,PIANO,.017,.0)
-            grid('52 · Falco  /  plate lamp lens',[-.026,.026],[.494,.497],
+            plate('52 · Garud  /  plate lamp',rect(0,.499,.076,.022,.006,2),plateLamp,PIANO,.017,.0)
+            grid('52 · Garud  /  plate lamp lens',[-.026,.026],[.494,.497],
                  lambda x,z:plateLamp(x,z,.001),IVORY)
 
 
@@ -1933,40 +1933,40 @@ def falcoExits():
             z=mix(.247+.041*u,.583-.014*u,v)
             return onEnd(-1,s*x,z,d)
         U=seq(0,1,N(16,6));V=seq(0,1,N(10,4))
-        grid('53 · Falco  /  brake heat outlet',U,V,lambda u,v:point(u,v,.012 if not lod else .025),DARK,rev=s<0)
+        grid('53 · Garud  /  brake heat outlet',U,V,lambda u,v:point(u,v,.012 if not lod else .025),DARK,rev=s<0)
         if lod:
-            grid('53 · Falco  /  marker',[.548,.904],[.816,.871],
+            grid('53 · Garud  /  marker',[.548,.904],[.816,.871],
                  lambda u,v:point(u,v,.036),RUBY,rev=s<0)
             for k in (.589,.737):
-                grid('53 · Falco  /  knife',[-.028,.027],seq(.039,.766,3),
+                grid('53 · Garud  /  knife',[-.028,.027],seq(.039,.766,3),
                      lambda x,v:point(k+x-.045*v,v,.039),ALLOY,rev=s<0)
         if not lod:
-            grid('53 · Falco  /  outlet surround',rectangularBorder(U,V),
+            grid('53 · Garud  /  outlet surround',rectangularBorder(U,V),
                  [(-.048,-.001),(-.022,.013),(.015,.024),(.062,.025),(.074,.012)],
                  lambda uv,p:point(mix(uv[0],.5,p[0]*.71),mix(uv[1],.5,p[0]),p[1]),CARBON,rev=s<0,closedU=True)
-            honeycomb('53 · Falco  /  punched screen',16,9,lambda u,v:point(.072+.848*u,.066+.84*v,.0155),ACCENT,s<0)
-            grid('53 · Falco  /  return reflector',seq(.548,.901,13),[-1.,1.],
+            honeycomb('53 · Garud  /  punched screen',16,9,lambda u,v:point(.072+.848*u,.066+.84*v,.0155),ACCENT,s<0)
+            grid('53 · Garud  /  return reflector',seq(.548,.901,13),[-1.,1.],
                  lambda u,v:point(u,.834+.024*v,.021),RUBY,rev=s<0)
             # Polished near-vertical inner knives stand off from the perforations.
             for k in (.589,.737):
-                grid('53 · Falco  /  outlet knife',[-.023,.008,.024],seq(.039,.766,10),
+                grid('53 · Garud  /  outlet knife',[-.023,.008,.024],seq(.039,.766,10),
                      lambda x,v:point(k+x-.045*v,v,.031 if x>.001 else .018),CARBON,rev=s<0)
         cx=.484*s
         o=(cx,tail-.004,.474)
         if not lod:
-            lathe('54 · Falco  /  pipe flange',o,'y',[(-.068,.1),(-.033,.099),(-.017,.087),(-.013,.071),(-.039,.068)],CARBON,46)
-            lathe('54 · Falco  /  heat sleeve',o,'y',[(-.025,.094),(-.021,.094),(-.018,.091),(-.016,.087)],ALLOY,44)
-            lathe('54 · Falco  /  anti-chafe ring',o,'y',[(-.017,.086),(-.012,.084),(-.012,.08),(-.016,.079)],STEEL,44)
+            lathe('54 · Garud  /  pipe flange',o,'y',[(-.068,.1),(-.033,.099),(-.017,.087),(-.013,.071),(-.039,.068)],CARBON,46)
+            lathe('54 · Garud  /  heat sleeve',o,'y',[(-.025,.094),(-.021,.094),(-.018,.091),(-.016,.087)],ALLOY,44)
+            lathe('54 · Garud  /  anti-chafe ring',o,'y',[(-.017,.086),(-.012,.084),(-.012,.08),(-.016,.079)],STEEL,44)
             for a in seq(0,tau,8)[:-1]:
                 key=(cx+.082*cos(a),tail+.008,.474+.082*sin(a))
-                lathe('54 · Falco  /  heat flange stud',key,'y',[(0.,.0038),(.0027,.0038),(.003,.0002)],SILVER,6)
-            lathe('54 · Falco  /  heat shield',o,'y',[(-.042,.078),(-.004,.076),(.001,.074),(.003,.071),(.0,.067),(-.013,.066)],STEEL,52)
-            lathe('54 · Falco  /  burnished lip',o,'y',[(0,.073),(.004,.072),(.004,.069),(.0,.067)],SILVER,52)
-            lathe('54 · Falco  /  inner baffle',o,'y',[(-.015,.061),(-.007,.058),(-.006,.055),(-.015,.054)],ALLOY,36)
-            lathe('54 · Falco  /  inner bore',o,'y',[(-.003,.067),(-.016,.063),(-.017,.001)],DARK,40)
+                lathe('54 · Garud  /  heat flange stud',key,'y',[(0.,.0038),(.0027,.0038),(.003,.0002)],SILVER,6)
+            lathe('54 · Garud  /  heat shield',o,'y',[(-.042,.078),(-.004,.076),(.001,.074),(.003,.071),(.0,.067),(-.013,.066)],STEEL,52)
+            lathe('54 · Garud  /  burnished lip',o,'y',[(0,.073),(.004,.072),(.004,.069),(.0,.067)],SILVER,52)
+            lathe('54 · Garud  /  inner baffle',o,'y',[(-.015,.061),(-.007,.058),(-.006,.055),(-.015,.054)],ALLOY,36)
+            lathe('54 · Garud  /  inner bore',o,'y',[(-.003,.067),(-.016,.063),(-.017,.001)],DARK,40)
         else:
-            lathe('54 · Falco  /  titanium tip',o,'y',[(-.061,.088),(0,.075),(0,.062)],SILVER,14)
-            lathe('54 · Falco  /  bore',o,'y',[(-.001,.062),(-.005,.001)],DARK,14)
+            lathe('54 · Garud  /  titanium tip',o,'y',[(-.061,.088),(0,.075),(0,.062)],SILVER,14)
+            lathe('54 · Garud  /  bore',o,'y',[(-.001,.062),(-.005,.001)],DARK,14)
 
     def aero(u,v,d=0):
         a=abs(u)
@@ -1977,34 +1977,34 @@ def falcoExits():
         X,y,_=onEnd(-1,x,max(z,.216),d)
         return X,y-.016-.032*sin(pi*v)+.002*a,z
     U=seq(-1,1,N(51,16))
-    grid('55 · Falco  /  venturi plane',U,seq(0,1,N(9,4)),aero,CARBON)
+    grid('55 · Garud  /  venturi plane',U,seq(0,1,N(9,4)),aero,CARBON)
     if lod:
         for s in (-1,1):
             for t in (.144,.341,.58,.762):
-                grid('55 · Falco  /  splitter',[-.014,.014],seq(.0,.866,3),lambda a,v:aero(s*(t+a),v,.03),ALLOY,rev=s<0)
-        block('55 · Falco  /  rain light',(0,tail+.046,.194),(.117,.012,.046),STOP)
+                grid('55 · Garud  /  splitter',[-.014,.014],seq(.0,.866,3),lambda a,v:aero(s*(t+a),v,.03),ALLOY,rev=s<0)
+        block('55 · Garud  /  rain light',(0,tail+.046,.194),(.117,.012,.046),STOP)
         return
-    grid('55 · Falco  /  venturi lip',U,[(0.,.003),(.043,.008),(.076,.005)],
+    grid('55 · Garud  /  venturi lip',U,[(0.,.003),(.043,.008),(.076,.005)],
          lambda u,p:aero(u,*p),ALLOY)
     for s in (-1,1):
         def tunnel(u,v,d=0):
             return aero(s*mix(.142+.035*v,.72-.118*v,u),mix(.103,.75,v),d)
-        grid('55 · Falco  /  venturi throat',seq(0,1,18),seq(0,1,5),lambda u,v:tunnel(u,v,.011),DARK,rev=s<0)
+        grid('55 · Garud  /  venturi throat',seq(0,1,18),seq(0,1,5),lambda u,v:tunnel(u,v,.011),DARK,rev=s<0)
         for t in (.144,.341,.58,.762):
             def strake(a,v):
                 p=t+.016*a
                 X,Y,Z=aero(s*p,v,.018)
                 return X,Y-.022*(1-v),Z-.012*(1-v)**3
-            grid('55 · Falco  /  splitter',[-.47,-.35,.35,.47],seq(0,.91,12),strake,CARBON,rev=s<0)
+            grid('55 · Garud  /  splitter',[-.47,-.35,.35,.47],seq(0,.91,12),strake,CARBON,rev=s<0)
             for k in (-.47,.47):
-                grid('55 · Falco  /  return',[0.,1.],seq(0,.91,12),lambda t,v:tuple(Vector(strake(k,v))+Vector((0,.198*t,.062*t))),PIANO,rev=(k*s)<0)
+                grid('55 · Garud  /  return',[0.,1.],seq(0,.91,12),lambda t,v:tuple(Vector(strake(k,v))+Vector((0,.198*t,.062*t))),PIANO,rev=(k*s)<0)
     def rain(x,z,d=0):
         return x,tail+.048+.34*x*x-d,z
-    plate('55 · Falco  /  rain lamp',rect(0,.194,.154,.073,.012,4),rain,PIANO,.062,.007)
+    plate('55 · Garud  /  rain lamp',rect(0,.194,.154,.073,.012,4),rain,PIANO,.062,.007)
     for j in range(3):
         for i in range(7):
             x=(i-3)*.016
-            plate('55 · Falco  /  rain lamp cell',rect(x,.194+(j-1)*.015,.013,.012,.002,1),lambda x,z,d:rain(x,z,d+.004),STOP,.004,0)
+            plate('55 · Garud  /  rain lamp cell',rect(x,.194+(j-1)*.015,.013,.012,.002,1),lambda x,z,d:rain(x,z,d+.004),STOP,.004,0)
 
 
 def falcoAero():
@@ -2021,9 +2021,9 @@ def falcoAero():
         section=[(-.83,-1.3),(-1.,-.53),(-.92,-.27),(-.72,-.092),(-.45,-.01),
                  (.27,0.),(.512,-.063),(.784,-.262),(.932,-.495),(.965,-.861),(.381,-1.016),(-.56,-1.212)]
         if lod:section=[section[i] for i in (0,2,4,6,9,10)]
-        grid('56 · Falco  /  flying buttress',seq(-2.083,-.335,N(31,8)),section,spar,PAINT,rev=s>0,closedV=True)
+        grid('56 · Garud  /  flying buttress',seq(-2.083,-.335,N(31,8)),section,spar,PAINT,rev=s>0,closedV=True)
         if lod:continue
-        grid('56 · Falco  /  inner carbon blade',seq(-1.803,-.86,16),[(-1.02,-.6),(-1.046,-1.67),(-.868,-1.558)],spar,CARBON,rev=s<0)
+        grid('56 · Garud  /  inner carbon blade',seq(-1.803,-.86,16),[(-1.02,-.6),(-1.046,-1.67),(-.868,-1.558)],spar,CARBON,rev=s<0)
         def duct(u,v,d=0):
             inner=.735-.052*v
             edge=.889-.052*v-.026*abs(2*v-1)**5
@@ -2031,16 +2031,16 @@ def falcoAero():
             y=mix(-1.867+.047*u,-1.17-.066*u,v)
             return againstSkin(onTop(x*s,y),d)
         U=seq(0,1,7);V=seq(0,1,14)
-        grid('56 · Falco  /  shoulder intake',U,V,lambda u,v:duct(u,v,.007),DARK,rev=s<0)
-        grid('56 · Falco  /  shoulder lip',rectangularBorder(U,V),
+        grid('56 · Garud  /  shoulder intake',U,V,lambda u,v:duct(u,v,.007),DARK,rev=s<0)
+        grid('56 · Garud  /  shoulder lip',rectangularBorder(U,V),
              [(-.144,-.001),(-.087,.008),(-.016,.01),(.052,.006)],
              lambda uv,p:duct(mix(uv[0],.5,p[0]),mix(uv[1],.5,p[0]*.317),p[1]),CARBON,rev=s<0,closedU=True)
         for t in seq(.087,.923,6):
-            grid('56 · Falco  /  shoulder louvre',U,[(-.054,.004),(-.034,.018),(.002,.021),(.047,.014)],
+            grid('56 · Garud  /  shoulder louvre',U,[(-.054,.004),(-.034,.018),(.002,.021),(.047,.014)],
                  lambda u,q:duct(u,t+q[0],q[1]),ALLOY,rev=s<0)
-            grid('56 · Falco  /  louvre edge',U,[-.031,-.023],lambda u,v:duct(u,t+v,.0198),STEEL,rev=s<0)
+            grid('56 · Garud  /  louvre edge',U,[-.031,-.023],lambda u,v:duct(u,t+v,.0198),STEEL,rev=s<0)
         gap=[onTop(s*x,y,.002) for x,y in curvepoints([(.635,-1.676),(.558,-1.843),(.544,-1.978),(.504,-2.083),(.337,-2.138),(0.,-2.154)],4)]
-        tube('56 · Falco  /  engine lid gap',gap,.0026,DARK,5)
+        tube('56 · Garud  /  engine lid gap',gap,.0026,DARK,5)
 
     def plenum(x,y,d=0):
         # The deck spans both the top of the engine bay and the foot of the canopy.
@@ -2053,68 +2053,68 @@ def falcoAero():
     def topPanel(u,v,d=0):
         return plenum(u*mix(.505,.409,v),mix(-2.001+.092*u*u,-.851-.047*u*u,v),d)
     U=seq(-1,1,N(23,8));V=seq(0,1,N(27,7))
-    grid('57 · Falco  /  intake plenum',U,V,lambda u,v:topPanel(u,v,.007 if not lod else .02),PIANO)
+    grid('57 · Garud  /  intake plenum',U,V,lambda u,v:topPanel(u,v,.007 if not lod else .02),PIANO)
     if not lod:
-        grid('57 · Falco  /  flange',rectangularBorder(U,V),
+        grid('57 · Garud  /  flange',rectangularBorder(U,V),
              [(-.022,.0),(-.012,.013),(.003,.017),(.016,.01)],
              lambda uv,p:topPanel(uv[0]*(1-p[0]),mix(uv[1],.5,p[0]),p[1]),ALLOY,closedU=True)
     for s in (-1,1):
         def camBox(u,v,d=0):
             return plenum(s*mix(.17,.335,u),mix(-1.801,-1.11,v),d)
         if lod:
-            grid('57 · Falco  /  cam cover',[0.,1.],seq(0,1,6),lambda u,v:camBox(u,v,.041),RED,rev=s<0)
-            grid('57 · Falco  /  cam panel',[.23,.864],seq(0,1,6),lambda u,v:camBox(u,v,.061),CARBON,rev=s<0)
-            grid('57 · Falco  /  bank return',seq(.055,.327,3),[.012,.086],
+            grid('57 · Garud  /  cam cover',[0.,1.],seq(0,1,6),lambda u,v:camBox(u,v,.041),RED,rev=s<0)
+            grid('57 · Garud  /  cam panel',[.23,.864],seq(0,1,6),lambda u,v:camBox(u,v,.061),CARBON,rev=s<0)
+            grid('57 · Garud  /  bank return',seq(.055,.327,3),[.012,.086],
                  lambda x,h:plenum(s*x,-1.826,h),ALLOY,rev=s<0)
             for j in range(5):
                 y=-1.717+j*.134
-                grid('57 · Falco  /  runner',seq(0,1,3),[-.039,.039],
+                grid('57 · Garud  /  runner',seq(0,1,3),[-.039,.039],
                      lambda u,h:plenum(s*(.055+.144*u),y+h,.047+.061*sin(pi*u*.895)),ALLOY,rev=s<0)
-                grid('57 · Falco  /  coil',[.417,.698],[-.046,.044],lambda a,h:camBox(a,.132+j*.187+h,.073),RED,rev=s<0)
+                grid('57 · Garud  /  coil',[.417,.698],[-.046,.044],lambda a,h:camBox(a,.132+j*.187+h,.073),RED,rev=s<0)
             if s==1:
-                grid('57 · Falco  /  spine',[-.079,.079],seq(-1.9,-1.03,7),
+                grid('57 · Garud  /  spine',[-.079,.079],seq(-1.9,-1.03,7),
                      lambda x,y:plenum(x,y,.084),CARBON)
             continue
         U=seq(0,1,8);V=seq(0,1,19)
-        grid('57 · Falco  /  cam cover',U,V,lambda u,v:camBox(u,v,.045+.015*sin(pi*u)*sin(pi*v)),CARBON,rev=s<0)
-        grid('57 · Falco  /  cam casing',rectangularBorder(U,V),[.007,.036,.045],
+        grid('57 · Garud  /  cam cover',U,V,lambda u,v:camBox(u,v,.045+.015*sin(pi*u)*sin(pi*v)),CARBON,rev=s<0)
+        grid('57 · Garud  /  cam casing',rectangularBorder(U,V),[.007,.036,.045],
              lambda uv,d:camBox(*uv,d),RED,closedU=True,rev=s<0)
         for t in (.15,.852):
-            grid('57 · Falco  /  machined fin',[t-.017,t+.017],V,
+            grid('57 · Garud  /  machined fin',[t-.017,t+.017],V,
                  lambda u,v:camBox(u,v,.046+.015*sin(pi*u)*sin(pi*v)),SILVER,rev=s<0)
         for j in range(5):
             y=-1.717+j*.134
             def stack(t):
                 return plenum(s*(.055+.144*t),y+.012*sin(pi*t),.042+.055*sin(pi*t*.895))
             line=[stack(t) for t in seq(0,1,11)]
-            tube('57 · Falco  /  induction runner',line,.034,ALLOY,11)
-            tube('57 · Falco  /  runner ring',line[2:4],.036,SILVER,11)
-            tube('57 · Falco  /  runner collar',line[8:],.0375,RED,10)
-            tube('57 · Falco  /  band clamp',[stack(.741),stack(.794)],.0381,STEEL,10)
+            tube('57 · Garud  /  induction runner',line,.034,ALLOY,11)
+            tube('57 · Garud  /  runner ring',line[2:4],.036,SILVER,11)
+            tube('57 · Garud  /  runner collar',line[8:],.0375,RED,10)
+            tube('57 · Garud  /  band clamp',[stack(.741),stack(.794)],.0381,STEEL,10)
             def coil(x,z,d=0):
                 return plenum(s*(.268+x),y+z,.068+d)
-            plate('57 · Falco  /  coil cover',rect(0,0,.056,.079,.011,2),coil,RED,.031,.0,rev=s<0)
+            plate('57 · Garud  /  coil cover',rect(0,0,.056,.079,.011,2),coil,RED,.031,.0,rev=s<0)
             X,Y,Z=coil(0,0)
-            lathe('57 · Falco  /  ignition cap',(X,Y,Z),'z',[(-.008,.012),(.007,.013),(.011,.008),(.011,.001)],PIANO,9)
+            lathe('57 · Garud  /  ignition cap',(X,Y,Z),'z',[(-.008,.012),(.007,.013),(.011,.008),(.011,.001)],PIANO,9)
             # Ignition leads tuck under the outboard harness.
-            tube('57 · Falco  /  lead',[coil(x,h,d) for x,h,d in
+            tube('57 · Garud  /  lead',[coil(x,h,d) for x,h,d in
                  ((0,0,.002),(.013,-.009,.013),(.042,-.043,.005),(.072,-.051,-.041))],.0053,DARK,5)
             for x in (.191,.313):
                 X,Y,Z=plenum(s*x,y,.062)
-                lathe('57 · Falco  /  cam bolt',(X,Y,Z),'z',[(-.012,.009),(.0,.009),(.002,.004),(.002,.001)],STEEL,6)
+                lathe('57 · Garud  /  cam bolt',(X,Y,Z),'z',[(-.012,.009),(.0,.009),(.002,.004),(.002,.001)],STEEL,6)
         for i in range(6):
-            grid('57 · Falco  /  cooling gills',seq(0,1,4),[(-.036,.013),(-.026,.028),(.023,.026),(.031,.018)],
+            grid('57 · Garud  /  cooling gills',seq(0,1,4),[(-.036,.013),(-.026,.028),(.023,.026),(.031,.018)],
                  lambda u,q:plenum(s*(.353+u*.064),-1.806+i*.117+.033*u+q[0],q[1]),ALLOY,rev=s<0)
-        tube('57 · Falco  /  wiring loom',[plenum(s*.339,y,.021) for y in seq(-1.765,-1.126,12)],.009,PIANO,7)
+        tube('57 · Garud  /  wiring loom',[plenum(s*.339,y,.021) for y in seq(-1.765,-1.126,12)],.009,PIANO,7)
         # Each bank cools through a recessed grille below its last cam lobe.
         def breather(u,v,d=0):
             return plenum(s*(.125+.209*u),-1.955+.135*v+.013*u,.014+d)
         U=seq(0,1,6);V=seq(0,1,4)
-        grid('57 · Falco  /  heat relief',U,V,breather,DARK,rev=s<0)
-        grid('57 · Falco  /  relief flange',rectangularBorder(U,V),
+        grid('57 · Garud  /  heat relief',U,V,breather,DARK,rev=s<0)
+        grid('57 · Garud  /  relief flange',rectangularBorder(U,V),
              [(-.137,-.009),(-.084,.005),(-.001,.006),(.031,.001)],
              lambda uv,p:breather(mix(uv[0],.5,p[0]*.714),mix(uv[1],.5,p[0]),p[1]),CARBON,rev=s<0,closedU=True)
-        honeycomb('57 · Falco  /  relief mesh',8,4,lambda u,v:breather(.028+.944*u,.04+.91*v,.003),ALLOY,s<0)
+        honeycomb('57 · Garud  /  relief mesh',8,4,lambda u,v:breather(.028+.944*u,.04+.91*v,.003),ALLOY,s<0)
     if not lod:
         # Closed intake bridge, sloped end plate and cast engine badge.
         def crest(u,v,d=0):
@@ -2122,33 +2122,33 @@ def falcoAero():
             depth=.011+.082*smooth(0,.117,v)-.025*smooth(.84,1.,v)
             return plenum(w*u,-1.972+.992*v,d+depth*(1-.65*u**6))
         U=seq(-1.,1.,13);V=[0.,.019,.046,.078,.099,.117]+seq(.142,1.,24)
-        grid('57 · Falco  /  intake bridge',U,V,crest,CARBON)
+        grid('57 · Garud  /  intake bridge',U,V,crest,CARBON)
         for s in (-1,1):
-            grid('57 · Falco  /  bridge return',V,[-.032,.0],lambda v,d:crest(s,v,d),PIANO,rev=s<0)
-            grid('57 · Falco  /  nickel strip',[-.027,.028],V,lambda u,v:crest(s*(.68+u),v,.0023),SILVER,rev=s<0)
+            grid('57 · Garud  /  bridge return',V,[-.032,.0],lambda v,d:crest(s,v,d),PIANO,rev=s<0)
+            grid('57 · Garud  /  nickel strip',[-.027,.028],V,lambda u,v:crest(s*(.68+u),v,.0023),SILVER,rev=s<0)
         def number(x,z,d):
             return crest(x/.093,.061+.647*z,.0065+d)
-        legend('57 · Falco  /  engine plaque','V10',number,0,0,.038,.031,.036,.0065,IVORY,raised=True)
-        legend('57 · Falco  /  trade mark','VERONA',lambda x,y,d:crest(y/.082,.504-x,.005+d),
+        legend('57 · Garud  /  engine plaque','V10',number,0,0,.038,.031,.036,.0065,IVORY,raised=True)
+        legend('57 · Garud  /  trade mark','VERONA',lambda x,y,d:crest(y/.082,.504-x,.005+d),
                0,0,.046,.041,.067,.007,SILVER,raised=True)
         for i in range(3):
-            grid('57 · Falco  /  cover chevron',[-.532,0.,.532],[0.,.016],
+            grid('57 · Garud  /  cover chevron',[-.532,0.,.532],[0.,.016],
                  lambda x,t:crest(x,.138+i*.043+.031*abs(x/.548)+t,.0033),RED if i==0 else ALLOY)
         # Twin diagonal braces attach to reinforced bosses under the side spars.
         for s in (-1,1):
             socket=plenum(s*.397,-1.862,.012)
-            lathe('57 · Falco  /  brace socket',socket,'z',[(-.012,.047),(.005,.047),(.014,.042),(.019,.032),(.016,.0002)],ALLOY,14)
-            lathe('57 · Falco  /  pivot',socket,'z',[(.012,.022),(.041,.019),(.048,.011),(.048,.001)],STEEL,8)
+            lathe('57 · Garud  /  brace socket',socket,'z',[(-.012,.047),(.005,.047),(.014,.042),(.019,.032),(.016,.0002)],ALLOY,14)
+            lathe('57 · Garud  /  pivot',socket,'z',[(.012,.022),(.041,.019),(.048,.011),(.048,.001)],STEEL,8)
             path=[(.401,-1.866,.043),(.393,-1.844,.056),(.324,-1.704,.104),
                   (.252,-1.56,.141),(.167,-1.386,.154),(.095,-1.225,.149),
                   (.061,-1.147,.134),(.042,-1.105,.074)]
             points=[plenum(s*x,y,d) for x,y,d in curvepoints(path,3)]
-            tube('57 · Falco  /  torsion brace',points,.014,ALLOY,8)
-            tube('57 · Falco  /  lower brace collar',points[3:5],.017,STEEL,9)
-            tube('57 · Falco  /  upper brace collar',points[-4:-2],.017,STEEL,9)
+            tube('57 · Garud  /  torsion brace',points,.014,ALLOY,8)
+            tube('57 · Garud  /  lower brace collar',points[3:5],.017,STEEL,9)
+            tube('57 · Garud  /  upper brace collar',points[-4:-2],.017,STEEL,9)
     for j in range(4):
         t=-1.199+j*.099
-        grid('57 · Falco  /  rear quarter slat',seq(-.398,.398,N(17,5)),
+        grid('57 · Garud  /  rear quarter slat',seq(-.398,.398,N(17,5)),
              [(-.031,.076),(.046,.067)] if lod else [(-.037,.053),(-.024,.071),(.024,.068),(.038,.062)],
              lambda x,p:plenum(x,t+p[0]+x*x*.184,p[1]),CARBON)
 
@@ -2160,12 +2160,12 @@ def falcoBow():
         z=.144+.196*v+.019*u*u+.021*u**10*(1-2*v)
         return onEnd(1,x,z,d)
     U=seq(-1,1,N(23,7));V=seq(0,1,N(7,3))
-    grid('58 · Falco  /  intake',U,V,lambda u,v:mouth(u,v,.013 if not lod else .023),DARK,rev=True)
+    grid('58 · Garud  /  intake',U,V,lambda u,v:mouth(u,v,.013 if not lod else .023),DARK,rev=True)
     if not lod:
-        grid('58 · Falco  /  intake surround',rectangularBorder(U,V),
+        grid('58 · Garud  /  intake surround',rectangularBorder(U,V),
              [(-.047,.001),(-.019,.025),(.011,.029),(.043,.024),(.066,.012)],
              lambda uv,p:mouth(uv[0]*(1-p[0]),mix(uv[1],.5,p[0]*2),p[1]),CARBON,rev=True,closedU=True)
-        honeycomb('58 · Falco  /  centre mesh',24,6,lambda u,v:mouth(.913*(2*u-1),.101+.782*v,.016),ACCENT,True)
+        honeycomb('58 · Garud  /  centre mesh',24,6,lambda u,v:mouth(.913*(2*u-1),.101+.782*v,.016),ACCENT,True)
     for s in (-1,1):
         def pod(u,v,d=0):
             x=mix(.452-.124*v,.622+.076*v,u)
@@ -2173,37 +2173,37 @@ def falcoBow():
             z=.151+.216*v+.051*u+.012*abs(2*u-1)**8*(1-2*v)
             return onEnd(1,x*s,z,d)
         U=seq(0,1,N(13,5));V=seq(0,1,N(10,4))
-        grid('58 · Falco  /  side pod',U,V,lambda u,v:pod(u,v,.015 if not lod else .027),DARK,rev=s>0)
+        grid('58 · Garud  /  side pod',U,V,lambda u,v:pod(u,v,.015 if not lod else .027),DARK,rev=s>0)
         if not lod:
-            grid('58 · Falco  /  side surround',rectangularBorder(U,V),
+            grid('58 · Garud  /  side surround',rectangularBorder(U,V),
                  [(-.044,.003),(-.018,.021),(.013,.029),(.049,.021),(.052,.012)],
                  lambda uv,p:pod(mix(uv[0],.5,p[0]*1.3),mix(uv[1],.5,p[0]),p[1]),PIANO,rev=s>0,closedU=True)
-            honeycomb('58 · Falco  /  side mesh',9,7,lambda u,v:pod(.093+.817*u,.073+.858*v,.017),ACCENT,s>0)
-        grid('58 · Falco  /  turning vane',U,[-.052,.007,.036],
+            honeycomb('58 · Garud  /  side mesh',9,7,lambda u,v:pod(.093+.817*u,.073+.858*v,.017),ACCENT,s>0)
+        grid('58 · Garud  /  turning vane',U,[-.052,.007,.036],
              lambda u,t:pod(u,.51-.215*u+t,.039+.011*(t>.0)),CARBON,rev=s>0)
-        grid('58 · Falco  /  blade',U,[-1.,1.],lambda u,t:pod(.059+.882*u,.794+.086*u+.024*t,.041),WHITE,rev=s>0)
+        grid('58 · Garud  /  blade',U,[-1.,1.],lambda u,t:pod(.059+.882*u,.794+.086*u+.024*t,.041),WHITE,rev=s>0)
         if not lod:
             # At the outer corners a curved carbon blade turns the flow past each wheel.
             def diveplane(u,v):
                 y=1.858+.271*u-.022*v
                 z=.224+.086*u-.047*v
                 return onSide(s,y,z,.013+.052*v*sin(pi*u))
-            grid('58 · Falco  /  dive plane',seq(0,1,13),[0.,.079,.718,1.],diveplane,CARBON,rev=s>0)
-            tube('58 · Falco  /  dive plane edge',[diveplane(u,1) for u in seq(0,1,13)],.005,ALLOY,5)
+            grid('58 · Garud  /  dive plane',seq(0,1,13),[0.,.079,.718,1.],diveplane,CARBON,rev=s>0)
+            tube('58 · Garud  /  dive plane edge',[diveplane(u,1) for u in seq(0,1,13)],.005,ALLOY,5)
     def splitter(u,p):
         x=.899*u
         y=nose-.009-.046*u*u-.334*u**4-.137*u**12+p[0]
         z=.082+.031*u*u+p[1]
         return x,y,z
     section=[(-.193,.04),(-.057,.001),(.012,.002),(.024,.012),(.021,.022),(.006,.026),(-.091,.033),(-.136,.069),(-.18,.083)]
-    grid('58 · Falco  /  front splitter',seq(-1,1,N(55,16)),section if not lod else [section[i] for i in (0,2,4,8)],
+    grid('58 · Garud  /  front splitter',seq(-1,1,N(55,16)),section if not lod else [section[i] for i in (0,2,4,8)],
          splitter,CARBON,rev=True)
     if not lod:
-        grid('58 · Falco  /  leading edge',seq(-1,1,55),[(.023,.013),(.024,.019)],splitter,RED,rev=True)
+        grid('58 · Garud  /  leading edge',seq(-1,1,55),[(.023,.013),(.024,.019)],splitter,RED,rev=True)
         for k in (-.81,-.514,.514,.81):
             stays=[splitter(k,(-.051-t*.147,.021+t*.12)) for t in (0.,.09,.92,1.)]
-            tube('58 · Falco  /  splitter stay',stays,[.011,.0065,.0065,.01],STEEL,8)
-            ellipsoid('58 · Falco  /  stay seat',stays[1],(.015,.018,.009),ALLOY,10,5)
+            tube('58 · Garud  /  splitter stay',stays,[.011,.0065,.0065,.01],STEEL,8)
+            ellipsoid('58 · Garud  /  stay seat',stays[1],(.015,.018,.009),ALLOY,10,5)
 
 
 def falcoOptics():
@@ -2217,17 +2217,17 @@ def falcoOptics():
             X,Y,Z=onTop(x*s,y)
             return X,Y+.294*d,Z+d
         U=seq(0,1,N(28,9));V=seq(-1,1,N(8,3))
-        grid('59 · Falco  /  optical tray',U,V,lambda u,v:headlight(u,v,.009 if not lod else .013),PIANO,rev=s<0)
+        grid('59 · Garud  /  optical tray',U,V,lambda u,v:headlight(u,v,.009 if not lod else .013),PIANO,rev=s<0)
         if not lod:
             def edge(uv,p):
                 return headlight(mix(uv[0],.5,p[0]*.39),uv[1]*(1-p[0]),p[1])
-            grid('59 · Falco  /  weatherstrip',rectangularBorder(U,V),
+            grid('59 · Garud  /  weatherstrip',rectangularBorder(U,V),
                  [(-.041,-.005),(-.029,.006),(-.013,.011),(.009,.012),(.053,.009)],
                  edge,DARK,rev=s<0,closedU=True)
-            grid('59 · Falco  /  brushed mask',rectangularBorder(U,V),
+            grid('59 · Garud  /  brushed mask',rectangularBorder(U,V),
                  [(-.008,.0119),(.009,.013),(.045,.012),(.066,.009)],edge,STEEL,rev=s<0,closedU=True)
         for u,r,j in ((.282,.042,28),(.515,.036,24)):
-            lampCartridge('59 · Falco bi-LED',s,headlight(u,-.162,.011),r,j)
+            lampCartridge('59 · Garud bi-LED',s,headlight(u,-.162,.011),r,j)
         # Three obliquely cut depth steps fill the cornering reflector.
         for j in range(3):
             mid=.687+.074*j
@@ -2237,11 +2237,11 @@ def falcoOptics():
                 return headlight(mid-.022*t+h,v,d)
             A=seq(-1,1,N(6,1))
             if not lod:
-                grid('59 · Falco  /  cornering cup',A,
+                grid('59 · Garud  /  cornering cup',A,
                      [(-.037,.007),(-.023,.024),(.01,.023),(.03,.009)],vane,ALLOY,rev=s>0)
-                grid('59 · Falco  /  silvered carrier',A,[(-.021,.022),(-.016,.025),(.007,.0235)],
+                grid('59 · Garud  /  silvered carrier',A,[(-.021,.022),(-.016,.025),(.007,.0235)],
                      vane,CHROME,rev=s>0,smooth=False)
-            grid('59 · Falco  /  light fin',A,[(-.003,.025),(.011,.026)],vane,WHITE,rev=s>0)
+            grid('59 · Garud  /  light fin',A,[(-.003,.025),(.011,.026)],vane,WHITE,rev=s>0)
         def brow(u,p):
             t,d=p
             v=.609-.955*u**13
@@ -2249,27 +2249,27 @@ def falcoOptics():
             return headlight(u,v+t*w,d)
         U=seq(.021,.978,N(34,11))
         if not lod:
-            grid('59 · Falco  /  scythe socket',U,[(-.182,.009),(-.133,.018),(.123,.018),(.158,.009)],brow,ALLOY,rev=s<0)
-            grid('59 · Falco  /  scythe diffuser',U,[(-.132,.018),(-.104,.021),(.094,.021),(.123,.018)],
+            grid('59 · Garud  /  scythe socket',U,[(-.182,.009),(-.133,.018),(.123,.018),(.158,.009)],brow,ALLOY,rev=s<0)
+            grid('59 · Garud  /  scythe diffuser',U,[(-.132,.018),(-.104,.021),(.094,.021),(.123,.018)],
                  brow,SILVER,rev=s<0)
-        grid('59 · Falco  /  scythe light',U,
+        grid('59 · Garud  /  scythe light',U,
              [(-.081,.023),(-.057,.024),(.056,.024),(.077,.023)] if not lod else [(-.126,.022),(.11,.022)],
              brow,WHITE,rev=s<0)
         if lod:
             def well(a,b,d):
                 return onTop(s*mix(.112+.075*b,.337+.082*b,a),mix(1.291+.033*a,1.794-.152*a,b),d)
-            grid('59 · Falco  /  hood slot',seq(0,1,3),seq(0,1,4),
+            grid('59 · Garud  /  hood slot',seq(0,1,3),seq(0,1,4),
                  lambda u,v:well(u,v,.018),DARK,rev=s<0)
             for v in (.166,.37,.599,.823):
-                grid('59 · Falco  /  guide vane',seq(0,1,3),[v-.047,v+.047],
+                grid('59 · Garud  /  guide vane',seq(0,1,3),[v-.047,v+.047],
                      lambda a,b:well(a,b,.029),ALLOY,rev=s<0)
             continue
         # Ground-in extraction cuts read as small light bands at close range.
         for u in seq(.077,.927,24):
-            grid('59 · Falco  /  facets',[u-.0022,u+.0022],[(-.126,.0221),(-.079,.0237)],brow,CHROME,rev=s<0)
-        grid('59 · Falco  /  return blade',seq(.61,.936,14),[-1.,1.],
+            grid('59 · Garud  /  facets',[u-.0022,u+.0022],[(-.126,.0221),(-.079,.0237)],brow,CHROME,rev=s<0)
+        grid('59 · Garud  /  return blade',seq(.61,.936,14),[-1.,1.],
              lambda u,t:headlight(u,-.891+.524*smooth(.832,.961,u)+t*.03,.016),SILVER,rev=s<0)
-        grid('59 · Falco  /  outer indicator',seq(.85,.91,6),[-1.,1.],
+        grid('59 · Garud  /  outer indicator',seq(.85,.91,6),[-1.,1.],
              lambda u,t:headlight(u,-.432+.612*(u-.85)+.121*t,.018),GOLD,rev=s<0)
 
 
@@ -2278,25 +2278,25 @@ def falcoOptics():
             y=mix(1.291+.033*u,1.794-.152*u,v)
             return onTop(x*s,y,d)
         U=seq(0,1,9);V=seq(0,1,14)
-        grid('59 · Falco  /  hood extractor',U,V,lambda u,v:vent(u,v,.006),DARK,rev=s<0)
-        grid('59 · Falco  /  extractor flange',rectangularBorder(U,V),
+        grid('59 · Garud  /  hood extractor',U,V,lambda u,v:vent(u,v,.006),DARK,rev=s<0)
+        grid('59 · Garud  /  extractor flange',rectangularBorder(U,V),
              [(-.113,.001),(-.069,.013),(.0,.015),(.041,.006)],
              lambda uv,p:vent(mix(uv[0],.5,p[0]),mix(uv[1],.5,p[0]*.33),p[1]),CARBON,rev=s<0,closedU=True)
         for v in seq(.11,.874,5):
-            grid('59 · Falco  /  guide vane',U,[(-.037,.007),(-.021,.028),(.024,.027),(.046,.015)],
+            grid('59 · Garud  /  guide vane',U,[(-.037,.007),(-.021,.028),(.024,.027),(.046,.015)],
                  lambda u,p:vent(u,v+p[0],p[1]),CARBON,rev=s<0)
-            grid('59 · Falco  /  guide vane trim',U,[-.021,-.016],lambda u,t:vent(u,v+t,.029),STEEL,rev=s<0)
+            grid('59 · Garud  /  guide vane trim',U,[-.021,-.016],lambda u,t:vent(u,v+t,.029),STEEL,rev=s<0)
         gap=[againstSkin(onTop(s*x,y),.002) for x,y in curvepoints([(.659,.752),(.623,.917),(.582,1.171),(.529,1.491),(.471,1.807),(.397,2.025),(.153,2.164),(0.,2.183)],5)]
-        tube('59 · Falco  /  hood gap',gap,.0026,DARK,5)
+        tube('59 · Garud  /  hood gap',gap,.0026,DARK,5)
     if not lod:
         def badge(x,y,d):
             return againstSkin(onTop(-x,2.035-y),d)
         path=[(-.044,.037),(-.038,.052),(.038,.052),(.044,.037),(.035,-.004),(.012,-.041),(0.,-.055),(-.012,-.041),(-.035,-.004)]
-        grid('59 · Falco  /  shield rim',path,[(1.,.001),(.985,.005),(.913,.006),(.893,.005)],
+        grid('59 · Garud  /  shield rim',path,[(1.,.001),(.985,.005),(.913,.006),(.893,.005)],
              lambda p,q:badge(p[0]*q[0],p[1]*q[0],q[1]),SILVER,closedU=True,rev=True)
-        grid('59 · Falco  /  shield',path,[(.908,.005),(.689,.007),(.013,.007)],
+        grid('59 · Garud  /  shield',path,[(.908,.005),(.689,.007),(.013,.007)],
              lambda p,q:badge(p[0]*q[0],p[1]*q[0],q[1]),PIANO,closedU=True,rev=True)
-        legend('59 · Falco  /  crest','V',lambda x,y,d:badge(x,y,.012+d),0,.008,.047,.044,.045,.009,IVORY,raised=True)
+        legend('59 · Garud  /  crest','V',lambda x,y,d:badge(x,y,.012+d),0,.008,.047,.044,.045,.009,IVORY,raised=True)
 
 
 def classicTrim():
@@ -2327,44 +2327,44 @@ def classicTrim():
                 h=height(y)+z
                 x,q,r=project(s*sideX(y,h),y,h)
                 return x+s*d,q,r
-            grid('60 · Strale  /  rubbing strip',U,profile,molding,PIANO,rev=s<0)
+            grid('60 · Baan  /  rubbing strip',U,profile,molding,PIANO,rev=s<0)
             if not lod:
-                grid('60 · Strale  /  fine line',U,bright,molding,SILVER,rev=s<0)
+                grid('60 · Baan  /  fine line',U,bright,molding,SILVER,rev=s<0)
                 for k,v in enumerate((startY,endY)):
                     if v==tail or v==nose:continue
                     cap=[molding(v,p) for p in profile]
-                    mesh('60 · Strale  /  rubber stop',cap,[tuple(range(len(cap)))[::s*(1-2*k)]],PIANO,False)
+                    mesh('60 · Baan  /  rubber stop',cap,[tuple(range(len(cap)))[::s*(1-2*k)]],PIANO,False)
         if lod:
             for t in (.26,.529,.815):
-                grid('60 · Strale  /  quarter blind',seq(.025,.275,4),[-.055,.046],
+                grid('60 · Baan  /  quarter blind',seq(.025,.275,4),[-.055,.046],
                      lambda u,h:sideLight(u,t+h,s,.014),PIANO,rev=s>0)
-            grid('60 · Strale  /  door strip',seq(-.552,.528,5),[.222,.235],lambda y,h:onSide(s,y,h,.012),GOLD,rev=s<0)
+            grid('60 · Baan  /  door strip',seq(-.552,.528,5),[.222,.235],lambda y,h:onSide(s,y,h,.012),GOLD,rev=s<0)
             continue
         for axle,r in zip(axles,(wr,wf)):
             arch=[onSide(s,axle+(r+.03)*sin(t),r+(r+.03)*cos(t),.0014) for t in seq(-pi*.5,pi*.5,29)]
             for k in seq(.941,.043,5):
                 arch.insert(0,onSide(s,axle-r-.029-.022*(1-k)**2,mix(.171,r,k),.0014))
                 arch.append(onSide(s,axle+r+.029+.022*(1-k)**2,mix(.171,r,k),.0014))
-            tube('60 · Strale  /  arch welt',arch,.0045,PIANO,5)
+            tube('60 · Baan  /  arch welt',arch,.0045,PIANO,5)
             for a in seq(-pi*.47,pi*.47,7):
                 y=axle+(r+.064)*sin(a)
                 z=r+(r+.064)*cos(a)
-                ellipsoid('60 · Strale  /  flare fastener',onSide(s,y,z,.002),(.003,.0056,.0056),STEEL,9,4)
+                ellipsoid('60 · Baan  /  flare fastener',onSide(s,y,z,.002),(.003,.0056,.0056),STEEL,9,4)
         # Through the rear quarter panes, the dark fins read as vents from a distance.
         U=seq(.018,.285,15)
         for t in seq(.121,.857,4):
-            grid('60 · Strale  /  quarter blind',U,[(-.048,.013),(.024,.022),(.071,.011)],
+            grid('60 · Baan  /  quarter blind',U,[(-.048,.013),(.024,.022),(.071,.011)],
                  lambda u,p:sideLight(u,t+p[0],s,p[1]),PIANO,rev=s>0)
         for v in (0.,1.):
-            tube('60 · Strale  /  window brightwork',[sideLight(u,v,s,.013) for u in seq(0,1,32)],.0037,SILVER,5)
+            tube('60 · Baan  /  window brightwork',[sideLight(u,v,s,.013) for u in seq(0,1,32)],.0037,SILVER,5)
         lock=onSide(s,-.462,.675,.001)
-        lathe('60 · Strale  /  door lock',lock,'x',
+        lathe('60 · Baan  /  door lock',lock,'x',
               [(-s*.003,.012),(s*.004,.012),(s*.006,.01),(s*.006,.001)],SILVER,16,rev=s<0)
-        block('60 · Strale  /  lock slot',(lock[0]+s*.0064,lock[1],lock[2]),(.001,.0024,.012),DARK)
+        block('60 · Baan  /  lock slot',(lock[0]+s*.0064,lock[1],lock[2]),(.001,.0024,.012),DARK)
         for z in (.221,.235):
-            grid('60 · Strale  /  sill pinstripe',seq(-.558,.53,24),[-.0024,.0024],
+            grid('60 · Baan  /  sill pinstripe',seq(-.558,.53,24),[-.0024,.0024],
                  lambda y,h:onSide(s,y,z+h,.003),GOLD,rev=s<0)
-        legend('60 · Strale  /  turbo decal','TURBO',lambda x,z,d:onSide(s,x*s-.199,z,.0032),0,.323,.044,.059,.074,.0081,GOLD,.463)
+        legend('60 · Baan  /  turbo decal','TURBO',lambda x,z,d:onSide(s,x*s-.199,z,.0032),0,.323,.044,.059,.074,.0081,GOLD,.463)
 
     for e,y in ((-1,tail),(1,nose)):
         U=seq(-1,1,N(56,24))
@@ -2373,8 +2373,8 @@ def classicTrim():
             z,d=p[1]
             h=height(y)+z
             return onEnd(e,u*sideX(y,h),h,d*(1-.62*abs(u)**10))
-        grid('60 · Strale  /  bumper',U,profile,bumperFace,PIANO,rev=e>0)
-        if not lod:grid('60 · Strale  /  bumper cap',U,bright,bumperFace,SILVER,rev=e>0)
+        grid('60 · Baan  /  bumper',U,profile,bumperFace,PIANO,rev=e>0)
+        if not lod:grid('60 · Baan  /  bumper cap',U,bright,bumperFace,SILVER,rev=e>0)
         for s in (-1,1):
             def corner(a,p):
                 z,d=p[1]
@@ -2382,8 +2382,8 @@ def classicTrim():
                 x,q,r=onEnd(e,s*sideX(y,h),h,.38*d*cos(a))
                 return x+s*d*sin(a),q,r
             A=seq(0,pi*.5,N(6,1))
-            grid('60 · Strale  /  bumper corner',A,profile,corner,PIANO,rev=e*s>0)
-            if not lod:grid('60 · Strale  /  corner trim',A,bright,corner,SILVER,rev=e*s>0)
+            grid('60 · Baan  /  bumper corner',A,profile,corner,PIANO,rev=e*s>0)
+            if not lod:grid('60 · Baan  /  corner trim',A,bright,corner,SILVER,rev=e*s>0)
 
 
 def straleTail():
@@ -2392,50 +2392,50 @@ def straleTail():
     U=seq(-1,1,N(48,15))
     def grille(u,v,d):
         return rear(u*(.867-.018*(2*v-1)**10),.557+.207*v,d)
-    grid('61 · Strale  /  rear grille',U,seq(0,1,N(8,3)),lambda u,v:grille(u,v,.011 if not lod else .022),DARK)
+    grid('61 · Baan  /  rear grille',U,seq(0,1,N(8,3)),lambda u,v:grille(u,v,.011 if not lod else .022),DARK)
     if not lod:
         V=seq(0,1,8)
-        grid('61 · Strale  /  grille reveal',rectangularBorder(U,V),
+        grid('61 · Baan  /  grille reveal',rectangularBorder(U,V),
              [(-.017,.002),(-.009,.013),(.002,.021),(.009,.02),(.017,.01)],
              lambda uv,p:grille(uv[0]*(1-p[0]),mix(uv[1],.5,p[0]*2),p[1]),ALLOY,closedU=True)
         for i,z in enumerate(seq(.118,.875,8)):
-            grid('61 · Strale  /  cooling ribs',U,[(-.019,.013),(.004,.019),(.017,.017)],
+            grid('61 · Baan  /  cooling ribs',U,[(-.019,.013),(.004,.019),(.017,.017)],
                  lambda u,p:grille(.982*u,z+p[0],p[1]),ACCENT)
-        grid('61 · Strale  /  badge recess',seq(-.338,.338,18),[.606,.713],
+        grid('61 · Baan  /  badge recess',seq(-.338,.338,18),[.606,.713],
              lambda x,z:rear(x,z,.023),PIANO)
-    legend('61 · Strale  /  rear casting','VERONA',lambda x,z,d:rear(x,z,.031+d),0,.68,.028,.047,.096,.0062,IVORY,raised=not lod)
+    legend('61 · Baan  /  rear casting','VERONA',lambda x,z,d:rear(x,z,.031+d),0,.68,.028,.047,.096,.0062,IVORY,raised=not lod)
     if lod:
         for x in (-.714,-.286,.286,.714):
-            block('61 · Strale  /  bumper guard',rear(x,.521,.027),(.061,.049,.12),DARK)
+            block('61 · Baan  /  bumper guard',rear(x,.521,.027),(.061,.049,.12),DARK)
         for s in (-1,1):
             for z in (.312,.364,.416):
-                grid('61 · Strale  /  rear slat',seq(.322,.631,4),[z-.009,z+.009],
+                grid('61 · Baan  /  rear slat',seq(.322,.631,4),[z-.009,z+.009],
                      lambda x,y:onEnd(-1,s*x,y,.033),ALLOY,rev=s<0)
-    legend('61 · Strale  /  designation','STRALE',lambda x,z,d:rear(x,z,.031+d),-.047,.626,.024,.027,.039,.0046,SILVER,.26,not lod)
-    legend('61 · Strale  /  badge','82',lambda x,z,d:rear(x,z,.031+d),.113,.626,.024,.027,.037,.005,GOLD,.26,not lod)
+    legend('61 · Baan  /  designation','STRALE',lambda x,z,d:rear(x,z,.031+d),-.047,.626,.024,.027,.039,.0046,SILVER,.26,not lod)
+    legend('61 · Baan  /  badge','82',lambda x,z,d:rear(x,z,.031+d),.113,.626,.024,.027,.037,.005,GOLD,.26,not lod)
     for s in (-1,1):
         for k,c in enumerate((.486,.713)):
             z=.663+lightRise(c)
             o=(s*c,tail+.026+.043*c*c,z)
             if lod:
-                lathe('62 · Strale  /  rear bezel',o,'y',[(-.044,.099),(0,.095),(.005,.086)],ALLOY,16)
-                lathe('62 · Strale  /  tail light',o,'y',[(0,.089),(.012,.061)],LED,16)
-                lathe('62 · Strale  /  stop',o,'y',[(.011,.062),(.016,.033)],STOP,16)
-                lathe('62 · Strale  /  inserts',o,'y',[(.016,.035),(.021,.0001)],GOLD if k else WHITE,12)
+                lathe('62 · Baan  /  rear bezel',o,'y',[(-.044,.099),(0,.095),(.005,.086)],ALLOY,16)
+                lathe('62 · Baan  /  tail light',o,'y',[(0,.089),(.012,.061)],LED,16)
+                lathe('62 · Baan  /  stop',o,'y',[(.011,.062),(.016,.033)],STOP,16)
+                lathe('62 · Baan  /  inserts',o,'y',[(.016,.035),(.021,.0001)],GOLD if k else WHITE,12)
                 continue
-            lathe('62 · Strale  /  lamp cup',o,'y',[(-.065,.104),(-.014,.104),(-.007,.102),(-.002,.097),(-.001,.089)],PIANO,42)
-            lathe('62 · Strale  /  spun bezel',o,'y',[(-.006,.097),(0,.097),(.003,.094),(.003,.091),(-.003,.088)],SILVER,42)
-            lathe('62 · Strale  /  prismatic lens',o,'y',[(-.004,.092),(.005,.089),(.011,.084),(.018,.071),(.024,.043),(.025,.009)],RUBY,44)
-            lathe('62 · Strale  /  luminous ring',o,'y',[(.009,.085),(.013,.083),(.017,.077),(.019,.073)],LED,44)
-            lathe('62 · Strale  /  brake reflector',o,'y',[(.018,.068),(.022,.063),(.025,.049),(.026,.037)],STOP,44)
+            lathe('62 · Baan  /  lamp cup',o,'y',[(-.065,.104),(-.014,.104),(-.007,.102),(-.002,.097),(-.001,.089)],PIANO,42)
+            lathe('62 · Baan  /  spun bezel',o,'y',[(-.006,.097),(0,.097),(.003,.094),(.003,.091),(-.003,.088)],SILVER,42)
+            lathe('62 · Baan  /  prismatic lens',o,'y',[(-.004,.092),(.005,.089),(.011,.084),(.018,.071),(.024,.043),(.025,.009)],RUBY,44)
+            lathe('62 · Baan  /  luminous ring',o,'y',[(.009,.085),(.013,.083),(.017,.077),(.019,.073)],LED,44)
+            lathe('62 · Baan  /  brake reflector',o,'y',[(.018,.068),(.022,.063),(.025,.049),(.026,.037)],STOP,44)
             for r in (.07,.061,.048,.036):
                 depth=.015+.158*(.091-r)
-                lathe('62 · Strale  /  lens striation',o,'y',[(depth+.002,r+.001),(depth+.004,r-.0005)],RUBY,36)
-            lathe('62 · Strale  /  insert bezel',o,'y',[(.023,.039),(.027,.037),(.029,.033)],ALLOY,32)
-            lathe('62 · Strale  /  signal and reverse lens',o,'y',[(.028,.034),(.032,.028),(.034,.009),(.034,.0005)],GOLD if k else WHITE,32)
+                lathe('62 · Baan  /  lens striation',o,'y',[(depth+.002,r+.001),(depth+.004,r-.0005)],RUBY,36)
+            lathe('62 · Baan  /  insert bezel',o,'y',[(.023,.039),(.027,.037),(.029,.033)],ALLOY,32)
+            lathe('62 · Baan  /  signal and reverse lens',o,'y',[(.028,.034),(.032,.028),(.034,.009),(.034,.0005)],GOLD if k else WHITE,32)
             for u in seq(-.024,.024,8):
                 v=sqrt(.026**2-u*u)
-                grid('62 · Strale  /  signal fluting',[(u-.001,.0336),(u,.0352),(u+.001,.0336)],[-v,v],
+                grid('62 · Baan  /  signal fluting',[(u-.001,.0336),(u,.0352),(u+.001,.0336)],[-v,v],
                      lambda p,q:(o[0]+p[0],o[1]-p[1],o[2]+q),GOLD if k else IVORY)
             # Fine radial prisms on the inner stop lens.
             lines=[];faces=[]
@@ -2445,10 +2445,10 @@ def straleTail():
                     for da in (-.023,.023):
                         lines.append((o[0]+r*cos(a+da),o[1]-.028+.173*(r-.04),o[2]+r*sin(a+da)))
                 faces.append((n,n+2,n+3,n+1))
-            mesh('62 · Strale  /  radial optics',lines,faces,RUBY,False)
+            mesh('62 · Baan  /  radial optics',lines,faces,RUBY,False)
         if lod:
-            grid('63 · Strale  /  bumper pad',seq(.316,.805,5),[.209,.405],lambda x,h:onEnd(-1,s*x,h,.029),PIANO,rev=s<0)
-            grid('63 · Strale  /  reflector',[.691,.777],[.257,.357],lambda x,h:onEnd(-1,s*x,h,.041),RUBY,rev=s<0)
+            grid('63 · Baan  /  bumper pad',seq(.316,.805,5),[.209,.405],lambda x,h:onEnd(-1,s*x,h,.029),PIANO,rev=s<0)
+            grid('63 · Baan  /  reflector',[.691,.777],[.257,.357],lambda x,h:onEnd(-1,s*x,h,.041),RUBY,rev=s<0)
         else:
             def pad(x,h,d=0):
                 # The bumper face rolls inward sharply at its top edge. Fit
@@ -2457,27 +2457,27 @@ def straleTail():
                 if p is not None:return s*x,p.y-d,h
                 return onEnd(-1,s*x,h,d)
             U,V=seq(.316,.805,16),seq(.219,.371,7)+[.388,.398,.407,.412,.417]
-            grid('63 · Strale  /  rear pad',U,V,lambda x,h:pad(x,h,.006),PIANO,rev=s<0)
+            grid('63 · Baan  /  rear pad',U,V,lambda x,h:pad(x,h,.006),PIANO,rev=s<0)
             def rolled(uv,q):
                 x,h=uv
                 return pad(mix(x,.5605,q[0]),mix(h,.318,2.*q[0]),q[1])
-            grid('63 · Strale  /  pad reveal',rectangularBorder(U,V),
+            grid('63 · Baan  /  pad reveal',rectangularBorder(U,V),
                  [(-.018,-.003),(-.012,.003),(.0,.008),(.014,.007)],rolled,ALLOY,rev=s<0,closedU=True)
             for h in (.263,.302,.341,.38):
-                grid('63 · Strale  /  valance slot',seq(.347,.666,13),[-.011,.012],
+                grid('63 · Baan  /  valance slot',seq(.347,.666,13),[-.011,.012],
                      lambda x,d:pad(x,h+d,.0095),DARK,rev=s<0)
-                grid('63 · Strale  /  slot flange',seq(.347,.666,13),
+                grid('63 · Baan  /  slot flange',seq(.347,.666,13),
                      [(.003,.01),(.008,.015),(.013,.015),(.016,.006)],
                      lambda x,v:pad(x,h+v[0],v[1]),ALLOY,rev=s<0)
             def insert(p,q):
                 return pad(.731+p[0]*q[0],.321+p[1]*q[0],q[1])
             edge=rect(0.,0.,.09,.104,.009,3)
-            grid('63 · Strale  /  reflector surround',edge,[(1.063,.004),(1.019,.013),(.952,.014),(.884,.013)],
+            grid('63 · Baan  /  reflector surround',edge,[(1.063,.004),(1.019,.013),(.952,.014),(.884,.013)],
                  insert,ALLOY,rev=s<0,closedU=True)
-            turned('63 · Strale  /  reflector',edge,[(.952,.013),(.891,.018),(.739,.019),(0.,.02)],
+            turned('63 · Baan  /  reflector',edge,[(.952,.013),(.891,.018),(.739,.019),(0.,.02)],
                    insert,RUBY,rev=s<0)
             for bar in seq(-.031,.031,7):
-                grid('63 · Strale  /  reflector prism',[(bar-.003,.019),(bar,.021),(bar+.003,.019)],[-.039,.039],
+                grid('63 · Baan  /  reflector prism',[(bar-.003,.019),(bar,.021),(bar+.003,.019)],[-.039,.039],
                      lambda p,v:pad(.731+p[0],.321+v,p[1]),RUBY,rev=s<0)
             for x in (.294,.744):
                 def rubberBumper(a,t):
@@ -2485,18 +2485,18 @@ def straleTail():
                     return onEnd(-1,s*(x+.032*a),z,d-.006*a**8)
                 guard=[(.419,-.013),(.421,.022),(.428,.039),(.438,.048),(.462,.05),
                        (.515,.05),(.535,.048),(.548,.035),(.552,.014),(.55,-.015)]
-                grid('63 · Strale  /  bumper guard',seq(-1.,1.,8),guard,rubberBumper,TIRE,rev=s<0,closedV=True)
-                grid('63 · Strale  /  bumper buffer',seq(-1.,1.,8),[(.473,.051),(.48,.052),(.509,.052),(.515,.051)],
+                grid('63 · Baan  /  bumper guard',seq(-1.,1.,8),guard,rubberBumper,TIRE,rev=s<0,closedV=True)
+                grid('63 · Baan  /  bumper buffer',seq(-1.,1.,8),[(.473,.051),(.48,.052),(.509,.052),(.515,.051)],
                      rubberBumper,PIANO,rev=s<0)
                 for k in (-1,1):
                     cap=[rubberBumper(k,t) for t in guard]
-                    mesh('63 · Strale  /  bumper end',cap,[tuple(range(len(cap)))[::-s*k]],TIRE,False)
+                    mesh('63 · Baan  /  bumper end',cap,[tuple(range(len(cap)))[::-s*k]],TIRE,False)
         for x in (.459,.577):
             centre=(s*x,tail+.017+.046*x*x,.195)
-            lathe('64 · Strale  /  chrome tailpipe',centre,'y',
+            lathe('64 · Baan  /  chrome tailpipe',centre,'y',
                  [(-.115,.054),(-.019,.055),(-.009,.052),(.005,.052),(.009,.049),(.009,.043),(.001,.04),(-.014,.04)]
                  if not lod else [(-.089,.054),(.009,.051),(.009,.042)],SILVER,32 if not lod else 10)
-            lathe('64 · Strale  /  outlet bore',centre,'y',[(.003,.043),(-.006,.042),(-.028,.0001)] if not lod else [(0,.043),(0,.0001)],DARK,22 if not lod else 10)
+            lathe('64 · Baan  /  outlet bore',centre,'y',[(.003,.043),(-.006,.042),(-.028,.0001)] if not lod else [(0,.043),(0,.0001)],DARK,22 if not lod else 10)
     # A folded valance turns into the floor at each side of the paired outlets.
     U=seq(-1.,1.,N(64,14))
     def lower(u,pt):
@@ -2506,23 +2506,23 @@ def straleTail():
     apron=[(.157,-.177),(.133,-.118),(.121,-.055),(.12,-.009),(.123,.011),(.131,.021),
            (.16,.024),(.199,.023),(.238,.015),(.246,.009),(.248,-.011),(.204,-.158)]
     if lod:apron=[apron[i] for i in (0,4,8,11)]
-    grid('65 · Strale  /  rear valance',U,apron,lower,PIANO,closedV=True)
+    grid('65 · Baan  /  rear valance',U,apron,lower,PIANO,closedV=True)
     for s in (-1,1):
         cap=[lower(s,p) for p in apron]
-        mesh('65 · Strale  /  valance cap',cap,[tuple(range(len(cap)))[::-s]],PIANO,False)
+        mesh('65 · Baan  /  valance cap',cap,[tuple(range(len(cap)))[::-s]],PIANO,False)
         if lod:continue
         for x in (.459,.577):
             centre=(s*x,tail+.046+.046*x*x,.195)
-            lathe('64 · Strale  /  tailpipe mounting band',centre,'y',
+            lathe('64 · Baan  /  tailpipe mounting band',centre,'y',
                   [(-.017,.055),(-.012,.059),(-.006,.059),(.003,.056),(.008,.054)],STEEL,28)
-            lathe('64 · Strale  /  tailpipe weld',centre,'y',
+            lathe('64 · Baan  /  tailpipe weld',centre,'y',
                   [(-.005,.059),(-.004,.06),(-.003,.059)],ALLOY,28)
         for t in (.432,.89):
-            lathe('65 · Strale  /  valance fixing',lower(s*t,(.226,.022)),'y',[(0.,.007),(.005,.007),(.006,.001)],STEEL,8)
+            lathe('65 · Baan  /  valance fixing',lower(s*t,(.226,.022)),'y',[(0.,.007),(.005,.007),(.006,.001)],STEEL,8)
     if not lod:
         for h in (.151,.179,.207):
-            grid('65 · Strale  /  vent',seq(-.362,.362,14),[(-.009,.025),(.007,.026)],lambda u,t:lower(u,(h+t[0],t[1])),DARK)
-            grid('65 · Strale  /  blade',seq(-.371,.371,14),[(.006,.024),(.009,.028),(.014,.028)],lambda u,t:lower(u,(h+t[0],t[1])),ALLOY)
+            grid('65 · Baan  /  vent',seq(-.362,.362,14),[(-.009,.025),(.007,.026)],lambda u,t:lower(u,(h+t[0],t[1])),DARK)
+            grid('65 · Baan  /  blade',seq(-.371,.371,14),[(.006,.024),(.009,.028),(.014,.028)],lambda u,t:lower(u,(h+t[0],t[1])),ALLOY)
 
 
 def straleDeck():
@@ -2540,40 +2540,40 @@ def straleDeck():
         profile=[(-.069,.029),(-.072,.048),(-.07,.053),(-.062,.056),
                  (.004,.024),(.011,.02),(.008,.015),(-.059,.045)]
         if lod:profile=[(-.112,.053),(-.115,.073),(.017,.014)]
-        grid('66 · Strale  /  rear screen louvres',U,profile,blade,PIANO,closedV=not lod)
+        grid('66 · Baan  /  rear screen louvres',U,profile,blade,PIANO,closedV=not lod)
         if not lod:
-            grid('66 · Strale  /  louvre edge',U,[(-.0725,.044),(-.0718,.051)],blade,ALLOY)
+            grid('66 · Baan  /  louvre edge',U,[(-.0725,.044),(-.0718,.051)],blade,ALLOY)
     if lod:
         for t in (-1.,1.):
-            grid('66 · Strale  /  support rail',[(-.022,-.005),(-.018,.072),(.018,.072),(.022,-.005)],
+            grid('66 · Baan  /  support rail',[(-.022,-.005),(-.018,.072),(.018,.072),(.022,-.005)],
                  seq(-1.338,-.525,8),lambda p,y:backlight(t+p[0],y,p[1]*smooth(-.492,-.632,y)),PIANO)
     else:
         V=seq(-1.321,-.528,27)
         for t in (-1.,0.,1.):
-            grid('66 · Strale  /  support rail',
+            grid('66 · Baan  /  support rail',
                  [(-.019,.001),(-.019,.036),(-.016,.043),(.016,.043),(.019,.036),(.019,.001)],
                  V,lambda p,y:backlight(t+p[0],y,p[1]),ALLOY)
             for y in (-1.229,-.642):
-                lathe('66 · Strale  /  louvre stud',backlight(t,y,.043),'z',
+                lathe('66 · Baan  /  louvre stud',backlight(t,y,.043),'z',
                       [(0.,.006),(.003,.005),(.003,.0001)],STEEL,8)
     def cover(u,y,d=0):
         return onTop(u*(.553+.012*(y+1.6)),y,d)
     V=seq(-1.852,-1.33,N(16,3))
-    grid('67 · Strale  /  air outlet',U,V,lambda u,y:cover(u,y,.006 if not lod else .011),DARK)
+    grid('67 · Baan  /  air outlet',U,V,lambda u,y:cover(u,y,.006 if not lod else .011),DARK)
     for y in seq(-1.797,-1.353,6 if not lod else 3):
         q=[(-.056,.008),(-.047,.031),(-.044,.034),(.003,.025),(.011,.019),(.011,.01)] if not lod else [(-.073,.04),(.008,.02)]
-        grid('67 · Strale  /  extractor blade',U,q,
+        grid('67 · Baan  /  extractor blade',U,q,
              lambda u,p:cover(u,y+p[0],p[1]),PIANO)
     if not lod:
         for s in (-1.,1.):
-            grid('67 · Strale  /  aperture trim',[(.996,0),(.996,.036),(1.003,.039),(1.024,.039),(1.03,.024),(1.036,.0)],
+            grid('67 · Baan  /  aperture trim',[(.996,0),(.996,.036),(1.003,.039),(1.024,.039),(1.03,.024),(1.036,.0)],
                  V,lambda p,y:cover(s*p[0],y,p[1]),PIANO,rev=s<0)
             outline=[(.578,-1.189),(.601,-1.319),(.615,-1.737),(.602,-1.85),(.527,-1.898),(0.,-1.904)]
-            tube('67 · Strale  /  engine lid gap',[onTop(s*x,y,.0016) for x,y in curvepoints(outline,4)],.0026,DARK,5)
+            tube('67 · Baan  /  engine lid gap',[onTop(s*x,y,.0016) for x,y in curvepoints(outline,4)],.0026,DARK,5)
             for y in (-1.414,-1.752):
-                lathe('67 · Strale  /  quarter turn fastener',onTop(s*.583,y,.003),'z',
+                lathe('67 · Baan  /  quarter turn fastener',onTop(s*.583,y,.003),'z',
                      [(-.006,.014),(.003,.014),(.004,.012),(.004,.0001)],SILVER,18)
-                block('67 · Strale  /  fastener slot',onTop(s*.583,y,.007),(.018,.004,.001),DARK)
+                block('67 · Baan  /  fastener slot',onTop(s*.583,y,.007),(.018,.004,.001),DARK)
     # Upturned tail built into the deck pressing. A separately moulded rubber
     # strip follows the trailing edge from one end to the other.
     def spoiler(u,p):
@@ -2586,15 +2586,15 @@ def straleDeck():
              (-2.062,.915),(-1.991,.893),(-1.901,.88),(-1.875,.865),(-1.961,.834)]
     if lod:profile=[profile[i] for i in (0,2,4,6,9,11)]
     U=seq(-1.,1.,N(47,12))
-    grid('68 · Strale  /  deck spoiler',U,profile,spoiler,PAINT,closedV=True)
+    grid('68 · Baan  /  deck spoiler',U,profile,spoiler,PAINT,closedV=True)
     for s in (-1.,1.):
         cap=[spoiler(s,p) for p in profile]
-        mesh('68 · Strale  /  spoiler cap',cap,[tuple(range(len(cap)))[::int(-s)]],PAINT,False)
-    grid('68 · Strale  /  kicker',U,[(-2.204,.942),(-2.202,.965),(-2.193,.97),(-2.161,.969),(-2.151,.96),(-2.151,.951)] if not lod else [(-2.205,.944),(-2.203,.972),(-2.143,.969)],
+        mesh('68 · Baan  /  spoiler cap',cap,[tuple(range(len(cap)))[::int(-s)]],PAINT,False)
+    grid('68 · Baan  /  kicker',U,[(-2.204,.942),(-2.202,.965),(-2.193,.97),(-2.161,.969),(-2.151,.96),(-2.151,.951)] if not lod else [(-2.205,.944),(-2.203,.972),(-2.143,.969)],
          spoiler,PIANO)
     if lod:return
-    grid('68 · Strale  /  trailing accent',U,[(-2.2047,.95),(-2.204,.954)],spoiler,ALLOY)
-    grid('68 · Strale  /  lip seal',U,[(-2.17,.837),(-2.174,.841)],spoiler,DARK)
+    grid('68 · Baan  /  trailing accent',U,[(-2.2047,.95),(-2.204,.954)],spoiler,ALLOY)
+    grid('68 · Baan  /  lip seal',U,[(-2.17,.837),(-2.174,.841)],spoiler,DARK)
 
 
 def stralePopup():
@@ -2688,34 +2688,34 @@ def straleNose():
         h=.209+.15*v
         return front(u*mix(.627,.718,v)*(1.-.023*abs(2*v-1)**6),h,d)
     U=seq(-1.,1.,N(42,12));V=seq(0.,1.,N(10,4))
-    grid('70 · Strale  /  front grille',U,V,lambda u,v:intake(u,v,.008 if not lod else .018),DARK,rev=True)
+    grid('70 · Baan  /  front grille',U,V,lambda u,v:intake(u,v,.008 if not lod else .018),DARK,rev=True)
     if lod:
         for t in (.202,.498,.794):
-            grid('70 · Strale  /  grille ribs',seq(-.593,.593,6),[-.036,.036],lambda u,v:intake(u,t+v,.033),STEEL,rev=True)
+            grid('70 · Baan  /  grille ribs',seq(-.593,.593,6),[-.036,.036],lambda u,v:intake(u,t+v,.033),STEEL,rev=True)
     else:
-        grid('70 · Strale  /  intake lip',rectangularBorder(U,V),
+        grid('70 · Baan  /  intake lip',rectangularBorder(U,V),
              [(-.041,0.),(-.028,.012),(-.003,.016),(.006,.013),(.017,.007)],
              lambda uv,p:intake(uv[0]*(1.-p[0]),mix(uv[1],.5,6*p[0]),p[1]),PIANO,closedU=True,rev=True)
         for t in seq(.082,.929,5):
-            grid('70 · Strale  /  alloy crossbar',U,[(-.021,.009),(-.013,.023),(.002,.026),(.018,.021),(.026,.013)],
+            grid('70 · Baan  /  alloy crossbar',U,[(-.021,.009),(-.013,.023),(.002,.026),(.018,.021),(.026,.013)],
                  lambda u,p:intake(u*.602,t+p[0],p[1]),STEEL,rev=True)
         for x in (-.387,-.15,.15,.387):
-            grid('70 · Strale  /  vertical',[-.006,.006],V,lambda u,v:front(x+u,.214+.142*v,.025),ALLOY,rev=True)
+            grid('70 · Baan  /  vertical',[-.006,.006],V,lambda u,v:front(x+u,.214+.142*v,.025),ALLOY,rev=True)
     for s in (-1,1):
         a,b=seq(-1.,1.,N(14,3)),seq(-1.,1.,N(7,2))
         def projector(u,v,d=0):
             return front(s*(.55+.103*u*(1-.09*v**8)),.284+.051*v,d)
         # A long shallow flood reflector with a slit filament and prisms,
         # not a second pair of broad white faces under the main beams.
-        grid('71 · Strale  /  fog recess',a,b,lambda u,v:projector(u,v,.029),DARK,rev=s>0)
+        grid('71 · Baan  /  fog recess',a,b,lambda u,v:projector(u,v,.029),DARK,rev=s>0)
         if lod:
-            grid('71 · Strale  /  fog reflector',a,[-.65,.62],lambda u,v:projector(u,v,.032),STEEL,rev=s>0)
+            grid('71 · Baan  /  fog reflector',a,[-.65,.62],lambda u,v:projector(u,v,.032),STEEL,rev=s>0)
             # Keep two matching intermediate posts. An unsupported chord
             # across the bumper radius would sink into the silvered dish.
-            grid('71 · Strale  /  fog bulb',[-.633,*a[1:-1],.633],[-.182,.13],
+            grid('71 · Baan  /  fog bulb',[-.633,*a[1:-1],.633],[-.182,.13],
                  lambda u,v:projector(u,v,.041),WHITE,rev=s>0)
         else:
-            grid('71 · Strale  /  fog bezel',rectangularBorder(a,b),
+            grid('71 · Baan  /  fog bezel',rectangularBorder(a,b),
                  [(1.121,.012),(1.095,.032),(1.048,.039),(.978,.04),(.91,.029)],
                  lambda uv,p:projector(uv[0]*p[0],uv[1]*p[0],p[1]),ALLOY,closedU=True,rev=s>0)
             for i in range(-4,5):
@@ -2724,33 +2724,33 @@ def straleNose():
                     y=.762*v*(1.-.142*x**6)
                     depth=.031+.006*(y*y+x*x)+.002*abs(u)
                     return projector(x,y,depth+d)
-                grid('71 · Strale  /  silvered parabola',[-1.,-.12,1.],[-1.,-.69,-.273,.249,.721,1.],
+                grid('71 · Baan  /  silvered parabola',[-1.,-.12,1.],[-1.,-.69,-.273,.249,.721,1.],
                      flute,CHROME if i%2 else STEEL,rev=s>0,smooth=False)
-                grid('71 · Strale  /  glass flute',[-.967,-.798],[-.889,.889],
+                grid('71 · Baan  /  glass flute',[-.967,-.798],[-.889,.889],
                      lambda u,v:flute(u,v,.00083),SILVER,rev=s>0)
-            grid('71 · Strale  /  glare shield',a,[(-.255,.033),(-.143,.041),(.172,.041),(.277,.033)],
+            grid('71 · Baan  /  glare shield',a,[(-.255,.033),(-.143,.041),(.172,.041),(.277,.033)],
                  lambda u,p:projector(.703*u,p[0],p[1]),PIANO,rev=s>0)
-            grid('71 · Strale  /  fog slit',a,[(-.117,.041),(-.073,.043),(.064,.043),(.113,.041)],
+            grid('71 · Baan  /  fog slit',a,[(-.117,.041),(-.073,.043),(.064,.043),(.113,.041)],
                  lambda u,p:projector(.644*u,p[0]*sqrt(1.002-.89*u*u),p[1]),WHITE,rev=s>0)
         def signal(u,v,d=0):
             z=.495+.026*v-.009*u
             return front(s*(.557+.159*u*(1.-.037*v**10)),z,d)
-        grid('71 · Strale  /  corner light',a,b,lambda u,v:signal(u,v,.014),GOLD,rev=s>0)
+        grid('71 · Baan  /  corner light',a,b,lambda u,v:signal(u,v,.014),GOLD,rev=s>0)
         if lod:
-            grid('71 · Strale  /  pilot',[-.951,.089],b,lambda u,v:signal(u,v,.021),STEEL,rev=s>0)
-            grid('71 · Strale  /  pilot lens',[-.824,-.017],[-.25,.25],lambda u,v:signal(u,v,.025),IVORY,rev=s>0)
+            grid('71 · Baan  /  pilot',[-.951,.089],b,lambda u,v:signal(u,v,.021),STEEL,rev=s>0)
+            grid('71 · Baan  /  pilot lens',[-.824,-.017],[-.25,.25],lambda u,v:signal(u,v,.025),IVORY,rev=s>0)
         else:
-            grid('71 · Strale  /  pilot',seq(-.951,.089,8),[(-.895,.019),(-.65,.016),(-.273,.0156),
+            grid('71 · Baan  /  pilot',seq(-.951,.089,8),[(-.895,.019),(-.65,.016),(-.273,.0156),
                  (.27,.0156),(.611,.017),(.892,.019)],lambda u,p:signal(u,p[0],p[1]),STEEL,rev=s>0,smooth=False)
-            grid('71 · Strale  /  pilot lens',seq(-.889,-.018,8),[(-.186,.017),(.152,.018)],
+            grid('71 · Baan  /  pilot lens',seq(-.889,-.018,8),[(-.186,.017),(.152,.018)],
                  lambda u,p:signal(u,p[0],p[1]),IVORY,rev=s>0)
-            grid('71 · Strale  /  turn bezel',rectangularBorder(a,b),
+            grid('71 · Baan  /  turn bezel',rectangularBorder(a,b),
                  [(-.031,0.),(-.024,.016),(.003,.019),(.018,.016),(.023,.011)],
                  lambda uv,p:signal(uv[0]*(1-p[0]),uv[1]*(1.-4.7*p[0]),p[1]),PIANO,closedU=True,rev=s>0)
             for u in seq(-.913,.93,21):
-                grid('71 · Strale  /  signal prism',[(-.012,.018),(-.004,.021),(.013,.018)],[-.862,.844],
+                grid('71 · Baan  /  signal prism',[(-.012,.018),(-.004,.021),(.013,.018)],[-.862,.844],
                      lambda p,v:signal(u+p[0],v,p[1]),SILVER if u<.089 else GOLD,rev=s>0,smooth=False)
-            grid('71 · Strale  /  flank reflector',seq(1.626,1.797,12),[-1.,1.],
+            grid('71 · Baan  /  flank reflector',seq(1.626,1.797,12),[-1.,1.],
                  lambda y,v:onSide(s,y,.516+.011*v-.114*(y-1.715),.004),GOLD,rev=s<0)
 
 
@@ -2761,36 +2761,36 @@ def straleNose():
     profile=[(-.015,.123),(.008,.127),(.012,.139),(-.019,.151),(-.052,.174),
              (-.058,.191),(-.058,.211),(-.065,.219),(-.088,.219),(-.171,.181),(-.14,.135)]
     if lod:profile=[profile[i] for i in (0,2,4,6,9)]
-    grid('72 · Strale  /  air dam',U,profile,apron,PAINT,rev=True,closedV=True)
-    grid('72 · Strale  /  rubbing lip',U,
+    grid('72 · Baan  /  air dam',U,profile,apron,PAINT,rev=True,closedV=True)
+    grid('72 · Baan  /  rubbing lip',U,
          [(-.052,.119),(.009,.119),(.02,.124),(.022,.137),(.016,.145),(-.006,.148),(-.021,.141)]
          if not lod else [(.017,.117),(.018,.15),(-.022,.146)],apron,PIANO,rev=True)
     for s in (-1,1):
-        mesh('72 · Strale  /  apron cap',[apron(s,p) for p in profile],[tuple(range(len(profile)))[::s]],PAINT,False)
+        mesh('72 · Baan  /  apron cap',[apron(s,p) for p in profile],[tuple(range(len(profile)))[::s]],PAINT,False)
     if lod:return
     # Composite hood with pressed vents and flush latch pins.
     outline=[(.45,.947),(.449,1.194),(.417,1.384),(.413,1.88),(.371,1.999),(.329,2.053),(0.,2.075)]
     for s in (-1.,1.):
-        tube('73 · Strale  /  hood seam',[onTop(s*x,y,.0013) for x,y in curvepoints(outline,4)],.0024,DARK,5)
+        tube('73 · Baan  /  hood seam',[onTop(s*x,y,.0013) for x,y in curvepoints(outline,4)],.0024,DARK,5)
         for y in (1.958,1.13):
             o=onTop(s*.338,y,.0032)
-            lathe('73 · Strale  /  pin well',o,'z',[(-.008,.022),(.004,.022),(.006,.019),(.006,.0001)],PIANO,18)
-            lathe('73 · Strale  /  quarter turn',o,'z',[(.004,.016),(.008,.016),(.009,.012),(.009,.0001)],SILVER,18)
-            tube('73 · Strale  /  latch wire',[(o[0]+u,o[1]+.006*cos(i/6*pi),o[2]+.01)
+            lathe('73 · Baan  /  pin well',o,'z',[(-.008,.022),(.004,.022),(.006,.019),(.006,.0001)],PIANO,18)
+            lathe('73 · Baan  /  quarter turn',o,'z',[(.004,.016),(.008,.016),(.009,.012),(.009,.0001)],SILVER,18)
+            tube('73 · Baan  /  latch wire',[(o[0]+u,o[1]+.006*cos(i/6*pi),o[2]+.01)
                   for i,u in enumerate(seq(-.012,.012,6))],.002,DARK,5)
         def duct(u,t,d=0):
             y=1.227+.341*t
             x=mix(.041,.312-.05*t,u)
             return onTop(s*x,y,d)
         a,b=seq(0,1,11),seq(0,1,10)
-        grid('73 · Strale  /  oil cooler',a,b,lambda u,t:duct(u,t,.0031),DARK,rev=s<0)
+        grid('73 · Baan  /  oil cooler',a,b,lambda u,t:duct(u,t,.0031),DARK,rev=s<0)
         for t in seq(.124,.927,6):
-            grid('73 · Strale  /  cooler slots',a,[(-.081,.002),(-.04,.012),(.009,.012),(.048,.007),(.057,.002)],
+            grid('73 · Baan  /  cooler slots',a,[(-.081,.002),(-.04,.012),(.009,.012),(.048,.007),(.057,.002)],
                  lambda u,p:duct(u,t+p[0],p[1]),PIANO,rev=s<0)
     crest=rect(0,0,.079,.095,.011,4)
     for k,d,mat in ((1.,.004,SILVER),(.91,.007,PIANO)):
-        grid('73 · Strale  /  crest',crest,[1.,.5,.04],lambda p,w:onTop(p[0]*k*w,1.996+p[1]*k*w,d),mat,closedU=True)
-    legend('73 · Strale  /  monogram','V',lambda x,y,d:onTop(-x,1.996-y,.01),0.,0.,.042,.045,.045,.008,GOLD)
+        grid('73 · Baan  /  crest',crest,[1.,.5,.04],lambda p,w:onTop(p[0]*k*w,1.996+p[1]*k*w,d),mat,closedU=True)
+    legend('73 · Baan  /  monogram','V',lambda x,y,d:onTop(-x,1.996-y,.01),0.,0.,.042,.045,.045,.008,GOLD)
 
 
 def trim():
@@ -3202,12 +3202,12 @@ def workshop(root,body,wheels):
 
 
 def store_project():
-    info=bpy.data.texts.new('Verona · Scene guide')
+    info=bpy.data.texts.new('Tejas · Scene guide')
     info.write("""VERONA   /   COACHWORKS
 
-Corsa 6S     ·   Rear-engine sports coupe
-Falco R      ·   Mid-engine V10 track car
-Strale 82    ·   Turbocharged classic
+Shakti 6S     ·   Rear-engine sports coupe
+Garud R      ·   Mid-engine V10 track car
+Baan 82    ·   Turbocharged classic
 
 Each collection holds one complete car in metres, with its nose along +Y.
 Select the empty named after the complete car to move it. Pitch and roll
@@ -3242,7 +3242,7 @@ Saving this scene alone does not publish changes to the game.
     scene.display.shading.cavity_type='SCREEN'
     scene.render.threads_mode='FIXED'
     scene.render.threads=2
-    path=ROOT/'temp'/'vworkshop.blend' if preview else ROOT/'art'/'Verona.blend'
+    path=ROOT/'temp'/'vworkshop.blend' if preview else ROOT/'art'/'Tejas.blend'
     bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
 
@@ -3252,7 +3252,7 @@ def build(i,low):
     lod=low
     chassis(i)
     mats=make_materials(i)
-    title='Verona '+MODELS[i]
+    title='Tejas '+MODELS[i]
     root=collection(title+(' LOD' if low else ''),scene.collection)
     col=body=collection('Body',root)
     shell()

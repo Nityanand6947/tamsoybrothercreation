@@ -104,7 +104,7 @@ export function stepBrakes(s,dt,front,rear,speedF,speedR,turn,steerCos,useF,useR
   ride.fadeBiasR=(rl.fade-rr.fade)/(2-rl.fade-rr.fade)
 }
 
-// The Corsa's hydraulic response matches aero.js. Stroke and brake are
+// The Shakti's hydraulic response matches aero.js. Stroke and brake are
 // commanded motion in [0,1]. Geometry damage can reduce wingTravel. The
 // fixed-wing cars carry their existing baked-in aerodynamic coefficients.
 export function resetWing(s){

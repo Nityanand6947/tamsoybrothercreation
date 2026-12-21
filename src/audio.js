@@ -237,7 +237,7 @@ export class AudioDirector{
           await ac.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(motorWorklet))
         }
         if(ac!==this.ac)return
-        const node=this.motor=new AudioWorkletNode(ac,'verona',{
+        const node=this.motor=new AudioWorkletNode(ac,'tejas',{
           numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2],
           processorOptions:{bank:this.bank}
         })

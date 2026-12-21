@@ -1,4 +1,4 @@
-// Passo Sera route survey. Distances are even so each fixture belongs to
+// Bhor Sandhya route survey. Distances are even so each fixture belongs to
 // exactly one road strip, including at a streaming boundary.
 import {LENGTH,STAGE,roadPoint,curve,heading,bridges,towns,tunnels,altitude,terrainHeight,ranges,clamp} from './route.js'
 import {socketHeight} from './verge-ground.js'

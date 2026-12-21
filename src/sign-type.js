@@ -29,12 +29,23 @@ const shapes={
   7:[61,'M0 0 H61 V15 L26 100 H6 L42 17 H0 Z'],
   8:[66,'M1 71 Q1 54 15 47 Q4 41 4 27 Q4 -1 33 -1 Q62 -1 62 27 Q62 41 51 47 Q65 54 65 71 Q65 101 33 101 Q1 101 1 71 Z M22 27 Q22 39 33 39 Q44 39 44 27 Q44 15 33 15 Q22 15 22 27 Z M19 70 Q19 85 33 85 Q47 85 47 70 Q47 55 33 55 Q19 55 19 70 Z'],
   9:[67,'M33 100 H12 L36 62 Q33 64 27 64 Q1 64 1 32 Q1 -1 33 -1 Q66 -1 66 32 Q66 47 55 65 Z M48 32 Q48 15 33 15 Q19 15 19 32 Q19 49 33 49 Q48 49 48 32 Z'],
+  G:[69,'M68 36 H50 Q50 15 34.5 15 Q19 15 19 36 V64 Q19 85 34.5 85 Q50 85 50 64 V60 H34 V45 H68 V64 Q68 101 34.5 101 Q1 101 1 64 V36 Q1 -1 34.5 -1 Q68 -1 68 36 Z'],
+  H:[70,'M2 0 H20 V40 H50 V0 H68 V100 H50 V56 H20 V100 H2 Z'],
+  J:[49,'M31 0 H49 V70 Q49 101 25 101 Q5 101 0 78 L16 73 Q19 85 26 85 Q31 85 31 70 Z'],
+  K:[72,'M2 0 H20 V44 L50 0 H71 L44 37 L72 100 H51 L32 53 L20 69 V100 H2 Z'],
+  M:[86,'M2 0 H24 L43 52 L62 0 H84 V100 H67 V34 L49 83 H37 L19 34 V100 H2 Z'],
+  W:[98,'M0 0 H18 L31 70 L43 14 H57 L69 70 L82 0 H98 L78 100 H60 L50 46 L40 100 H22 Z'],
   k:[61,'M1 0 H18 V60 L39 28 H59 L37 58 L61 100 H41 L26 72 L18 83 V100 H1 Z'],
   m:[91,'M1 28 H17 V35 Q23 27 34 27 Q45 27 49 36 Q56 27 67 27 Q90 27 90 53 V100 H73 V54 Q73 42 64 42 Q54 42 54 54 V100 H37 V54 Q37 42 28 42 Q18 42 18 54 V100 H1 Z']
 }
 
 export function roadType(c,text,x,y,height,width,colour,spacing=12){
-  const letters=Array.from(text,key=>shapes[key])
+  // Unknown characters are skipped rather than destructured. Upstream only
+  // ever fed this its own place names, so a missing glyph threw a TypeError
+  // and took the whole signage pass with it -- which is exactly what renaming
+  // the world to the Western Ghats did.
+  const letters=Array.from(text,key=>shapes[key]).filter(Boolean)
+  if(!letters.length)return
   const run=letters.reduce((sum,[w])=>sum+w+spacing,-spacing)
   const scale=Math.min(height/100,width/run)
   c.save()

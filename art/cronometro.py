@@ -1,4 +1,4 @@
-"""Strada • Cronometro. Metric course hardware, Y up the road, Z vertical.
+"""Ghat • Cronometro. Metric course hardware, Y up the road, Z vertical.
 Run with Blender in single-threaded background mode, no scene rendering.
 The two collection offsets are only for inspection. Export reads the actual
 mesh elements, vertex colours and lamp circuit assignments from Blender.
@@ -262,7 +262,7 @@ def split_panel(g):
         g.box(-4.945,.764,z+dz,.113,.171,.113,SLATE,ALU)
         for dx in (-.341,.332):g.stud(x+dx,.701,z+dz,.014)
     g.box(x-.126,.664,z,.491,.083,.392,RUBBER)
-    word(g,'STRADA',plane(x-.122,.714,z,.391,.099,True),IVORY)
+    word(g,'GHAT',plane(x-.122,.714,z,.391,.099,True),IVORY)
     for i in range(4):g.box(x-.13,.714,z-.131+i*.019,.313,.018,.009,INK)
     g.tube((x-.335,.684,z+.183),(x-.335,.684,z+.27),.026,INK,ENAMEL,8)
     g.tube((x-.335,.684,z+.263),(x-.36,.694,z+.853),.0075,BLACK,MAT,6,.004,True)
@@ -301,7 +301,7 @@ def pennant(g,s):
             points=[surface(u,v),surface(w,v),surface(w,t),surface(u,t)]
             g.face(points if s>0 else points[::-1],c,FABRIC)
     # Read both words from the bottom to the crown of the pole.
-    word(g,'STRADA',lambda u,v:surface(.507+s*(.5-v)*.473,.135+.622*u,True),IVORY,PRINT,1.8)
+    word(g,'GHAT',lambda u,v:surface(.507+s*(.5-v)*.473,.135+.622*u,True),IVORY,PRINT,1.8)
     crest(g,lambda u,v:surface(.493+s*(u-.5)*.686,.849+.097*v,True),IVORY,PRINT)
     # Short bent sections follow the head and the sleeve.
     rail=[surface(0,v) for v in (0,.23,.47,.71,.893,1.)]+[surface(u,1) for u in (.19,.41,.62,.84,1.)]
@@ -351,7 +351,7 @@ def portal_leg(g,side,x):
     g.panel(x,-.244,2.125,.347,.062,2.733,.03,INK,ENAMEL)
     g.box(x-side*.142,-.281,2.124,.059,.011,2.666,ORANGE,ENAMEL)
     g.box(x+side*.159,-.281,2.124,.014,.011,2.626,IVORY,ENAMEL)
-    word(g,'STRADA',lambda u,v:(x+side*.005+(.5-v)*.179,-.288,1.323+u*1.521),IVORY,ENAMEL,1.77)
+    word(g,'GHAT',lambda u,v:(x+side*.005+(.5-v)*.179,-.288,1.323+u*1.521),IVORY,ENAMEL,1.77)
     crest(g,plane(x,-.289,3.105,.247,.131),MANDARIN)
     g.box(x,-.282,1.058,.214,.021,.071,BLACK)
     g.box(x,-.298,1.058,.177,.015,.037,IVORY,STATUS)
@@ -424,7 +424,7 @@ def fascia(g):
         g.box(x,-.339,5.029,2.524,.022,.038,ORANGE if side<0 else INK,ENAMEL)
         if side<0:
             crest(g,plane(-4.371,-.341,5.361,.479,.259),MANDARIN)
-            word(g,'STRADA',plane(-3.111,-.342,5.365,1.881,.347),IVORY,ENAMEL,1.83)
+            word(g,'GHAT',plane(-3.111,-.342,5.365,1.881,.347),IVORY,ENAMEL,1.83)
         else:
             word(g,'ARRIVO',plane(3.094,-.341,5.356,1.816,.39),IVORY)
             check(g,4.387,-.34,5.361,.513,.513,5,5)
@@ -524,12 +524,12 @@ def build():
     prefs.save_version=0
     if hasattr(prefs,'file_preview_type'):prefs.file_preview_type='NONE'
     scene=bpy.context.scene
-    scene.name='Cronometro • Passo Sera'
+    scene.name='Cronometro • Bhor Sandhya'
     scene.unit_settings.system='METRIC'
     scene.render.threads_mode='FIXED'
     scene.render.threads=1
     scene['Survey convention']='Metres. Y up the road. Z height over the road. The runtime fits tripods to the bank.'
-    for i,(name,kit) in enumerate([('01 — Intertempi',split()),('02 — Punta Stella',finish())]):
+    for i,(name,kit) in enumerate([('01 — Intertempi',split()),('02 — Korlai Dipstambh',finish())]):
         check_sizes(kit)
         group=bpy.data.collections.new(name)
         scene.collection.children.link(group)

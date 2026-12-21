@@ -1,4 +1,4 @@
-"""Passo delle Aquile, an operating detachable gondola for STRADA.
+"""Bhor Ghat, an operating detachable gondola for GHAT.
 
 Blender, in background mode
     blender --background --factory-startup --threads 1 --python-exit-code 1 --python art/funivia.py
@@ -1028,7 +1028,7 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    scene.name = 'STRADA • Funivia delle Aquile'
+    scene.name = 'GHAT • Funivia delle Aquile'
     scene.unit_settings.system = 'METRIC'
     scene.render.threads_mode = 'FIXED'
     scene.render.threads = 1

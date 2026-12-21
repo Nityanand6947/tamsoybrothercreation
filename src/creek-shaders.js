@@ -1,4 +1,4 @@
-// Bosco Verde. Stations increase upstream. Flow goes towards the viewer
+// Kune Van. Stations increase upstream. Flow goes towards the viewer
 // on the descent from the glacier, slowing in the lee of each rock.
 import {IMPACT,FALL} from './falls-site.js'
 import {soilGLSL} from './soil-view.js'

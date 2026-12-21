@@ -1,19 +1,19 @@
 // Small, per-car paint orders. All measurements in the graphics below are
 // in metres in the car's undeformed Blender coordinates. No decal textures.
-export const liveries=['Plain','Twin stripe','Targa','Tricolore']
+export const liveries=['Plain','Twin stripe','Targa','Tiranga']
 export const finishes=['Gloss','Satin','Pearl']
 export const rims=['Factory','Silver','Bronze','Graphite']
 export const designOptions=[liveries,finishes,rims]
 export const raceNumbers=['24','68','82']
 // Indexed by the starting slot, never by the live running order. The
-// two Falcos and the two Corsas each have different stripe layouts.
+// two Garuds and the two Shaktis each have different stripe layouts.
 const gridDesigns=[
   [0,0,0], // Ordinary road traffic
-  [2,0,2], // Serra, vermilion and gold
-  [1,2,1], // Riva, pearl with twin graphite stripes
-  [3,0,2], // Bellini, green and tricolore
-  [1,0,3], // Gallo, yellow and graphite
-  [3,2,3], // Costa, blue pearl and tricolore
+  [2,0,2], // Shinde, sindoor and gold
+  [1,2,1], // Rane, pearl with twin graphite stripes
+  [3,0,2], // Bhosale, green and tiranga
+  [1,0,3], // Gaikwad, haldi and graphite
+  [3,2,3], // Chavan, blue pearl and tiranga
 ]
 export function gridDesign(grid){
   return Number.isInteger(grid)&&gridDesigns[grid]||gridDesigns[0]

@@ -17,7 +17,7 @@ try{
 const {abs,min,max,hypot}=Math
 const near=(a,b,tol=1e-8)=>assert.ok(abs(a-b)<tol,a+' != '+b)
 const create=data=>new Motor(data,{},'',0)
-const brakes=car=>car.getObjectByName('Verona · fixed calipers').geometry.attributes.position
+const brakes=car=>car.getObjectByName('Tejas · fixed calipers').geometry.attributes.position
 
 // Project the actual exterior panels onto the y,z plane. Bin triangles
 // by height so every measured tyre sample needs only a few candidates.

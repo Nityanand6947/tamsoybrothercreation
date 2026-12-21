@@ -17,10 +17,10 @@ export const music={
   changes:'A 40-second excerpt was edited, filtered, faded and mixed with driving and impact sounds.'
 }
 export const credits=[music.line,music.source,music.license,music.changes].join('\n')
-export const title='Strada • Passo Sera — Tre motori'
-export const movie='Strada-40s.mp4'
+export const title='Ghat • Bhor Sandhya — Tre motori'
+export const movie='Ghat-40s.mp4'
 export function audioSource(){
-  const file=resolve(process.env.STRADA_TRAILER_MUSIC||music.filename)
+  const file=resolve(process.env.GHAT_TRAILER_MUSIC||music.filename)
   const checksum=createHash('sha256').update(readFileSync(file)).digest('hex')
   assert.equal(checksum,music.hash,'Expected original MP3 from '+music.source)
   return file

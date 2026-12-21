@@ -1006,7 +1006,7 @@ export async function loadCockpit(u){
     blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,
     blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor})
   const root=new T.Group()
-  root.name='Verona | driver compartment'
+  root.name='Tejas | driver compartment'
   root.visible=false
   const body=new T.Mesh(models[0].cabin,trim)
   const wheel=new T.Mesh(models[0].wheel,trim)
@@ -1014,7 +1014,7 @@ export async function loadCockpit(u){
   const column=new T.Group()
   column.add(wheel)
   const hands=new T.Mesh(models[0].gloves??models[0].wheel,trim)
-  hands.name='Verona | racing gloves'
+  hands.name='Tejas | racing gloves'
   // Let the wheel and dashboard occlude the road before the expensive
   // wet asphalt pass. The windshield stays in the transparent queue.
   hands.renderOrder=-16

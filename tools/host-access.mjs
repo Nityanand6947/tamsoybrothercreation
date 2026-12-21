@@ -17,7 +17,7 @@ export function hostPage(origin,secret,license){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Strada · Privater Zugang</title>
+<title>Ghat · Privater Zugang</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 86% 16%,#202e36,transparent 58%),#0a0f14;color:#f6f7f5;font:17px/1.53 "Segoe UI",system-ui,sans-serif}
 main{width:min(90vw,900px);margin:7vh auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff30;padding-bottom:24px}
@@ -55,7 +55,7 @@ aside p{font-size:15px;margin-top:1.05em}
 `+license+`
 --></html>`
 }
-export async function makePass(origin,file=resolve(homedir(),'STRADA-Privat.html')){
+export async function makePass(origin,file=resolve(homedir(),'GHAT-Privat.html')){
   const link=new URL(origin)
   if(link.protocol!=='https:'||link.href!==link.origin+'/')throw Error('Use an HTTPS site origin.')
   const base=await realpath(fileURLToPath(new URL('../',import.meta.url)))+sep

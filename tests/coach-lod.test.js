@@ -79,7 +79,7 @@ test('Compact indices are scoped to one main draw and preserve wheel, brake and 
   for(const data of cars){
     const car=vehicle(data),other=vehicle(data)
     const body=car.shell.geometry,mat=car.material,full=body.index
-    const brake=car.getObjectByName('Verona · fixed calipers').geometry
+    const brake=car.getObjectByName('Tejas · fixed calipers').geometry
     const compact=prepareCoachView(data)
     const ride={wheels:[.11,.39,.33,.17].map(load=>({travel:.005,load}))}
     car.position.set(-313,170,-22479)
@@ -98,7 +98,7 @@ test('Compact indices are scoped to one main draw and preserve wheel, brake and 
         same(body.index,full)
         same(car.shell.geometry,compact)
         same(car.shell.material,mat)
-        same(car.getObjectByName('Verona · fixed calipers').geometry,brake)
+        same(car.getObjectByName('Tejas · fixed calipers').geometry,brake)
         assert.ok(car.rims.every(w=>w.geometry===data.wheel&&w.material===mat))
         assert.equal(beginCoachView(car,camera(car),true),undefined)
       }finally{restore()}

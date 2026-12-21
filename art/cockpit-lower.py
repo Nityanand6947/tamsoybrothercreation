@@ -210,7 +210,7 @@ def lower_fascia():
              lambda j,i:section[j][3],True)
         plate(-.364,.468,.542,.558,.154,.043,.027,.009,tone,4)
         # Recessed drive-light selector left of the column and the
-        # key or start switch on the inner end. Falco has a single starter
+        # key or start switch on the inner end. Garud has a single starter
         # at the tunnel, so its knee shield gets a louvred duct here.
         for s in (-1,1):
             x=-.367+s*.202

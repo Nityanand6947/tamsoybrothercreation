@@ -100,7 +100,7 @@ export async function loadWings(u){
   const gull=model(buf,4),eagle=model(buf,gull.next)
   if(eagle.next!==buf.byteLength)throw Error('Inconsistent bird stream')
   const root=new T.Group(),birds=[wingMesh(0,u,gull),wingMesh(1,u,eagle)]
-  root.name='Lago di Sera / On the wing'
+  root.name='Pawna Sarovar / On the wing'
   root.add(...birds)
   const paths=flights()
   const p=new T.Vector3(),back=new T.Vector3(),right=new T.Vector3(),up=new T.Vector3()

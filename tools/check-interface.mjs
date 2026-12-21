@@ -17,7 +17,7 @@ try{
   const shot=async n=>p.screenshot({path:resolve(folder,n+'.png')})
   const act=async id=>p.locator('[data-action="'+id+'"]').first()[mobile?'tap':'click']({timeout:4000})
   p.on('pageerror',e=>failures.push(e.message))
-  await p.addInitScript(()=>localStorage.setItem('strada-passo-sera-1',JSON.stringify({quality:1,muted:true,frameLimit:1})))
+  await p.addInitScript(()=>localStorage.setItem('ghat-bhor-sandhya-1',JSON.stringify({quality:1,muted:true,frameLimit:1})))
   await p.goto(web.origin+'/?diagnostics=1')
   await p.waitForFunction(()=>window.ready,null,{timeout:85000})
   const viewports=mobile?[[844,390],[667,375],[568,320],[390,844],[320,568]]:[[1400,788],[1024,640]]

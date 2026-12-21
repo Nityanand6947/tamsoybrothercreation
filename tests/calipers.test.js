@@ -19,7 +19,7 @@ async function readCars(){
   }finally{globalThis.fetch=original}
 }
 const cars=await readCars()
-const brakes=car=>car.getObjectByName('Verona · fixed calipers')
+const brakes=car=>car.getObjectByName('Tejas · fixed calipers')
 const vehicle=data=>new Motor(data,{},'',0)
 
 test('Each player mesh separates four brake assemblies while traffic keeps a single body',()=>{

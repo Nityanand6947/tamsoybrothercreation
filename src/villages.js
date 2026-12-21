@@ -1,4 +1,4 @@
-// Lago di Sera towns. The authored kit and its atlas live in art/Villages.blend.
+// Pawna Sarovar towns. The authored kit and its atlas live in art/Villages.blend.
 // Each street block has one draw per pass. Merge the models on demand so the
 // rest of the 24 km drive never pays for a full town's detailed geometry.
 import * as T from 'three'
@@ -427,7 +427,7 @@ function cable(block,a,b,sag,flags=false){
 
 // Reserve the church square, gateway and route marker before dividing plots.
 // Compensate for the shorter inside arc at the BACK of the houses, so corners
-// stay apart even on the two tight bends in Passo delle Aquile.
+// stay apart even on the two tight bends in Bhor Ghat.
 function roadside(start,end,id){
   const count=Math.ceil((end-start)/80),width=(end-start)/count
   const blocks=Array.from({length:count},(_,i)=>new StreetBlock(start+i*width,start+(i+1)*width))

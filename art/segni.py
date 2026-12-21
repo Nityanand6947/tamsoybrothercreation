@@ -1,4 +1,4 @@
-"""STRADA / Segnali. Six families of die-formed reflective road signs.
+"""GHAT / Segnali. Six families of die-formed reflective road signs.
 Run with Blender 5.2 in background, using factory defaults and one thread.
 Builds editable sheet metal, mounting clamps and posts, then exports local
 meshes for use by the browser's synchronous road worker. No camera or render.
@@ -10,7 +10,7 @@ from mathutils import Vector, Euler
 ROOT=Path(__file__).resolve().parents[1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
-sc.name='Segnali / Passo Sera'
+sc.name='Segnali / Bhor Sandhya'
 sc.unit_settings.system='METRIC'
 sc.unit_settings.length_unit='MILLIMETERS'
 swatches=[

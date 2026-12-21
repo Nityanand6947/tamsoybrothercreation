@@ -226,9 +226,9 @@ async function town(test){
         const x=file.readInt16LE(j)*sx/512,y=file.readInt16LE(j+2)*sy/512,z=file.readInt16LE(j+4)*sz/512
         return local(new V(co*x+si*y,z+x*tx+y*ty,si*x-co*y).add(p).add(q.center))
       })
-      test('San Luca / '+id,points,ids)
+      test('Khopoli / '+id,points,ids)
     }
-    for(const face of q.faces)test('San Luca wire',face.points.map(p=>local(p.clone())),[0,1,2,2,3,0])
+    for(const face of q.faces)test('Khopoli wire',face.points.map(p=>local(p.clone())),[0,1,2,2,3,0])
   }
 }
 

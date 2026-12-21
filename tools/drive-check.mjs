@@ -33,7 +33,7 @@ try{
     if(m.type()==='warning')result.warnings.push(m.text().slice(0,360))
   })
   page.on('pageerror',m=>{result.errors.push(String(m));console.error(String(m).slice(0,240))})
-  const url=web??pathToFileURL(path.resolve(process.env.CANDIDATE?'temp/candidate/Strada.html':'play/Strada.html'))
+  const url=web??pathToFileURL(path.resolve(process.env.CANDIDATE?'temp/candidate/Ghat.html':'play/Ghat.html'))
   url.searchParams.set('diagnostics','1')
   page.on('response',resp=>{if(resp.status()>=400)result.errors.push(resp.status()+' '+new URL(resp.url()).pathname)})
   await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:20000})
@@ -41,7 +41,7 @@ try{
   if(!await page.evaluate(()=>window.ready))throw Error(await page.locator('#loadMessage').textContent())
   Object.assign(result,await page.evaluate(()=>{
     const gl=game.r.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info')
-    return {gpu:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'Unknown',startup:Math.round(performance.now()),files:window.__stradaFiles?Object.keys(window.__stradaFiles).length:performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin)).length}
+    return {gpu:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'Unknown',startup:Math.round(performance.now()),files:window.__ghatFiles?Object.keys(window.__ghatFiles).length:performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin)).length}
   }))
   console.log(result.gpu,result.startup,result.files)
   assert.doesNotMatch(result.gpu,/swiftshader|llvmpipe/i,'Hardware acceleration inactive')

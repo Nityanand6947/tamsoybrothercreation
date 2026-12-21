@@ -1,4 +1,4 @@
-"""STRADA | I ponti del Passo Sera
+"""GHAT | I ponti del Bhor Sandhya
 Original road engineering and architecture in Blender. All dimensions in metres.
 
 Build with the project Python environment, then headless Blender:
@@ -45,7 +45,7 @@ def measure_route():
 routes=measure_route()
 names=[
     "Ponte dell'Alba","Viadotto delle Fonti","Ponte del Bosco",
-    "Ponte San Luca","Ponte del Vento","Viadotto della Rocca",
+    "Ponte Khopoli","Ponte del Vento","Viadotto della Rocca",
     "Viadotto delle Aquile","Ponte di Ferro","Ponte dei Gabbiani",
     "Ponte della Torre","Ponte della Stella"
 ]
@@ -157,7 +157,7 @@ def create_atlas():
                 ctx.text((188,58),'M D C C C L I I',font=font(39,True),anchor='mm',fill=white)
             im.paste(block,(0,sub*125+3))
         tile(i+8,age(im,.54),False)
-    # Old San Luca clock with three dial rings, individually placed Roman
+    # Old Khopoli clock with three dial rings, individually placed Roman
     # numerals, gilded hands and their cast shadows.
     def radial(r,a,ctr=188):return (ctr+r*sin(a),ctr-r*cos(a))
     def circle(ctx,r,col,w=0):
@@ -1650,7 +1650,7 @@ def build_crossing(index,output):
     elif index==2:truss(c)
     elif index==3:
         arches(c,13)
-        c.section('Dogana di San Luca')
+        c.section('Dogana di Khopoli')
         tower(c,9118.,-1)
         gateway(c,9118.)
         c.section('Promenade and belvederes')
@@ -1659,7 +1659,7 @@ def build_crossing(index,output):
     elif index==4:bowstring(c)
     elif index==5:
         arches(c,10)
-        c.section('Colonnade over Val di Rocca')
+        c.section('Colonnade over Rajmachi Khind')
         for q in promenades[index]:lookout(c,*q)
         lamps(c,range(c.a+16,c.b-6,36),(-1,),True)
         lamps(c,range(c.a+34,c.b-6,36),(1,),True)
@@ -1732,7 +1732,7 @@ def run():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
     scene=bpy.context.scene
-    scene.name='STRADA • The eleven crossings'
+    scene.name='GHAT • The eleven crossings'
     scene.unit_settings.system='METRIC'
     scene.render.threads_mode='FIXED'
     scene.render.threads=2

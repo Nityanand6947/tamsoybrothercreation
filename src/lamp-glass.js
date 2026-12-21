@@ -134,13 +134,13 @@ export async function loadLampGlass(u){
   // mask for temporal reconstruction, bloom and the shutter pass.
   const moisture={value:0}
   const material=new T.ShaderMaterial({
-    name:'Verona · lens hardcoat',uniforms:{...u,lensMoisture:moisture},
+    name:'Tejas · lens hardcoat',uniforms:{...u,lensMoisture:moisture},
     vertexShader,fragmentShader,transparent:true,depthWrite:false,
     blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
     blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor
   })
   const root=new T.Group(),mesh=new T.Mesh(glass[0],material)
-  root.name='Verona · lamp covers'
+  root.name='Tejas · lamp covers'
   root.layers.set(2)
   root.matrixAutoUpdate=false
   root.visible=false

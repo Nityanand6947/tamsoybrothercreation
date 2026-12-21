@@ -48,7 +48,7 @@ function envelope(points){
   }
 }
 // First section leaves room for the starter and the six-car launch.
-// The score goes behind the torn metal and returns on the Falco's first beat.
+// The score goes behind the torn metal and returns on the Garud's first beat.
 const scoreLevel=envelope([
   [0,-9.6],[.51,-7.12],[1.23,-4.34],[1.85,-5.22],[3.32,-4.84],[4.07,-5.02],
   [5.55,-3.69],[7.92,-3.52],[8.46,-5.25],[9.63,-4.32],[10.49,-4.23],[11.74,-4.1],

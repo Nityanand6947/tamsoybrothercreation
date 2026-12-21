@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import {asset} from '../src/asset.js'
 
 const digest=x=>createHash('sha256').update(x).digest('hex')
-const file=process.env.CANDIDATE?'temp/candidate/Strada.html':'play/Strada.html'
+const file=process.env.CANDIDATE?'temp/candidate/Ghat.html':'play/Ghat.html'
 const html=await readFile(file,'utf8')
 const metadata=await stat(file)
 const scan=/<script type="application\/octet-stream" data-file="([^"]+)" data-type="([^"]+)"( data-gzip)?>/g
@@ -61,10 +61,10 @@ assert.equal(label.textContent,'')
 assert.equal(screen.className,undefined)
 assert(progress>.209)
 assert(nodes.every(v=>v.removed&&v.textContent===''))
-const registry=win.__stradaFiles
+const registry=win.__ghatFiles
 assert.equal(entry,registry[js])
 assert.equal(Object.keys(registry).length,ordered.size)
-globalThis.__stradaFiles=registry
+globalThis.__ghatFiles=registry
 let total=0
 for(const n of nodes){
   const name=n.dataset.file
@@ -81,12 +81,12 @@ for(const n of nodes){
   if(name!==js)assert.equal(hash,digest(await readFile('public/'+name)),'public mismatch '+name)
   else{
     const code=new TextDecoder().decode(bytes)
-    assert(code.includes('__stradaFiles')&&code.includes('new Worker('))
+    assert(code.includes('__ghatFiles')&&code.includes('new Worker('))
     assert(!/from\s*["'](?:\.\/|\.\.\/|three)/.test(code),'unexpected external module import')
   }
   URL.revokeObjectURL(src)
 }
-delete globalThis.__stradaFiles
+delete globalThis.__ghatFiles
 assert.equal(asset('./models/0.car'),'./models/0.car')
 console.log('Portable loader verified. Files',nodes.length,'unpacked bytes',total,'installed bytes',metadata.size)
 console.log('SHA256',digest(html))

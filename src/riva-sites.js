@@ -1,4 +1,4 @@
-// The low western shore of Lago di Sera. The slope seen through the
+// The low western shore of Pawna Sarovar. The slope seen through the
 // first pair of birches is several hundred metres around the bend.
 // Survey the same triangles that build the road, including the apron
 // beyond 32 m where the side cuts continue west in world coordinates.

@@ -1,4 +1,4 @@
-"""Porto di San Luca — boathouse, fishing fleet and island footway.
+"""Porto di Khopoli — boathouse, fishing fleet and island footway.
 
 Run in background Blender with --threads 1 --factory-startup --python-exit-code 1.
 Pure mesh construction and binary export. No imported assets, images, bakes,
@@ -69,7 +69,7 @@ def folder(name):
         FOLDERS[name]=coll
     return FOLDERS[name]
 
-material=bpy.data.materials.new('San Luca • hand-painted surfaces')
+material=bpy.data.materials.new('Khopoli • hand-painted surfaces')
 if material.node_tree is None:material.use_nodes=True
 nodes=material.node_tree.nodes
 tint=nodes.new('ShaderNodeVertexColor')
@@ -300,7 +300,7 @@ def causeway():
         g.box(length-2.283,0,1.185,4.656,4.189,.23,IVORY,STONE)
     g.save()
 
-# ----- San Luca boatyard ----------------------------------------------------
+# ----- Khopoli boatyard ----------------------------------------------------
 def pitched(g,x,y,w,d,z,rise,c=TILE):
     # Ridge runs toward the quay. Brick corbels and end rafters stay visible.
     half=w*.5

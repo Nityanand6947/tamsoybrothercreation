@@ -174,7 +174,7 @@ class Basin{
     this.u=u
     this.material=new T.ShaderMaterial({vertexShader:vertex,fragmentShader:common+skyFunctions+fragment,side:T.DoubleSide,uniforms:u})
     const root=this.root=new T.Group()
-    root.name='Shores of Lago di Sera'
+    root.name='Shores of Pawna Sarovar'
     this.tiles=[...parse(buf,this.material),...parse(cape,this.material)]
     for(const tile of this.tiles)root.add(tile)
     this.target=new T.WebGLRenderTarget(524,258,{depthBuffer:true})

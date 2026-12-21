@@ -1,4 +1,4 @@
-// Passo delle Aquile, metre 18 234. A single batch with four articulated
+// Bhor Ghat, metre 18 234. A single batch with four articulated
 // parts. The same pivot hierarchy is keyed in art/Osservatorio.blend.
 import * as T from 'three'
 import {binary} from './asset.js'

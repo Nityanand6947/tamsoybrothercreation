@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {packedModels} from '../src/asset.js'
 
-const target=process.argv[2]||'sites/strada-passo-sera/dist'
+const target=process.argv[2]||'sites/ghat-bhor-sandhya/dist'
 const remote=/^https?:/.test(target)
 const reads=new Set()
 let bytes=0,original=0
@@ -22,7 +22,7 @@ const request=async url=>{
   return new Response(data)
 }
 const html=await (await request('./index.html')).text()
-const index=JSON.parse(html.match(/<script type="application\/json" id="strada-packs">([^<]+)<\/script>/)[1])
+const index=JSON.parse(html.match(/<script type="application\/json" id="ghat-packs">([^<]+)<\/script>/)[1])
 const load=packedModels(index,request)
 let count=0
 for(const dir of ['models','surface','sound','plates','assets']){
@@ -39,5 +39,5 @@ for(const dir of ['models','surface','sound','plates','assets']){
   }
 }
 for(const match of html.matchAll(/<link rel="preload" href="(.+?)"/g))assert(reads.has(match[1]))
-for(const forbidden of ['file:///','Users/User','/temp/','D:/','__stradaFiles='])assert(!html.includes(forbidden))
+for(const forbidden of ['file:///','Users/User','/temp/','D:/','__ghatFiles='])assert(!html.includes(forbidden))
 console.log('Verified',count,'assets,',reads.size,'requests,',bytes,'bytes. Saved',original+Buffer.byteLength(html)-bytes,'bytes.')

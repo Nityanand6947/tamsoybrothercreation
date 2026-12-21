@@ -1,4 +1,4 @@
-"""STRADA original music: render the two in-car instrumental cues.
+"""GHAT original music: render the two in-car instrumental cues.
 Usage: python art/score.py [1|2]. Needs scipy and ffmpeg on PATH."""
 import sys,math,subprocess
 from pathlib import Path
@@ -27,7 +27,7 @@ def master(data,name):
     x*=.94/np.max(abs(x))
     f=ROOT/'temp'/(name+'.wav')
     wavfile.write(f,SR,np.int16(x*32767))
-    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(f),'-codec:a','libmp3lame','-b:a','160k','-metadata','artist=Strada','-metadata','title='+name,str(OUT/(name+'.mp3'))],check=True)
+    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(f),'-codec:a','libmp3lame','-b:a','160k','-metadata','artist=Ghat','-metadata','title='+name,str(OUT/(name+'.mp3'))],check=True)
     f.unlink()
     print(name,'peak',abs(x).max(),'dB RMS',20*np.log10(np.sqrt(np.mean(x*x))),flush=True)
 class Mix:

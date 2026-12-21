@@ -33,7 +33,7 @@ SCENE=bpy.context.scene
 SCENE.name='Viaggio · Carrozzeria'
 SCENE.unit_settings.system='METRIC'
 
-# Same nineteen STR1 surface tags as the Verona workshop and motor.js.
+# Same nineteen STR1 surface tags as the Tejas workshop and motor.js.
 BODY,GLASS,BLACK,DARK,SILVER,CHROME,RUBBER,RED,STOP,TAIL,LAMP,ENAMEL,BLUE,AMBER,WEAVE,ALLOY,BRAKE,STEEL,TRIM=range(19)
 FINISH=[
     ('Coach enamel',(.13,.25,.32),.75,.22),

@@ -24,7 +24,7 @@ const params=new URLSearchParams(location.search)
 const staging=params.get('test')==='1'
 const canvas=document.getElementById('world')
 const loader=document.getElementById('load')
-const saveKey='strada-passo-sera-1'
+const saveKey='ghat-bhor-sandhya-1'
 function settings(){
   const p={
     sky:0,weather:0,layout:0,difficulty:0,camera:0,car:0,assist:0,gearbox:0,quality:0,dynamic:true,frameLimit:0,traffic:true,hands:true,imperial:true,vibration:false,cinematic:!matchMedia('(prefers-reduced-motion: reduce)').matches,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -55,7 +55,7 @@ function fatal(e){
     'WebGL 2 is unavailable. Enable graphics acceleration in your browser and refresh this page.':
     'The game could not load. '+(e?.message||'Please check the game files and refresh.')
 }
-export class Strada {
+export class Ghat {
   constructor(){
     this.prefs=settings()
     this.pacer=new FramePacer()
@@ -84,7 +84,7 @@ export class Strada {
     this.dirty=true
   }
   async prepare(){
-    const report=loaderProgress(loader,document.getElementById('loadMessage'),!!window.__stradaFiles)
+    const report=loaderProgress(loader,document.getElementById('loadMessage'),!!window.__ghatFiles)
     report(0,'Opening the route')
     const game=this.game=new Renderer(canvas,v=>report(.54*v,v<.49?'Loading the landscape':'Preparing the road'))
     await Promise.all([game.prepare(this.prefs.quality,()=>{game.force=true;this.invalidate()}),this.trial.prepare(this.prefs.best,staging)])
@@ -99,11 +99,11 @@ export class Strada {
     this.journey.begin(this.state)
     report(.55,'Preparing the light')
     await Promise.all([sample,warmDevice(game,(v,stage)=>report(.55+.4*v,stage),this.prefs.camera===4)])
-    report(.97,'Ready at Lago di Sera')
+    report(.97,'Ready at Pawna Sarovar')
     game.draw(this.state,0,null,true)
     this.samples=1;this.dirty=false
     this.hud.update(this.state,performance.now(),0)
-    report(1,'Ready at Lago di Sera')
+    report(1,'Ready at Pawna Sarovar')
     this.hud.root.hidden=staging&&!params.has('hud')
     if(staging)loader.hidden=true
     else{
@@ -283,7 +283,7 @@ export class Strada {
       if(!blob)throw new Error('Empty image')
       const a=document.createElement('a')
       a.href=URL.createObjectURL(blob)
-      a.download='Strada - '+name+' - '+Date.now()+'.png'
+      a.download='Ghat - '+name+' - '+Date.now()+'.png'
       a.click()
       setTimeout(()=>URL.revokeObjectURL(a.href),3000)
     }catch(error){
@@ -459,6 +459,6 @@ export class Strada {
 
 async function start(){
   const release=showPlates(loader)
-  try{const app=new Strada();await app.prepare()}finally{release()}
+  try{const app=new Ghat();await app.prepare()}finally{release()}
 }
 export function launch(){return start().catch(fatal)}

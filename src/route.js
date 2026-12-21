@@ -4,14 +4,14 @@ export const mix=lerp
 export const TAU=Math.PI*2
 export const LENGTH=24000, STAGE=4000, CHUNK=80, PAVE=4.25, RAIL=4.68
 export const sections=[
-  {name:'Lago di Sera',label:'Lakeside',start:0},
-  {name:'Bosco Verde',label:'Old forest',start:4000},
-  {name:'San Luca',label:'The villages',start:8000},
-  {name:'Val di Rocca',label:'Upper valley',start:12000},
-  {name:'Passo delle Aquile',label:'Mountain pass',start:16000},
-  {name:'Costa d’Oro',label:'Sunset coast',start:20000}
+  {name:'Pawna Sarovar',label:'Pawna lakeside',start:0},
+  {name:'Kune Van',label:'Kune woods',start:4000},
+  {name:'Khopoli',label:'Khopoli town',start:8000},
+  {name:'Rajmachi Khind',label:'Rajmachi valley',start:12000},
+  {name:'Bhor Ghat',label:'Bhor Ghat',start:16000},
+  {name:'Konkan Tat',label:'Konkan coast',start:20000}
 ]
-export const finishName='Punta Stella'
+export const finishName='Korlai Dipstambh'
 export const tunnels=[[1472,1648],[5352,5512],[7112,7352],[10400,10560],[12912,13128],[14800,14944],[16312,16720],[19040,19144],[21136,21336],[22960,23152]]
 export const bridges=[[712,1032],[2896,3128],[5896,6080],[8936,9312],[11304,11576],[14104,14456],[17832,18144],[19712,19928],[20600,20976],[22520,22704],[23592,23792]]
 export const towns=[[2096,2392],[3248,3520],[7792,8544],[9632,9920],[10720,11112],[12128,12400],[15304,15648],[18640,18840],[21456,21920],[23232,23472]]

@@ -9,7 +9,7 @@ const from=process.argv[2]||join(homedir(),'Downloads')
 const ids=['060349','420461','399413','353426','317004','213916','142604','117709','079700']
 mkdirSync('public/plates',{recursive:true})
 for(const [i,id] of ids.entries()){
-  const source=join(from,'Strada - '+(i===1?'Lago di Sera':'Passo delle Aquile')+' - 1797170'+id+'.png')
+  const source=join(from,'Ghat - '+(i===1?'Pawna Sarovar':'Bhor Ghat')+' - 1797170'+id+'.png')
   const src=readFileSync(source)
   assert.equal(src.toString('ascii',1,4),'PNG')
   const [w,h]=[src.readUInt32BE(16),src.readUInt32BE(20)]

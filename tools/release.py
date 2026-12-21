@@ -14,7 +14,7 @@ FOLDERS = {
     'brand': ('.html', '.svg'),
     'public': ('.bin', '.car', '.png', '.mp3', '.webp'),
 }
-SINGLE = ('README.md', 'FILMS.md', 'LICENSE', '.gitattributes', 'media/Strada.png',
+SINGLE = ('README.md', 'FILMS.md', 'LICENSE', '.gitattributes', 'media/Ghat.png',
           'THREE-LICENSE.txt', 'QR-LICENSE.txt', 'package.json',
           'package-lock.json', 'index.html', 'inspection.html', '.gitignore')
 
@@ -35,13 +35,13 @@ def inputs():
 
 def main():
     (ROOT / 'play').mkdir(exist_ok=True)
-    target = ROOT / 'play' / 'Strada-source.zip'
+    target = ROOT / 'play' / 'Ghat-source.zip'
     tmp = target.with_suffix('.partial')
     counts, checksums = {}, {}
     with ZipFile(tmp, 'w', compression=ZIP_DEFLATED, compresslevel=6) as archive:
         for path in inputs():
             rel = path.relative_to(ROOT).as_posix()
-            name = 'Strada/' + rel
+            name = 'Ghat/' + rel
             assert name not in checksums
             data = path.read_bytes()
             checksums[name] = sha256(data).hexdigest()
@@ -52,14 +52,14 @@ def main():
             else:
                 archive.writestr(name, data)
         manifest = ''.join(v + '  ' + k[7:] + '\n' for k, v in sorted(checksums.items()))
-        archive.writestr('Strada/SHA256SUMS', manifest)
+        archive.writestr('Ghat/SHA256SUMS', manifest)
     with ZipFile(tmp, 'r') as archive:
         assert len(archive.namelist()) == len(checksums) + 1
-        assert archive.read('Strada/SHA256SUMS').decode() == manifest
+        assert archive.read('Ghat/SHA256SUMS').decode() == manifest
         for name, digest in checksums.items():
             assert sha256(archive.read(name)).hexdigest() == digest
         assert counts['.blend'] >= 26 and counts['.car'] >= 9
-        assert all('Strada/public/plates/%s.webp' % i in checksums for i in range(1, 10))
+        assert all('Ghat/public/plates/%s.webp' % i in checksums for i in range(1, 10))
     os.replace(tmp, target)
     print(target.name, len(checksums), 'verified files,', target.stat().st_size, 'bytes')
     print(counts)

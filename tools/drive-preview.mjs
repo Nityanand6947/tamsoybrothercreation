@@ -19,7 +19,7 @@ export function previewDatabase(host=randomKey()){
     const query=db.prepare(sql)
     return {bind(...args){return {async first(){return query.get(...args)??null}}}}
   }}
-  return {db,host,env:{DB,STRADA_HOST_SHA256:sha('host/'+host)}}
+  return {db,host,env:{DB,GHAT_HOST_SHA256:sha('host/'+host)}}
 }
 
 const types={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'text/javascript;charset=utf-8',

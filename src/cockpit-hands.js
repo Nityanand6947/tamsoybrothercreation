@@ -34,7 +34,7 @@ export function makeGrip(){
     hoop(id,c0*u+s*s0*v,c0*v-s*s0*u,heel)
     hoop(id,c1*u-s*s1*v,c1*v+s*s1*u,out)
     if(id===0&&(heel.y<-.126||out.y<-.126)){
-      // On the Corsa's flattened lower arc, equal angular intervals shorten
+      // On the Shakti's flattened lower arc, equal angular intervals shorten
       // the fingers' contact span. Correct each end by its measured length
       // before fitting the palm, easing the change at the rounded shoulder.
       const t=T.MathUtils.smoothstep(-Math.min(heel.y,out.y),.126,.133)
@@ -54,7 +54,7 @@ export function makeGrip(){
   const gripCurve=new T.Vector2()
   function pose(id,angle){
     // Ease into a sliding grip near lock. Each hand follows the local
-    // direction of the rim, including the Corsa's flattened lower section.
+    // direction of the rim, including the Shakti's flattened lower section.
     const theta=abs(angle)<.8?angle:Math.sign(angle)*(.8+.286*(1-exp((.8-abs(angle))/.286)))
     const residual=theta-angle,c=cos(residual),q=sin(residual)
     rotation.setFromAxisAngle(axis,theta)

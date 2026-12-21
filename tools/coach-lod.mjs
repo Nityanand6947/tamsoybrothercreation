@@ -133,13 +133,13 @@ export function analyse(data,E=eye){
   // shell. Locate its first painted rear foil before screening triangles.
   const wing=data.id===0?points.findIndex((p,i)=>
     p.y>.97 && p.z>1.8 && data.body.attributes.finish.getX(i)===0):Infinity
-  if(wing<0)throw Error('Missing Corsa wing')
+  if(wing<0)throw Error('Missing Shakti wing')
   let first=0
   while(first<gates.length){
     let end=first+1
     while(end<gates.length&&end-first<32&&gates[end].z===gates[first].z)end++
     for(let i=0;i<points.length;i++){
-      // The Corsa linkage moves in the vertex shader.
+      // The Shakti linkage moves in the vertex shader.
       masks[i]=i>=wing&&i<wing+7461?0:gateMask(points[i],gates,first,end,E)
     }
     for(let i=0;i<I.length;i+=3){

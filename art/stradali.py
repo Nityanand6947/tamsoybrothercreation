@@ -1,4 +1,4 @@
-"""Strada — Attrezzature stradali. Original steel road furniture.
+"""Ghat — Attrezzature ghatli. Original steel road furniture.
 Blender 5.2, factory startup and one thread. All dimensions in metres.
 The cross-section is shared with the long deformable girders in road.js.
 Local +X is on the outside of the road, +Y points up the road, +Z is up.
@@ -207,10 +207,10 @@ tablet('Flush lens',(0,-.041,.014),(.067,.009,.009),8,.003,axis='y')
 tablet('Rear blade',(0,.041,.014),(.067,.009,.009),8,.003,axis='y',detail=True)
 for s in [-1,1]:tablet('Raised shoulder',(s*.047,0,.019),(.011,.063,.008),1,.003,detail=True)
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art/Stradali.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art/Ghatli.blend'),compress=True)
 for name,block in kits.items():
     print(name,len(block['v'])//4,'vertices',len(block['i'])//3,'base',len(block['d'])//3,'fine triangles')
-text='// Blender export. Rebuild with art/stradali.py. Coordinates in tenths of a millimetre.\n'
+text='// Blender export. Rebuild with art/ghatli.py. Coordinates in tenths of a millimetre.\n'
 def emit(label,data):
     return 'export const '+label+'='+json.dumps(data,separators=(',',':'),ensure_ascii=False)+'\n'
 text+=emit('beamProfile',beam_profile)+emit('metalTones',[[*rgb,spec,glow] for _,rgb,spec,glow in swatches])

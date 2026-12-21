@@ -116,7 +116,7 @@ def clock_ducts():
                 tube([(-w,-.00172,.011*j),(w,-.00172,.011*j)],.00066,TITANIUM,5)
 
 def corsa_shelf():
-    with part('Corsa | padded brow, bright return and vent ribbon'):
+    with part('Shakti | padded brow, bright return and vent ribbon'):
         # The leather shelf rolls under the lip and continues over the vent.
         # At the back it drops away under the chronograph plinth.
         def rail(x,d,h):
@@ -142,7 +142,7 @@ def corsa_shelf():
                      .00108,BRASS if i<0 else TITANIUM,6)
             tube([(x,.012,-.054) for x in (-.162,-.073,.04,.16)],.00093,LIGHT_GUIDE,6)
         vent(.416,.444,.753,.313,.073,-.193,True)
-    with part('Corsa | upholstered stopwatch hood'):
+    with part('Shakti | upholstered stopwatch hood'):
         with transform(local((.09,.639,.847),(-.328,0,-.238))):
             sweep=arc(24,-.393,pi+.393)
             profile=[(.0504,.093),(.0538,.067),(.0557,.033),(.0555,.003),
@@ -166,7 +166,7 @@ def corsa_shelf():
 NAV_SHIFT=.079
 
 def falco_spine():
-    with part('Falco | twin carbon buttresses and recessed centre spine'):
+    with part('Garud | twin carbon buttresses and recessed centre spine'):
         # A continuous faceted surround joins the nav deck, vent and telltales.
         # Cross-section runs from the cabin-facing edge up the rail's crown.
         points=[(.083,.688,.796),(.098,.644,.818),(.106,.617,.833),
@@ -261,7 +261,7 @@ def pull_switches():
         screw(.136*s,-.0098,-.081)
 
 def strale_furniture():
-    with part('Strale | leather instrument plinth and black sunshade'):
+    with part('Baan | leather instrument plinth and black sunshade'):
         with transform(local((.093,.64,.828),(-.328,0,-.16))):
             # Twin curvatures join over the two gauge barrels. A single
             # folded tongue rolls forward from the main upper crash pad.

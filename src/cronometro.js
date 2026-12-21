@@ -1,4 +1,4 @@
-// Intertempi / Punta Stella. Both kits are built in art/Cronometro.blend.
+// Intertempi / Korlai Dipstambh. Both kits are built in art/Cronometro.blend.
 // Layer zero shares scene depth, the cached sun map and both reflections.
 import * as T from 'three'
 import {binary} from './asset.js'
@@ -51,7 +51,7 @@ async function archive(){
 
 // The left finish tower steps behind Stella's travertine bollard. Its
 // partner fits the slot in front of the dry-stone terraces. Elsewhere the
-// three rubber shoes seat independently, including on the San Luca paving.
+// three rubber shoes seat independently, including on the Khopoli paving.
 function foot(d,l,t,read){
   if(d===LENGTH&&l<0)return .184
   if(d===2*STAGE)return .124+.037*(Math.abs(l)-4.616)
@@ -206,7 +206,7 @@ export async function loadTiming(u){
     side:T.DoubleSide,vertexShader:vertex,fragmentShader:fragment
   })
   const root=new T.Group()
-  root.name='Cronometro / Passo Sera'
+  root.name='Cronometro / Bhor Sandhya'
   const mesh=new T.Mesh(kits[0].geometry,material)
   mesh.name='Time trial / intertempo'
   root.add(mesh)
@@ -226,7 +226,7 @@ export async function loadTiming(u){
       current=place
       fit(kit,d)
       mesh.geometry=kit.geometry
-      mesh.name=finish?'Punta Stella / Arrivo':'Intertempo / 0'+place
+      mesh.name=finish?'Korlai Dipstambh / Arrivo':'Intertempo / 0'+place
       roadPoint(d,0,0,root.position)
       root.rotation.y=-heading(d)
     }

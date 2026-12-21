@@ -39,7 +39,7 @@ def mitt_sections(spec,s,gloved=False):
                 # The thenar pad continues into the leather between thumb and
                 # index finger. Its broad base tapers before the rim contact.
                 cushion=exp(-((a-3.833-.13*sin(z*55.))/.763)**2-((z+.004)/.028)**2)
-                # The inside of the index follows the narrower Strale rim
+                # The inside of the index follows the narrower Baan rim
                 # forward, making room in the crotch for the opposing pad.
                 web=(.0085 if vintage else .0033)*exp(-((a-2.8)/.639)**2-((z-.024)/.023)**2)
                 # The knuckles fan out from the wrist into four flexed
@@ -284,7 +284,7 @@ def gloves():
             ( .058,.184,-.011,.0114,.0084,0.),
             ( .0597,.184,-.011,.003,.0022,0.)]
         # The thinner classic rim needs a tighter wrap. The broad upper
-        # corners of the Falco need a little more room across the knuckle.
+        # corners of the Garud need a little more room across the knuckle.
         palm_shape=[]
         for z,x,y,r,t,w in sections:
             x0,y0,r0=hoop_station(z)

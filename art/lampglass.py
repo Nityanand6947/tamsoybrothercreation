@@ -1,4 +1,4 @@
-"""Clear replaceable lamp covers for the three Verona sports cars.
+"""Clear replaceable lamp covers for the three Tejas sports cars.
 
     blender -b --factory-startup --threads 1 --python-exit-code 1 --python art/lampglass.py
 
@@ -18,7 +18,7 @@ from mathutils import Vector
 
 ROOT=Path(__file__).resolve().parents[1]
 DRY='dry' in sys.argv
-NAMES=('Corsa 6S','Falco R','Strale 82')
+NAMES=('Shakti 6S','Garud R','Baan 82')
 
 # Reuse the master station curves and the coachbuilder's projection. Only
 # the mathematical functions are loaded, never its scene or export steps.
@@ -35,7 +35,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 scene=bpy.context.scene
 scene.unit_settings.system='METRIC'
-scene.name='Verona · Clear optics'
+scene.name='Tejas · Clear optics'
 scene.render.threads_mode='FIXED'
 scene.render.threads=1
 
@@ -130,7 +130,7 @@ class Cover:
 def falco(side):
     # This asymmetrical teardrop must clear the upper shoulders of the
     # two fixed projector barrels. The inner 42 mm cup sits highest.
-    lens=Cover('Falco · swept bi-LED',1,side<0)
+    lens=Cover('Garud · swept bi-LED',1,side<0)
     def base(u,v):
         q=.875-.743*abs(2*u-1)**4
         return Vector(onTop(side*(.483+.388*u+.048*v*q),2.139-.431*u+.133*v*q))
@@ -155,7 +155,7 @@ def falco(side):
 
 
 def corsa(side):
-    lens=Cover('Corsa · ellipsoid',0,side<0)
+    lens=Cover('Shakti · ellipsoid',0,side<0)
     def cover(a,r,d):
         u=superp(cos(a),.92)*r
         v=superp(sin(a),.884)*r
@@ -174,7 +174,7 @@ def corsa(side):
 
 
 def sealed_beam(side):
-    lens=Cover('Strale · sealed cassette',2,side>0)
+    lens=Cover('Baan · sealed cassette',2,side>0)
     def cover(a,r,d):
         x=.124*r*superp(cos(a),.34)
         z=.774+.073*r*superp(sin(a),.41)
@@ -219,7 +219,7 @@ def bridge():
 
 
 def strale_disc(side,c):
-    lens=Cover('Strale · roundel',4)
+    lens=Cover('Baan · roundel',4)
     y=tail+.026+.043*c*c
     z=.663+lightRise(c)
     def cover(a,r,d):return side*c+r*cos(a),y-d,z+r*sin(a)

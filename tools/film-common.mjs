@@ -12,11 +12,11 @@ export const music={
   source:'https://www.scottbuckley.com.au/library/race-the-sun/',
   license:'https://creativecommons.org/licenses/by/4.0/',
   line:"'Race The Sun' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-  changes:'A 30-second excerpt was edited, faded and mixed with the engine and road sounds from Strada.'
+  changes:'A 30-second excerpt was edited, faded and mixed with the engine and road sounds from Ghat.'
 }
 export const credits=[music.line,music.source,music.license,music.changes].join('\n')
-export const title='Strada • Passo Sera — Verona Falco R'
-export const movie='Strada-Falco-R.mp4'
+export const title='Ghat • Bhor Sandhya — Tejas Garud R'
+export const movie='Ghat-Garud-R.mp4'
 export function directory(id){
   assert(id&&/^[\w-]+$/.test(id),'Give a reel name')
   const dir=resolve('temp/film',id)
@@ -24,7 +24,7 @@ export function directory(id){
   return dir
 }
 export function audioSource(){
-  const file=resolve(process.env.STRADA_MUSIC||music.filename)
+  const file=resolve(process.env.GHAT_MUSIC||music.filename)
   const checksum=createHash('sha256').update(readFileSync(file)).digest('hex')
   assert.equal(checksum,music.hash,'Expected original MP3 from '+music.source)
   return file

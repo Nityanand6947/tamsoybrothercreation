@@ -1,4 +1,4 @@
-"""STRADA / Belvedere di Punta Stella.
+"""GHAT / Belvedere di Korlai Dipstambh.
 
 This file draws the atlas, builds and saves the editable Blender scene, and
 packs its evaluated meshes for WebGL. All distances are metres. Local +Y is the
@@ -290,7 +290,7 @@ def previews():
     im=bpy.data.images.load(str(SURFACE))
     im.pack()
     im.alpha_mode='CHANNEL_PACKED'
-    m=bpy.data.materials.new('Punta Stella / marble, lime plaster and metal')
+    m=bpy.data.materials.new('Korlai Dipstambh / marble, lime plaster and metal')
     if m.node_tree is None:m.use_nodes=True
     nodes=m.node_tree.nodes
     link=m.node_tree.links.new
@@ -314,7 +314,7 @@ def previews():
     link(multiply.outputs[0],bs.inputs['Base Color'])
     bs.inputs['Roughness'].default_value=.67
     foliage=m.copy()
-    foliage.name='Punta Stella / cypress and oleander'
+    foliage.name='Korlai Dipstambh / cypress and oleander'
     nodes=foliage.node_tree.nodes
     foliage.node_tree.links.new(next(n for n in nodes if n.type=='TEX_IMAGE').outputs['Alpha'],nodes.get('Principled BSDF').inputs['Alpha'])
     pixels=np.empty(2048*2048*4,np.float32)
@@ -467,7 +467,7 @@ class Kit:
         mesh=bpy.data.meshes.new(self.id)
         mesh.from_pydata(self.vertices,[],self.faces);mesh.update()
         obj=bpy.data.objects.new(self.id,mesh)
-        folder=group({'Near':'01   /   Belvedere di Punta Stella','Green':'02   /   Cypress and oleander',
+        folder=group({'Near':'01   /   Belvedere di Korlai Dipstambh','Green':'02   /   Cypress and oleander',
                       'Rotor':'03   /   Rotating Fresnel','Far':'04   /   Approach silhouette'}[self.kind])
         folder.objects.link(obj)
         obj.location=self.pos
@@ -660,7 +660,7 @@ def verge(g,d,l,h=0.,yaw=0.):
 def polar(a,r,z):
     return cos(a)*r,sin(a)*r,z
 
-# ----- Faro di Punta Stella -------------------------------------------------
+# ----- Faro di Korlai Dipstambh -------------------------------------------------
 INLAID=(.23,.31,.294)
 VERMILION=(.905,.255,.193)
 LIME=(1.076,1.065,1.021)

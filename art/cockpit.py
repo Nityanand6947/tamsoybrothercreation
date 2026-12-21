@@ -1,4 +1,4 @@
-"""Three Verona driver compartments for Lago.
+"""Three Tejas driver compartments for Lago.
 
 Batch generation in Blender.  Run from project root
   node tools/cockpit-layout.mjs
@@ -40,7 +40,7 @@ if PREVIEW and not (AUDIT or STAGE):
     raise RuntimeError('Preview meshes have no AO. Add --audit or --stage to isolate the export.')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.name = 'Verona • Driver compartments'
+sc.name = 'Tejas • Driver compartments'
 sc.unit_settings.system = 'METRIC'
 sc.unit_settings.scale_length = 1
 sc.render.resolution_x = 1920
@@ -74,7 +74,7 @@ swatches = [
     ('Instruments',0x27282b),('Auxiliary display',0x1e2529),('Engraving',0x959698),('Shift guide',0xd19227),
     ('Mirror',0x618f93),('Wing glass',0x648590),('Windscreen',0x618088),('Door glass',0x69808d),
     ('Caution',0xf1511c),('Knurl',0x4e5053),('Boss',0x1e1f21),('Chamfer',0x767579),
-    ('Piping',0x28272a),('Verona crest',0xb97e30),('Ceramic',0xe8e8ec),('Dashboard',0x29292c),
+    ('Piping',0x28272a),('Tejas crest',0xb97e30),('Ceramic',0xe8e8ec),('Dashboard',0x29292c),
     ('Speaker cloth',0x212324),('Horn pad',0x202327),('Vents',0x131416),('Dome lamp',0xb5af9c),
     ('Driver wiper',0x22252a),('Passenger wiper',0x22252a),('Driver blade',0x11151a),
     ('Passenger blade',0x11151a),('Lamp reveal',0x101214),
@@ -99,7 +99,7 @@ for k,(name,color) in enumerate(swatches):
     m.roughness=.12 if k in (BRIGHT,PIANO,PAINT,CLEAR,LOGO,CARBON,SIDE,REAR,BLACK_ICE,BRASS,PORCELAIN,VERDE,OXBLOOD,CERAMIC) else .32 if k in (BRUSHED,BURL,MESH_INLAY,GLINT,ALLOY,RIM_HIDE) else .57
     mats.append(m)
 eye=V((-.345,-.18,1.105))
-NAMES=['Corsa 6S','Falco R','Strale 82']
+NAMES=['Shakti 6S','Garud R','Baan 82']
 PIVOTS=[(-.345,.306,.813,.272),(-.345,.296,.805,.233),(-.345,.318,.803,.321)]
 IDENT=Matrix.Identity(4)
 store=[[],[],[]]

@@ -65,7 +65,7 @@ export function finishKit(batch){
   const packet=batch.packet()
   if(packet){
     packet.far=nearStart
-    // Float32 world coordinates are millimetres apart at Punta Stella.
+    // Float32 world coordinates are millimetres apart at Korlai Dipstambh.
     // Preserve the exact plane normal instead of magnifying that error
     // into moving facets on shiny ink or the zinc back of a disc.
     const planes=batch.planes,normal=packet.normal

@@ -147,7 +147,7 @@ void forgedParts(inout vec3 c,int m,vec3 ambient,vec3 reflection,float shade,flo
   }
   if(m==17&&wheelFinish.w!=1.&&detail>.001){
     // Socket recesses in five lug screws, and in the 25 small screws
-    // around the separate dish on the Strale. Leave the axle emblem lit.
+    // around the separate dish on the Baan. Leave the axle emblem lit.
     bool dish=x<.1;
     float core=dish?.19:.045;
     vec2 delta=abs(vec2(pitchOffset(dish?25.:5.,dish?0.:.62831853,r),r-core));

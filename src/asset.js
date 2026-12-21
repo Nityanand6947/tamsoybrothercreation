@@ -2,7 +2,7 @@
 // The regular website resolves the same paths relative to its index.
 function key(path){return path.replace(/^\.\//,'')}
 export function asset(path){
-  return globalThis.__stradaFiles?.[key(path)]??path
+  return globalThis.__ghatFiles?.[key(path)]??path
 }
 
 // Only the hosted build uses this index. Its byte ranges refer to the
@@ -45,7 +45,7 @@ export function packedModels(index,request){
 let pooled
 export function binary(path){
   if(pooled===undefined){
-    const content=globalThis.document?.getElementById?.('strada-packs')?.textContent
+    const content=globalThis.document?.getElementById?.('ghat-packs')?.textContent
     pooled=content?packedModels(JSON.parse(content),url=>fetch(url)):null
   }
   return pooled?pooled(path):fetch(asset(path))

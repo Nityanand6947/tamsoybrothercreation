@@ -45,7 +45,7 @@ export class PhotoLens{
       return
     }
     // Start near the midline, then bias toward the visible badge or door.
-    // Approximate the support of the Verona's ellipsoid along the view axis.
+    // Approximate the support of the Tejas's ellipsoid along the view axis.
     const facing=axis.dot(toward)
     const extent=Math.sqrt(.78+3.46*facing*facing)
     const range=cam.position.distanceTo(car.position)
