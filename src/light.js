@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {lampField} from './lamp-field.js'
 import {climate} from './climate.js'
+import {realSky} from './real-sky.js'
 import {materialImage} from './surface-images.js'
 import {tunnelLampColors} from './tunnels-light.js'
 import {mix,smooth,tunnels,ranges,tunnelShade} from './route.js'
@@ -43,13 +44,43 @@ export class LightRig {
   }
   update(d,time){
     const u=this.u
-    const {rain,wetness,cover}=climate(this.local,this.weather,d)
+    // Weather. Real observations when they have arrived, upstream's scripted
+    // fronts otherwise -- those are keyed to distances on a road that no
+    // longer exists, so they are a fallback and not a default.
+    realSky.refresh()
+    let rain,wetness,cover
+    if(realSky.weatherReady){
+      rain=realSky.rain
+      // Upstream's `damp` is INVERTED: 1 is a dry road, falling as a wet one
+      // dries out. Feeding it a wetness directly leaves sunshine on a road
+      // that never stops looking soaked.
+      wetness=1-realSky.wetness
+      cover=realSky.cover
+    }else({rain,wetness,cover}=climate(this.local,this.weather,d))
     u.rain.value=rain
     u.damp.value=wetness
     u.rainCloud.value=cover
-    const a=this.style==='sunset'?1:this.style==='journey'?smooth(12500,23500,d):0
-    const az=-.536
-    const h=mix(.206,.062,a)
+
+    // The sun, computed rather than chosen. NOAA's algorithm makes elevation
+    // and azimuth a pure function of the instant and the coordinate, so this
+    // needs no network and cannot be throttled: it is as real at the first
+    // frame as it ever gets.
+    //
+    // Upstream drove all of this from one number -- `a`, how far through the
+    // evening -- with a FIXED azimuth of -0.536 and an elevation that only
+    // ever moved between 11.8 and 3.6 degrees. Its palettes are therefore
+    // only defined across that narrow evening band, so `a` is kept and fed a
+    // real elevation, and two factors extend the model past where upstream
+    // had any need to go: the sun here reaches 45 degrees at noon and goes
+    // properly below the horizon at night.
+    const solar=realSky.position()
+    const el=solar.elevationDeg
+    const a=1-smooth(2,14,el)
+    const noon=smooth(14,46,el)
+    const night=1-smooth(-7,0,el)
+    const az=solar.azimuthDeg*Math.PI/180
+    const h=Math.max(el,-6)*Math.PI/180
+
     u.canopySample.value.set(0,0)
     u.clock.value=time%2048
     u.dusk.value=a
@@ -58,12 +89,44 @@ export class LightRig {
     u.keyLight.value.set(mix(1.09,1.22,a),mix(.94,.639,a),mix(.71,.32,a))
     u.bounce.value.set(mix(.465,.378,a),mix(.495,.341,a),mix(.547,.39,a))
     u.mist.value.set(mix(.728,.803,a),mix(.805,.623,a),mix(.871,.571,a))
+
+    // A high sun is whiter and stronger than anything upstream's evening
+    // palette contains. Without this, midday on the ghat looks like six in
+    // the afternoon in the Alps.
+    if(noon>0){
+      const k=u.keyLight.value
+      k.set(mix(k.x,1.42,noon),mix(k.y,1.38,noon),mix(k.z,1.3,noon))
+      const b=u.bounce.value
+      b.set(mix(b.x,.6,noon),mix(b.y,.63,noon),mix(b.z,.68,noon))
+    }
+
     if(cover>0){
+      // Overcast SCATTERS the light, it does not remove it: an eight-eighths
+      // morning is grey and flat, not dark. Upstream could take 93% of the
+      // key beam away because its four presets rarely asked for full cover;
+      // real observations ask for it constantly -- Lonavala reported 98% on
+      // the first run, and the ghat came out looking like dusk at nine in the
+      // morning. The beam keeps a floor and what it loses is handed to the
+      // sky and the mist below.
       const k=u.keyLight.value,b=u.bounce.value,m=u.mist.value
-      k.multiplyScalar(1-.933*cover)
+      k.multiplyScalar(1-.78*cover)
+      const scatter=1+.62*cover
       b.set(mix(b.x,.489-a*.079,cover),mix(b.y,.541-a*.131,cover),mix(b.z,.593-a*.151,cover))
       m.set(mix(m.x,.566-a*.107,cover),mix(m.y,.625-a*.159,cover),mix(m.z,.675-a*.171,cover))
+      b.multiplyScalar(scatter)
+      m.multiplyScalar(scatter)
     }
+
+    // Night, which upstream never has to render. The direct beam goes out
+    // almost entirely; what is left is skylight, which is blue and does not
+    // reach zero until well after the sun has gone.
+    if(night>0){
+      const k=u.keyLight.value,b=u.bounce.value,m=u.mist.value
+      k.multiplyScalar(1-.97*night)
+      b.set(mix(b.x,.052,night),mix(b.y,.062,night),mix(b.z,.094,night))
+      m.set(mix(m.x,.041,night),mix(m.y,.052,night),mix(m.z,.086,night))
+    }
+
     u.under.value=tunnelShade(d)
     u.odometer.value=d
     const tunnel=ranges(d,tunnels,281)

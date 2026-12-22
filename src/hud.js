@@ -4,6 +4,7 @@ import {touchLayout,setTouch} from './touch.js'
 import {Chart} from './chart.js'
 import {timeToRepair} from './incident.js'
 import {clamp,sections,stageAt,STAGE,LENGTH,finishName,timeStr} from './route.js'
+import {realSky} from './real-sky.js'
 import {outlinedSpeed,dial,startAngle,sweep} from './instruments.js'
 import {compass} from './navigation.js'
 export {dial}
@@ -44,6 +45,7 @@ export class HUD{
           <div class="nextLeg">`+waypoint+`<span id="next"></span><span id="remain">4.0 km</span></div>
           <div id="partner" hidden></div>
           <div class="now" id="now" role="status"></div>
+          <div class="realNow" id="realNow"></div>
         </div>
       </div>
       <div class="corner">
@@ -111,6 +113,17 @@ export class HUD{
     if(this.showTime&&now>this.showTime){$('now').classList.remove('in');this.showTime=0}
   }
   update(s,now,fps){
+    // The clock at the ROAD, not at the player, and the sun's real angle.
+    // Without this on screen none of it is checkable from a screenshot.
+    if(now-(this.realShown||0)>1000){
+      this.realShown=now
+      const solar=realSky.position()
+      const bits=[realSky.localTime()+(realSky.timezone?' '+realSky.timezone.split('/').pop():'')]
+      if(realSky.temperatureC!=null)bits.push(Math.round(realSky.temperatureC)+'°C')
+      if(realSky.weatherReady)bits.push(Math.round(realSky.cover*100)+'% cloud')
+      bits.push('sun '+solar.elevationDeg.toFixed(0)+'°')
+      text($('realNow'),bits.join(' · '))
+    }
     const section=stageAt(s.d)
     const dest=Math.min(LENGTH,(section+1)*STAGE)
     const v=s.kmh*(this.imperial?.621371:1)
