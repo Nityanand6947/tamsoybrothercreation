@@ -484,3 +484,18 @@ kbd{font:450 1em/1 Bahnschrift,"Segoe UI",sans-serif;display:inline-flex;align-i
   font:400 11px/1 system-ui,sans-serif;color:#f4f4edb0;
   background:#0b0d1190;padding:3px 6px;border-radius:4px;
 }
+
+.startFields select{
+  flex:0 1 180px;padding:12px 14px;border-radius:10px;font:inherit;cursor:pointer;
+  border:1px solid rgba(244,244,237,.16);background:rgba(244,244,237,.05);color:inherit;
+}
+.startFields select[hidden]{display:none}
+.startDrives{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0 16px}
+.startDrive{
+  display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;
+  padding:12px 14px;border-radius:10px;font:inherit;color:inherit;
+  border:1px solid rgba(244,244,237,.14);background:rgba(244,244,237,.035);
+}
+.startDrive:hover{border-color:rgba(240,180,41,.6);background:rgba(240,180,41,.08)}
+.startDrive strong{font-size:14.5px}
+.startDrive span{font-size:12.5px;color:rgba(244,244,237,.55)}

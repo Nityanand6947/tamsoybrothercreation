@@ -1,5 +1,6 @@
 import {findRoutes,findLoopFrom,bakeRoad} from './road-baker.js'
 import {ROAD_RUNTIME,ROAD_NAME,clearRoad} from './road-source.js'
+import {COUNTRIES,statesOf,stateByName} from './regions.js'
 
 /**
  * Choose a road before the game boots.
@@ -40,7 +41,15 @@ export function showStartScreen(){
         </div>
 
         <div class="startPlan">
-          <strong>Or plan a trip</strong>
+          <strong>Or choose where</strong>
+          <div class="startFields">
+            <select id="startCountry" aria-label="Country">
+              ${COUNTRIES.map((c)=>`<option value="${c.code}">${c.name}</option>`).join('')}
+            </select>
+            <select id="startState" aria-label="State"></select>
+            <button class="startGo" data-act="freeState">Free drive here</button>
+          </div>
+          <div class="startDrives" id="startDrives"></div>
           <div class="startFields">
             <input id="startFrom" type="text" placeholder="From — e.g. Lonavala" autocomplete="off">
             <input id="startTo" type="text" placeholder="To — e.g. Khopoli" autocomplete="off">
@@ -55,6 +64,33 @@ export function showStartScreen(){
     document.body.appendChild(root)
 
     const $=(id)=>root.querySelector('#'+id)
+
+    // Country -> state -> the drives worth taking there. Nothing here limits
+    // the game: a typed place name still reaches any road on Earth. It is
+    // here so the screen opens with somewhere to go.
+    const refreshStates=()=>{
+      const code=$('startCountry').value
+      const states=statesOf(code)
+      const select=$('startState')
+      select.hidden=!states.length
+      select.innerHTML=states.map((s)=>`<option value="${s.name}">${s.name}</option>`).join('')
+      refreshDrives()
+    }
+    const refreshDrives=()=>{
+      const code=$('startCountry').value
+      const state=stateByName(code,$('startState').value)
+      const box=$('startDrives')
+      const drives=state?.drives||[]
+      box.hidden=!drives.length
+      box.innerHTML=drives.map((d,i)=>`
+        <button class="startDrive" data-act="drive" data-index="${i}">
+          <strong>${d.name}</strong><span>${d.note}</span>
+        </button>`).join('')
+      root._drives=drives
+    }
+    root.querySelector('#startCountry').addEventListener('change',refreshStates)
+    root.querySelector('#startState').addEventListener('change',refreshDrives)
+    refreshStates()
     const note=(text)=>{$('startNote').textContent=text||''}
     const busy=(on)=>root.classList.toggle('is-busy',on)
 
@@ -100,12 +136,43 @@ export function showStartScreen(){
         return
       }
 
+      if(act==='drive'){
+        const drive=root._drives[Number(event.target.closest('[data-act]').dataset.index)]
+        busy(true); note(`Looking up ${drive.name}…`)
+        try{
+          const code=$('startCountry').value
+          const [a,b]=await Promise.all([geocode(drive.from,code),geocode(drive.to,code)])
+          const options=await findRoutes(a,b)
+          busy(false)
+          showOptions(options,drive.name)
+        }catch(error){
+          busy(false); note(error.message||'Could not find that drive.')
+        }
+        return
+      }
+
+      if(act==='freeState'){
+        const code=$('startCountry').value
+        const state=$('startState').value
+        const where=state||COUNTRIES.find((c)=>c.code===code)?.name
+        busy(true); note(`Finding roads in ${where}…`)
+        try{
+          const place=await geocode(where,code)
+          const options=await findLoopFrom(place)
+          await begin(options[0],where)
+        }catch(error){
+          busy(false); note(error.message||`Could not find roads in ${where}.`)
+        }
+        return
+      }
+
       if(act==='plan'){
         const from=$('startFrom').value.trim(),to=$('startTo').value.trim()
         if(!from||!to){note('Give a place to start and a place to finish.');return}
         busy(true); note('Looking up those places…')
         try{
-          const [a,b]=await Promise.all([geocode(from),geocode(to)])
+          const code=$('startCountry').value
+          const [a,b]=await Promise.all([geocode(from,code),geocode(to,code)])
           note('Asking for the roads between them…')
           const options=await findRoutes(a,b)
           busy(false)
@@ -145,8 +212,11 @@ export function showStartScreen(){
  * Nominatim asks for no more than one request a second and a real referrer,
  * which a browser sends on its own. Two lookups per trip is well inside that.
  */
-async function geocode(query){
-  const url=`${NOMINATIM}?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`
+async function geocode(query,countryCode){
+  // Scoped to the chosen country, because place names collide across them:
+  // unscoped, "Birmingham" is the one in England; scoped to us, Alabama.
+  const scope=countryCode?`&countrycodes=${countryCode}`:''
+  const url=`${NOMINATIM}?format=jsonv2&limit=1${scope}&q=${encodeURIComponent(query)}`
   const response=await fetch(url,{signal:AbortSignal.timeout(15000)})
   if(!response.ok)throw Error('Place lookup is unavailable right now.')
   const results=await response.json()
