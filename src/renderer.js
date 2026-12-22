@@ -53,6 +53,7 @@ import {loadStella} from './stella.js'
 import {loadFunivia} from './funivia.js'
 import {loadBridges} from './bridges.js'
 import {emptyPiece} from './placeholder.js'
+import {buildBuildings} from './buildings.js'
 import {loadBasin} from './basin.js'
 import {CHUNK,roadPoint,heading,curve,grade,bank,clamp,smooth,blend,forests,mix} from './route.js'
 
@@ -188,6 +189,12 @@ export class Renderer {
     // readRiva returns null for a browser-baked road, which has no shore
     // survey of its own.
     this.riva=coast?new Riva(habitat,this.u,coast):emptyPiece('riva')
+
+    // Real buildings from OpenStreetMap, in place of the villages that are
+    // modelled for the invented road. Built from a baked footprint table, so
+    // there is nothing to fetch and nothing to fail here.
+    this.buildings=buildBuildings(this.u)
+    if(this.buildings)this.scene.add(this.buildings.root)
     this.scene.add(this.riva.root,this.nature.root,ivy.root,sprigs.root,cascade.root,understory.root)
     this.shadowCamera=new T.OrthographicCamera(-55,55,33,-33,1,238)
     this.sunCache=new SunCache()
