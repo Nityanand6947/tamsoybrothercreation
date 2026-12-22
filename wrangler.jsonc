@@ -1,11 +1,21 @@
 {
+  // Static deployment of the solo game.
+  //
+  // Upstream's server/index.js is a Worker with a D1 binding for the two-seat
+  // Private Drive. It is NOT deployed here: it needs a database and a host
+  // secret, and solo play -- which is all this fork changes -- runs entirely
+  // in the browser off these assets.
+  //
+  // This file wins over wrangler.toml, which is why a rename made only there
+  // deployed under the old name. There is no wrangler.toml any more.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ghat-bhorsandhya",
+  "name": "tamsoybrothercreation",
   "compatibility_date": "2026-12-17",
   "observability": {
     "enabled": true
   },
   "assets": {
+    "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
 }
