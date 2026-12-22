@@ -1,8 +1,8 @@
-# GHAT · Bhor Sandhya
+# TAMSOY · Bhor Sandhya
 
-Drive the Western Ghats — Pawna lake down through Kune woods, Khopoli and the
-Rajmachi valley, over Bhor Ghat and out to the Konkan coast at Korlai
-lighthouse.
+Drive the Western Ghats — Lonavala at the top, down past Kune falls and
+Khandala, through the Bhor Ghat to Khopoli and out onto the Konkan plain.
+23.92 km of real road, under the real sun and the real weather.
 
 > ### Attribution
 >
@@ -162,7 +162,7 @@ node tools/check-duo.mjs --same --code --retina --reload-host --impact
 node tools/check-duo.mjs --relay --reload --impact
 ```
 
-For a separate deployment, serve `dist/` and the Worker in `server/index.js` from the same HTTPS origin. Bind the asset service as `ASSETS` and a D1 database as `DB`. Apply `server/drizzle/0000_private_drive.sql` once. Generate your own private launcher with `node tools/host-access.mjs https://your-site.example`. The command creates `GHAT-Privat.html` in your home directory and prints the digest for the server secret `GHAT_HOST_SHA256`. Keep the launcher outside the repository and deployment. Changing that secret invalidates the old host pass. Existing sessions keep their own seat credentials until closed or expired.
+For a separate deployment, serve `dist/` and the Worker in `server/index.js` from the same HTTPS origin. Bind the asset service as `ASSETS` and a D1 database as `DB`. Apply `server/drizzle/0000_private_drive.sql` once. Generate your own private launcher with `node tools/host-access.mjs https://your-site.example`. The command creates `TAMSOY-Privat.html` in your home directory and prints the digest for the server secret `TAMSOY_HOST_SHA256`. Keep the launcher outside the repository and deployment. Changing that secret invalidates the old host pass. Existing sessions keep their own seat credentials until closed or expired.
 
 The shipped Sites deployment uses the same content with an additional lossless geometry packing step. `tools/site-static.mjs` expects a separately initialized Sites checkout. `tools/check-site.mjs` verifies unpacked model and asset hashes against `dist/`. A standard static web server can use the regular `dist/` output directly.
 

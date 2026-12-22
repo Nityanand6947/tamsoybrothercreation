@@ -1,4 +1,4 @@
-GHAT · Bhor Sandhya
+TAMSOY · Bhor Sandhya
 ===================
 
 A fork of STRADA — Passo Sera by Leon Lin (@LexnLin), used under the MIT
