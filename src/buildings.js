@@ -9,11 +9,11 @@ import {loadBuildings} from './buildings-live.js'
 // The shipped road's buildings are baked; every other road's were surveyed
 // when it was chosen. Same shape either way, so nothing below cares which.
 const live=ROAD_RUNTIME?loadBuildings():null
-const POINTS=live?live.points:POINTS
-const STARTS=live?live.starts:STARTS
-const COUNTS=live?live.counts:COUNTS
-const HEIGHTS=live?live.heights:HEIGHTS
-const KINDS=live?live.kinds:KINDS
+const POINTS=live?live.points:BUILDING_POINTS
+const STARTS=live?live.starts:BUILDING_STARTS
+const COUNTS=live?live.counts:BUILDING_COUNTS
+const HEIGHTS=live?live.heights:BUILDING_HEIGHTS
+const KINDS=live?live.kinds:BUILDING_KINDS
 
 /**
  * The buildings that are actually there.
