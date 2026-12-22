@@ -4,7 +4,7 @@ import {emptyPiece} from './placeholder.js'
 import * as T from 'three'
 import {binary} from './asset.js'
 import {materialImage} from './surface-images.js'
-import {bridges,roadPoint} from './route.js'
+import {bridges,roadPoint,SET_PIECES} from './route.js'
 import {common} from './light.js'
 
 const bridgeVertex=/*glsl*/`
@@ -324,12 +324,12 @@ export function readSurvey(buffer,material){
 }
 
 export async function loadBridges(u,images){
-  // The viaducts are pre-surveyed against a specific road -- each span's
+  // The ranges are real now, but the viaduct MODELS are not: each span's
   // deck, piers and bank were exported from art/Viaducts.blend for exact
-  // arc-length positions. They cannot be carried onto a different road, so
-  // while `bridges` is empty there is nothing to place. OSM carries
-  // bridge=yes on the real ways; rebuilding these from it is the next job.
-  if(!bridges.length)return emptyPiece('bridges')
+  // arc-length positions on the invented road, and readSurvey below matches
+  // them by those exact numbers. The road knows where its bridges are and
+  // behaves accordingly; it just has no deck to show yet.
+  if(!SET_PIECES||!bridges.length)return emptyPiece('bridges')
   const [buffer,atlas]=await Promise.all([
     binary('./models/bridges.bin').then(async response=>{
       if(!response.ok)throw Error('Bridge geometry unavailable')

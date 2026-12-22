@@ -1,5 +1,5 @@
 import {Vector3, MathUtils} from 'three'
-import {ROAD_LENGTH, ROAD_HEADING, ROAD_ALTITUDE} from './road-data.js'
+import {ROAD_LENGTH, ROAD_HEADING, ROAD_ALTITUDE, ROAD_TUNNELS, ROAD_BRIDGES} from './road-data.js'
 export const {clamp,lerp}=MathUtils
 export const mix=lerp
 export const TAU=Math.PI*2
@@ -35,8 +35,11 @@ export const finishName='Konkan Tat'
  * from those is the next job rather than a lost cause.
  */
 export const SET_PIECES = false
-export const tunnels=[] // was hand-placed on the invented road; OSM tags will refill this
-export const bridges=[] // was hand-placed on the invented road; OSM tags will refill this
+// Real structures, from OSM bridge= and tunnel= tags on this alignment.
+// Twenty-six modules read these: rain stops under a tunnel, lamps come on,
+// the engine note changes, planting and railings stop on a bridge deck.
+export const tunnels=ROAD_TUNNELS
+export const bridges=ROAD_BRIDGES
 export const towns=[] // was hand-placed on the invented road; OSM tags will refill this
 export const creeks=[] // was hand-placed on the invented road; OSM tags will refill this
 export const forests=[] // was hand-placed on the invented road; OSM tags will refill this

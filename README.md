@@ -27,13 +27,17 @@ lighthouse.
 Upstream built one beautiful fictional road, by hand. The point of this fork
 is to drive **real** roads instead:
 
-| Goal | Upstream has | This fork will have |
+| Goal | Upstream had | This fork has now |
 |---|---|---|
-| The road | A seeded procedural spline | OpenStreetMap geometry for a real road |
-| Elevation | 55 hand-placed control points | A real digital elevation model |
-| The sun | Three fixed skies | NOAA solar position for the actual coordinate and instant |
-| Weather | Four presets | Live observations from Open-Meteo |
-| Time | None | The local wall clock at the road |
+| The road | A seeded procedural spline | ✅ OpenStreetMap geometry, Lonavala down Bhor Ghat, 23.92 km |
+| Elevation | 55 hand-placed control points | ✅ AWS Terrain Tiles, 627 m to 46 m |
+| The sun | Three fixed skies, azimuth a constant | ✅ NOAA solar position for this coordinate and instant |
+| Weather | Four scripted presets | ✅ Live Open-Meteo observations |
+| Time | None at all | ✅ The wall clock at the road, via its own IANA timezone |
+| Bridges and tunnels | Hand-placed on the invented road | ◐ Real spans from OSM tags; the viaduct models are still upstream's |
+| Terrain and shore | Surveyed to the invented road | ✅ Regenerated with upstream's own tools |
+| Set pieces | Lighthouse, fort, harbour, cable car | ❌ Off: each is modelled for an exact metre on the old road |
+| The art | Italian alpine to coast | ❌ Unchanged. Renaming moved the words, not the models |
 
 The road is seven tables sampled every metre — heading, altitude, position,
 curvature, grade and bank — so substituting real geometry for the generated
