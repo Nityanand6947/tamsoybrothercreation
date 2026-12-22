@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {common} from './light.js'
+import {ROAD_RUNTIME} from './road-source.js'
 import {terrainHeight,LENGTH,roadPoint,altitude} from './route.js'
 import {BUILDING_POINTS,BUILDING_STARTS,BUILDING_COUNTS,BUILDING_HEIGHTS,BUILDING_KINDS}
   from './building-data.js'
@@ -55,15 +56,28 @@ function groundAt(px,pz,samples){
   const dx=samples[ahead]-samples[best],dz=samples[ahead+1]-samples[best+1]
   const len=Math.hypot(dx,dz)||1
   const lateral=((px-samples[best])*-dz+(pz-samples[best+1])*dx)/len
-  // Floor it near the road's own altitude. terrainHeight models a lake along
-  // the whole left-hand side of the shipped road, so a building within a
-  // hundred metres of the carriageway can be told the ground is at water
-  // level and sink to -7 m. OSM says there is a building there and the road
-  // says where the ground is; between the two, the fiction loses.
-  return Math.max(terrainHeight(d,lateral),altitude(d)-12)
+  // The SHIPPED road runs along a lake, so terrainHeight can put the ground
+  // at water level a hundred metres out and sink a building to -7 m. Floor it
+  // near the road there: OSM says there is a building, the road says where the
+  // ground is, and between the two the fiction loses.
+  //
+  // A surveyed road has no such lake, and the floor does harm instead -- a
+  // house on a hillside a hundred metres below the carriageway was hauled up
+  // to road level and left hanging in the air over the valley.
+  const ground=terrainHeight(d,lateral)
+  return ROAD_RUNTIME?ground:Math.max(ground,altitude(d)-12)
 }
 
 export function buildBuildings(u){
+  // These 971 footprints were surveyed along the SHIPPED road, through
+  // Lonavala and down the Bhor Ghat. They are real buildings in a real
+  // place, which is exactly why they must not be scattered along a road in
+  // Jharkhand: on the Patratu Valley drive they appeared as slabs hanging
+  // over the valley, Lonavala's houses transplanted 1,500 km east.
+  //
+  // A surveyed road gets no buildings until its own are fetched. An empty
+  // roadside is honest; someone else's town is not.
+  if(ROAD_RUNTIME)return null
   const count=BUILDING_STARTS.length
   if(!count)return null
 

@@ -2,6 +2,7 @@ import * as T from 'three'
 import {lampField} from './lamp-field.js'
 import {climate} from './climate.js'
 import {realSky} from './real-sky.js'
+import {ROAD_RUNTIME} from './road-source.js'
 import {materialImage} from './surface-images.js'
 import {tunnelLampColors} from './tunnels-light.js'
 import {mix,smooth,tunnels,ranges,tunnelShade} from './route.js'
@@ -31,6 +32,7 @@ export class LightRig {
       probe:U(null),mirrorMap:U(null), mirrorVP:U(M()),
       terrainReach:U(new T.Vector2(930,467)),
       clock:U(0),dusk:U(0),seaGate:U(0),waterLevel:U(0),rangeShift:U(0),
+      alpineGate:U(ROAD_RUNTIME?0:1),snowLine:U(4200),
       damp:U(1), rain:U(0), rainCloud:U(0), canopySample:U(new T.Vector2()),under:U(0), tunnelHue:U(V(.98,.90,.76)), odometer:U(0), forest:U(0), sight:U(650),
       eyePos:U(V()),playerPos:U(V()),playerDir:U(V()), brakePower:U(0),lampsOn:U(0),wind:U(0),
       lampOutput:U(lampField()),
@@ -153,6 +155,9 @@ uniform float shadeHistory;
 uniform sampler2D fields;
 uniform mat4 shadeVP;
 uniform float shadePixel,passId,dusk,clock,rangeShift,under,sight,forest,rainCloud;
+// alpineGate is 1 for the shipped road, whose world was authored as an alpine
+// pass, and 0 for a surveyed one, which gets snow by real altitude instead.
+uniform float alpineGate,snowLine;
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 vec3 safeNorm(vec3 x){return x*inversesqrt(max(1.e-8,dot(x,x)));}
@@ -280,7 +285,7 @@ vec3 mountain(vec3 d,float u,float angle,vec3 sky){
   vec3 ridge=mountain.rgb+clamp(mountain.rgb-broad.rgb,vec3(-.133),vec3(.133))*(.524*broad.a);
   float summit=smoothstep(.044,.193,suv.y*.47-.051);
   float lit=dot(ridge,vec3(.211,.714,.075));
-  float snow=smoothstep(.503,.74,lit+.047*summit);
+  float snow=smoothstep(.503,.74,lit+.047*summit)*alpineGate;
   float fluting=smoothstep(.045,.15,ridge.b-ridge.r+.082);
   vec3 shade=ridge*vec3(.744,.903,1.121)+vec3(.012,.036,.066)*(.601+.399*fluting);
   vec3 cornice=mix(ridge*vec3(.981,1.029,1.067),vec3(.932,.964,.993),.117);

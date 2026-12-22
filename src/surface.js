@@ -63,8 +63,10 @@ vec3 localLight(vec3 w,vec3 p,vec3 axis,float brake,float lamps,float grain,vec4
   float fall=exp(-abs(q.y+2.25)*1.46);
   float streak=exp(-abs(q.y+2.644)*.596-rr*rr*23.42);
   vec3 tail=vec3(1.,.049,.021)*(fall*exp(-rr*rr*4.)+.39*streak)*(.187+.591*brake);
-  vec3 head=vec3(1.,.943,.788)*(.088+.56*lamps);
-  float cone=smoothstep(1.1,3.8,q.y)*(1.-smoothstep(5.,34.,q.y))*exp(-rr*rr/(.27+q.y*q.y*.037));
+  // Dipped beams on an unlit ghat road are the only thing between the driver
+  // and the next corner, and the old output left the road barely readable.
+  vec3 head=vec3(1.,.947,.806)*(.088+1.02*lamps);
+  float cone=smoothstep(1.1,3.8,q.y)*(1.-smoothstep(7.,47.,q.y))*exp(-rr*rr/(.27+q.y*q.y*.037));
   // Light from the far lamp fades into each cone as the beams overlap.
   float overlap=.215+.134*max(0.,q.y);
   float project=smoothstep(-overlap,overlap,q.x);

@@ -86,7 +86,7 @@ export class HUD{
     mapCanvas.title='Open the map'
     mapCanvas.addEventListener('click',()=>this.liveMap.toggle(this.lastState))
     addEventListener('keydown',(e)=>{
-      if(e.code==='KeyG'&&!e.repeat)this.liveMap.toggle(this.lastState)
+      if((e.code==='KeyM'||e.code==='KeyG')&&!e.repeat)this.liveMap.toggle(this.lastState)
       else if(e.code==='Escape'&&this.liveMap.open){e.stopImmediatePropagation();this.liveMap.close()}
     },true)
     this.redline=7850

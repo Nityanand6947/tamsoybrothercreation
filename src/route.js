@@ -240,7 +240,23 @@ export function terrainHeight(d,l){
     const far=altitude(d)+10+Math.min(126,l*.433)*(.68+.56*n)+noise(d*.019,l*.052)*6
     final=mix(final,far,smooth(25,84,l))
   }
-  if(l< -29)final-=(-(l+29)/54)*Math.max(0,final+5)*.81
+  // The uphill side levels off above; the downhill side had nothing to stop
+  // it, because on the shipped road the lake did that job. On a surveyed road
+  // the slope just kept going -- 622 m down at 467 m out, an abyss beside the
+  // carriageway. Fall away from the road, then settle on a valley floor.
+  if(ROAD_RUNTIME&&l< -25){
+    const p=sidePoint(d,l)
+    const n=noise(p.x*.006,p.z*.006)
+    const floor=altitude(d)-12-Math.min(165,-l*.372)*(.63+.54*n)+noise(d*.021,l*.049)*6
+    final=mix(final,floor,smooth(25,84,-l))
+  }
+  // Pull the far left down to the waterline. This belongs to the SHIPPED
+  // road, which runs along a lake the whole way; it is written against an
+  // altitude near zero. On a surveyed road at 600 m it drags the left-hand
+  // side to -42 m, so the ground falls off a cliff and the flooded shelf
+  // reads as a lake stretching to the mountains. Patratu Valley came out
+  // with the car floating on open water.
+  if(!ROAD_RUNTIME&&l< -29)final-=(-(l+29)/54)*Math.max(0,final+5)*.81
   return final
 }
 export function groundPoint(d,l,h=0){

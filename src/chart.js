@@ -41,7 +41,13 @@ export function cartography(index){
         contour(b,a,prev[i],relief)
       }
     }
-    if(!covered)throw Error('Missing waterline at '+d)
+    // Only the shipped road has a lake. `first` is an absolute 0.3 m, just
+    // above its surface, so on that road the section always crosses it. A
+    // surveyed road sits wherever the ground is -- the Patratu drive is at
+    // 673 m and never comes near 0.3 m, so there is no crossing to find and
+    // nothing to draw. It used to cross only because the waterline bug was
+    // dragging the ground below sea level.
+    if(!covered&&!ROAD_RUNTIME)throw Error('Missing waterline at '+d)
     if(ranges(d,creeks)){
       const p=roadPoint(d,(5.6+creekWidth(d))*.5)
       creek.push(p.x,p.z)

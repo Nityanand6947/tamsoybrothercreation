@@ -5,9 +5,18 @@ import {roadPoint,bridges,tunnels,towns,ranges,curve,random} from './route.js'
 // coordinates so the coverage cannot slide as the eye moves. The same
 // field shades the hillside, exposed rocks and their lower-cost reflections.
 export const alpineSurface=/*glsl*/`
+// The window below is a stretch of the SHIPPED road -- the pass between
+// 14.4 and 18.9 km, above 291 m. A surveyed road has its own z and its own
+// real altitudes, so that test caught the middle of a Jharkhand drive and
+// capped the Ranchi plateau with Himalayan snow. A real road gets a real
+// snow line instead: nothing below it, which is almost every road in India,
+// and genuine snow on one that climbs (Khardung La is 5359 m).
 float highPass(vec3 p){
-  float latitude=smoothstep(14460.,15740.,-p.z)*(1.-smoothstep(17450.,18890.,-p.z));
-  return latitude*smoothstep(291.,362.,p.y);
+  if(alpineGate>.5){
+    float latitude=smoothstep(14460.,15740.,-p.z)*(1.-smoothstep(17450.,18890.,-p.z));
+    return latitude*smoothstep(291.,362.,p.y);
+  }
+  return smoothstep(snowLine,snowLine+420.,p.y);
 }
 // Drift on the metre scale, then let granular melt expose the stone along
 // the snow line. The final noise channel comes from each host's existing
