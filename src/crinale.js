@@ -66,7 +66,7 @@ const fragment=common+alpineSurface+/*glsl*/`
   varying float station;
 `+highland+/*glsl*/`
   void main(){
-    if(P.y<.3)discard;
+    if(P.y<groundCut)discard;
     vec3 v=P-cameraPosition;
     float dist=length(v);
     vec3 ground=highlandColour(P,normalize(N));

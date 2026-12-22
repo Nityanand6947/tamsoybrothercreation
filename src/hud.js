@@ -133,7 +133,7 @@ export class HUD{
     if(now-(this.realShown||0)>1000){
       this.realShown=now
       const solar=realSky.position()
-      const bits=[realSky.localTime()+(realSky.timezone?' '+realSky.timezone.split('/').pop():'')]
+      const bits=[realSky.localTime()+' '+realSky.zoneLabel()]
       if(realSky.temperatureC!=null)bits.push(Math.round(realSky.temperatureC)+'°C')
       if(realSky.weatherReady)bits.push(Math.round(realSky.cover*100)+'% cloud')
       bits.push('sun '+solar.elevationDeg.toFixed(0)+'°')

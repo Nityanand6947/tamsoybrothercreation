@@ -32,7 +32,7 @@ export class LightRig {
       probe:U(null),mirrorMap:U(null), mirrorVP:U(M()),
       terrainReach:U(new T.Vector2(930,467)),
       clock:U(0),dusk:U(0),seaGate:U(0),waterLevel:U(0),rangeShift:U(0),
-      alpineGate:U(ROAD_RUNTIME?0:1),snowLine:U(4200),
+      alpineGate:U(ROAD_RUNTIME?0:1),snowLine:U(4200),groundCut:U(ROAD_RUNTIME?-1e6:.3),
       damp:U(1), rain:U(0), rainCloud:U(0), canopySample:U(new T.Vector2()),under:U(0), tunnelHue:U(V(.98,.90,.76)), odometer:U(0), forest:U(0), sight:U(650),
       eyePos:U(V()),playerPos:U(V()),playerDir:U(V()), brakePower:U(0),lampsOn:U(0),wind:U(0),
       lampOutput:U(lampField()),
@@ -158,6 +158,9 @@ uniform float shadePixel,passId,dusk,clock,rangeShift,under,sight,forest,rainClo
 // alpineGate is 1 for the shipped road, whose world was authored as an alpine
 // pass, and 0 for a surveyed one, which gets snow by real altitude instead.
 uniform float alpineGate,snowLine;
+// Below this the ground is not drawn. It is the shipped road's waterline, so
+// a surveyed road sets it out of reach: its ground is wherever it is.
+uniform float groundCut;
 float sat(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 vec3 safeNorm(vec3 x){return x*inversesqrt(max(1.e-8,dot(x,x)));}
@@ -290,6 +293,15 @@ vec3 mountain(vec3 d,float u,float angle,vec3 sky){
   vec3 shade=ridge*vec3(.744,.903,1.121)+vec3(.012,.036,.066)*(.601+.399*fluting);
   vec3 cornice=mix(ridge*vec3(.981,1.029,1.067),vec3(.932,.964,.993),.117);
   ridge=mix(ridge,mix(shade,cornice,snow),(.291+.683*summit)*(1.-.468*dusk));
+  // The panorama is a photograph of the Alps, so the snow is in the texture
+  // itself and unsnowing the shading was not enough: Jharkhand still had a
+  // white skyline. Off the shipped road, fold the whole range down to rock
+  // and let distance do the rest. Replacing the picture is an art job.
+  if(alpineGate<.5){
+    float grey=dot(ridge,vec3(.299,.587,.114));
+    vec3 stone=mix(vec3(.207,.223,.212),vec3(.412,.397,.361),smoothstep(.14,.82,grey));
+    ridge=mix(ridge,stone,.84);
+  }
   vec3 warm=vec3(1.,.59,.281)*cosSun;
   ridge=mix(ridge,ridge*vec3(.574,.547,.641)+warm*.29,dusk);
   ridge=mix(ridge,(ridge*.419+vec3(.183,.216,.254))*(1.-dusk*.25),sea);

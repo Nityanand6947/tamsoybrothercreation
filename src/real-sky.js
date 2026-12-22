@@ -1,5 +1,9 @@
 import {SolarCalculator} from './solar.js'
-import {ROAD_ORIGIN} from './road-data.js'
+// The ACTIVE road's origin, not road-data.js, which is the shipped road's
+// hardcoded Lonavala coordinate. Reading that one meant every surveyed road
+// got Lonavala's sun, Lonavala's weather and Lonavala's clock: a drive in
+// California reported 21:05 and a sun 48 degrees below the horizon.
+import {ROAD_ORIGIN} from './road-source.js'
 
 /**
  * Real sun, real weather, real local time, for the road this game is on.
@@ -47,14 +51,33 @@ class RealSky{
     return this.calculator.positionAt(new Date(now),this.lat,this.lon)
   }
 
-  /** The wall clock at the road, not at the player. */
+  /**
+   * The wall clock at the road, not at the player.
+   *
+   * Open-Meteo hands back the road's IANA zone, but not for several seconds,
+   * and until it does Intl quietly uses the machine's own zone -- so a drive
+   * in Colorado opened reading half past nine, Kolkata. Until the real zone
+   * arrives the clock is kept on the sun instead: longitude gives the offset
+   * to within half an hour, and it is the road's own longitude.
+   */
   localTime(now=Date.now()){
     try{
-      return new Intl.DateTimeFormat('en-GB',{
-        hour:'2-digit',minute:'2-digit',hour12:false,
-        ...(this.timezone?{timeZone:this.timezone}:{}),
-      }).format(new Date(now))
+      if(this.timezone){
+        return new Intl.DateTimeFormat('en-GB',{
+          hour:'2-digit',minute:'2-digit',hour12:false,timeZone:this.timezone,
+        }).format(new Date(now))
+      }
+      const shifted=new Date(now+Math.round(this.lon/15)*3600000)
+      const pad=(n)=>String(n).padStart(2,'0')
+      return pad(shifted.getUTCHours())+':'+pad(shifted.getUTCMinutes())
     }catch{return ''}
+  }
+
+  /** What to call the clock: the zone's city once known, else the longitude. */
+  zoneLabel(){
+    if(this.timezone)return this.timezone.split('/').pop().split('_').join(' ')
+    const h=Math.round(this.lon/15)
+    return 'UTC'+(h<0?'':'+')+h
   }
 
   async refresh(now=Date.now()){

@@ -268,7 +268,7 @@ uniform float damp;
 uniform vec2 canopySample;
 `+highland+/*glsl*/`
 void main(){
-  if(P.y<.3)discard;
+  if(P.y<groundCut)discard;
   vec3 n=normalize(N);
   float alpine=highPass(P);
   if(passId>.5){
@@ -529,7 +529,7 @@ export function surfaceMaterials(u){
   // Set just the relief depth before the opaque rocks. Shade the bank
   // after rocks, bridge arches and vegetation have hidden the buried soil.
   // This pass is limited to complete, non-dissolving rows around the car.
-  const bankDepth=mat('void main(){if(P.y<.3)discard;gl_FragColor=vec4(0.);}')
+  const bankDepth=mat('void main(){if(P.y<groundCut)discard;gl_FragColor=vec4(0.);}')
   bankDepth.name='Near bank depth'
   bankDepth.colorWrite=false
   return {stream:mat(streamFrag),road:mat(glint+roadFrag),hill:mat(groundFrag),hard:mat(hardFrag),sign:mat(signFrag),bankDepth}

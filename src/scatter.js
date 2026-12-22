@@ -1,3 +1,4 @@
+import {ROAD_RUNTIME} from './road-source.js'
 import {Matrix4,Quaternion,Euler,Vector3 as V} from 'three'
 import {signPocket} from './sign-sites.js'
 import {cascadeClearing} from './falls-site.js'
@@ -152,7 +153,13 @@ export function scatter(index){
       }
       if(!open&&!ranges(d,tunnels,8)&&rng()<(near?.336+wood*.332:.091+wood*.446)*(1-village*.878)){
         let id=rng()<.19+wood*.046?3:Math.floor(u(0,3))
-        if(sector===2||sector===5)id=rng()<.5?4:id
+        // Model 4 is the conifer, planted through sectors 2 and 5 because
+        // that is where the invented road climbs into an alpine pass. A
+        // surveyed road's sectors are just sixths of wherever it goes, so
+        // this was banding fir trees across the Western Ghats. The broadleaf
+        // models are not Indian species either -- that needs new Blender
+        // work -- but a ghat lined with fir is the part that reads as wrong.
+        if(!ROAD_RUNTIME&&(sector===2||sector===5))id=rng()<.5?4:id
         if(bare)id=3
         const l=s*u(6.221,9.21)
         tree(d,l,id,u(13.71,21.42)*(bare?.69:1),u(0,TAU))
