@@ -78,17 +78,27 @@ function groundAt(px,pz,samples){
   return ROAD_RUNTIME?ground:Math.max(ground,altitude(d)-12)
 }
 
+/**
+ * Whatever is known at startup.
+ *
+ * The 971 baked footprints were surveyed along the SHIPPED road, through
+ * Lonavala and down the Bhor Ghat. They are real buildings in a real place,
+ * which is exactly why they must not be scattered along a road in Jharkhand:
+ * on the Patratu Valley drive they appeared as slabs hanging over the valley,
+ * Lonavala's houses transplanted 1,500 km east.
+ *
+ * A surveyed road shows nothing until its own survey arrives, which it now
+ * does after the drive has started rather than before.
+ */
 export function buildBuildings(u){
-  // These 971 footprints were surveyed along the SHIPPED road, through
-  // Lonavala and down the Bhor Ghat. They are real buildings in a real
-  // place, which is exactly why they must not be scattered along a road in
-  // Jharkhand: on the Patratu Valley drive they appeared as slabs hanging
-  // over the valley, Lonavala's houses transplanted 1,500 km east.
-  //
-  // A surveyed road without a building survey gets none at all, rather than
-  // Lonavala's transplanted onto it.
   if(ROAD_RUNTIME&&!live)return null
-  const count=STARTS.length
+  return buildingsFrom({points:POINTS,starts:STARTS,counts:COUNTS,heights:HEIGHTS,kinds:KINDS},u)
+}
+
+/** The same mesh, from a survey handed in rather than loaded at startup. */
+export function buildingsFrom(data,u){
+  const {points:POINTS,starts:STARTS,counts:COUNTS,heights:HEIGHTS,kinds:KINDS}=data
+  const count=STARTS?.length||0
   if(!count)return null
 
   // The centreline, sampled every 20 m as [x,z,distance].

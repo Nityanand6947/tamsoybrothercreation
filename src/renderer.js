@@ -53,7 +53,8 @@ import {loadStella} from './stella.js'
 import {loadFunivia} from './funivia.js'
 import {loadBridges} from './bridges.js'
 import {emptyPiece} from './placeholder.js'
-import {buildBuildings} from './buildings.js'
+import {buildBuildings,buildingsFrom} from './buildings.js'
+import {ROAD_RUNTIME} from './road-source.js'
 import {loadBasin} from './basin.js'
 import {CHUNK,roadPoint,heading,curve,grade,bank,clamp,smooth,blend,forests,mix} from './route.js'
 
@@ -191,10 +192,12 @@ export class Renderer {
     this.riva=coast?new Riva(habitat,this.u,coast):emptyPiece('riva')
 
     // Real buildings from OpenStreetMap, in place of the villages that are
-    // modelled for the invented road. Built from a baked footprint table, so
-    // there is nothing to fetch and nothing to fail here.
+    // modelled for the invented road. The shipped road's are baked and here
+    // already; a surveyed road's arrive later, because waiting for Overpass
+    // before letting anyone drive was minutes of staring at a progress line.
     this.buildings=buildBuildings(this.u)
     if(this.buildings)this.scene.add(this.buildings.root)
+    this.#surveyBuildings()
     this.scene.add(this.riva.root,this.nature.root,ivy.root,sprigs.root,cascade.root,understory.root)
     this.shadowCamera=new T.OrthographicCamera(-55,55,33,-33,1,238)
     this.sunCache=new SunCache()
@@ -381,6 +384,26 @@ export class Renderer {
     u.brakePower.value=brake;u.lampsOn.value=light
     u.forest.value=blend(d,forests,76)
   }
+  /**
+   * Fetch this road's buildings in the background and put them in when they
+   * land. Nothing waits on it: a road with no buildings is still a road, and
+   * a survey that fails leaves the roadside empty rather than borrowed.
+   */
+  async #surveyBuildings(){
+    if(!ROAD_RUNTIME||this.buildings)return
+    try{
+      const {surveyCurrentRoad}=await import('./buildings-live.js')
+      const found=await surveyCurrentRoad()
+      if(!found||!found.count||this.disposed)return
+      const built=buildingsFrom(found,this.u)
+      if(!built)return
+      this.buildings=built
+      this.scene.add(built.root)
+    }catch(error){
+      console.warn('No buildings for this road:',error)
+    }
+  }
+
   // A second driver has the same bodywork and deformation mesh as the
   // local car. Both can select the same model: their paint, wheel frames,
   // glass and damage must still be independent. Reuse prepared geometry.

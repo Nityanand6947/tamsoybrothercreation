@@ -76,8 +76,17 @@ function split([south, west, north, east]) {
  * footprints land in the same coordinates as the carriageway.
  */
 export async function surveyBuildings(project, centre, onProgress = () => {}) {
+  // The centreline arrives at whatever spacing the caller had to hand, so
+  // measure it rather than assume: the bake passed one point per metre, the
+  // post-boot survey passes one every twenty.
+  let lengthM = 0
+  for (let i = 1; i < centre.length; i++) {
+    lengthM += Math.hypot(centre[i][0] - centre[i - 1][0], centre[i][1] - centre[i - 1][1])
+  }
+  const stride = Math.max(1, Math.floor(centre.length / 500))
+
   let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180
-  for (let i = 0; i < centre.length; i += 200) {
+  for (let i = 0; i < centre.length; i += stride) {
     const [lat, lon] = project.inverse(centre[i][0], centre[i][1])
     if (!Number.isFinite(lat)) continue
     minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat)
@@ -88,7 +97,7 @@ export async function surveyBuildings(project, centre, onProgress = () => {}) {
   // Bands across the route, so no single query is enormous. A long road gets
   // more of them: one band coming back at the cap means silent losses.
   const margin = 0.004
-  const rows = Math.max(4, Math.min(14, Math.round(centre.length / 6000) + 4))
+  const rows = Math.max(4, Math.min(16, Math.round(lengthM / 7000) + 3))
   const boxes = []
   for (let i = 0; i < rows; i++) {
     boxes.push([
@@ -239,4 +248,38 @@ export function loadBuildings() {
   } catch {
     return null
   }
+}
+
+/**
+ * Survey the road that is loaded right now.
+ *
+ * This used to run inside the bake, which meant several minutes of Overpass
+ * queries between choosing a road and driving it. The road does not need the
+ * buildings to exist, so it no longer waits for them: the drive starts, the
+ * survey runs behind it, and the buildings appear when they arrive. A result
+ * is kept for the session, so coming back to the same road is instant.
+ */
+export async function surveyCurrentRoad(onProgress) {
+  const already = loadBuildings()
+  if (already) return already
+
+  const [{ makeProjector }, route, source] = await Promise.all([
+    import('./path-geometry.js'), import('./route.js'), import('./road-source.js'),
+  ])
+  const origin = source.ROAD_ORIGIN
+  if (!origin) return null
+  const project = makeProjector(origin.lat, origin.lon)
+
+  // The centreline as the game draws it, every 20 m. Far enough apart to keep
+  // the nearest-point search cheap, close enough that 140 m either side means
+  // what it says.
+  const centre = []
+  for (let d = 0; d <= route.LENGTH; d += 20) {
+    const p = route.roadPoint(d)
+    centre.push([p.x, p.z])
+  }
+
+  const found = await surveyBuildings(project, centre, onProgress)
+  if (found && found.count) saveBuildings(found)
+  return found
 }
