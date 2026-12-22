@@ -107,9 +107,14 @@ export class Chart{
     }
     c.save()
     c.rotate(-a);c.scale(scale,scale);c.translate(-pos.x,-pos.z)
-    c.fillStyle='rgba(48,117,129,.65)'
-    c.fill(this.water)
-    c.lineWidth=1.21/scale;c.strokeStyle='#d5ebe981';c.stroke(this.water)
+    // Only the shipped road has a lake alongside it. The waterline here is
+    // just the first contour crossing, so filling everything left of it
+    // turns a dry ghat into a teal sea on the minimap.
+    if(!ROAD_RUNTIME){
+      c.fillStyle='rgba(48,117,129,.65)'
+      c.fill(this.water)
+      c.lineWidth=1.21/scale;c.strokeStyle='#d5ebe981';c.stroke(this.water)
+    }
     c.lineCap='butt'
     c.strokeStyle='#f6ecc832';c.lineWidth=.647/scale
     for(const {contour} of this.tiles.values())c.stroke(contour)
