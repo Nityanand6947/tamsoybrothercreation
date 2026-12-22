@@ -1,5 +1,5 @@
 import {Vector3, MathUtils} from 'three'
-import {ROAD_LENGTH, ROAD_HEADING, ROAD_ALTITUDE, ROAD_TUNNELS, ROAD_BRIDGES} from './road-data.js'
+import {ROAD_LENGTH, ROAD_HEADING, ROAD_ALTITUDE, ROAD_TUNNELS, ROAD_BRIDGES, ROAD_SECTIONS, ROAD_RUNTIME} from './road-source.js'
 export const {clamp,lerp}=MathUtils
 export const mix=lerp
 export const TAU=Math.PI*2
@@ -11,7 +11,9 @@ export const LENGTH=ROAD_LENGTH, STAGE=Math.round(ROAD_LENGTH/6), CHUNK=80, PAVE
 // Pawna lake is off this alignment and no longer appears; naming a stage
 // after somewhere the road does not go would be the one lie here.
 // Six real places, in the order the road passes them on the way down.
-export const sections=[
+// Six stages. A browser-baked road brings its own names; the shipped road
+// names the places the Bhor Ghat descent actually passes.
+export const sections=ROAD_SECTIONS||[
   {name:'Pawna Sarovar',label:'Pawna lakeside',start:0},
   {name:'Lonavala',label:'Lonavala',start:Math.round(ROAD_LENGTH/6)},
   {name:'Kune Van',label:'Kune falls',start:Math.round(ROAD_LENGTH*2/6)},
@@ -19,7 +21,7 @@ export const sections=[
   {name:'Bhor Ghat',label:'Bhor Ghat',start:Math.round(ROAD_LENGTH*4/6)},
   {name:'Khopoli',label:'Khopoli and the plain',start:Math.round(ROAD_LENGTH*5/6)}
 ]
-export const finishName='Konkan Tat'
+export const finishName=ROAD_RUNTIME?'Destination':'Konkan Tat'
 
 /**
  * Whether the hand-built set pieces belong on this road.
@@ -151,7 +153,12 @@ export function drift(d,l){
   return (.023+.287*smooth(-.223,.794,pile))*line*verge
 }
 export function terrainHeight(d,l){
-  if(l< -32){
+  // The shoreline below belongs to the SHIPPED road, which runs along a lake
+  // the whole way: past 166 m to the left it simply returns water level. On
+  // a road baked in the browser that floods the entire left-hand side -- the
+  // minimap for Lonavala to Khopoli came out half teal, a lake across the
+  // Western Ghats. A live road gets the ordinary land profile on both sides.
+  if(!ROAD_RUNTIME&&l< -32){
     // Continue the road section down to the actual water level. The old
     // profile resumed climbing offshore and was cut off at a constant
     // offset, leaving angular yellow wedges across the mouth of a bay.

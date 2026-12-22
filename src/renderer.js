@@ -52,6 +52,7 @@ import {Glance} from './glance.js'
 import {loadStella} from './stella.js'
 import {loadFunivia} from './funivia.js'
 import {loadBridges} from './bridges.js'
+import {emptyPiece} from './placeholder.js'
 import {loadBasin} from './basin.js'
 import {CHUNK,roadPoint,heading,curve,grade,bank,clamp,smooth,blend,forests,mix} from './route.js'
 
@@ -184,7 +185,9 @@ export class Renderer {
     this.nature.density=this.view.density
     this.u.sight.value=this.view.sight
     this.landscape.configure(this.view)
-    this.riva=new Riva(habitat,this.u,coast)
+    // readRiva returns null for a browser-baked road, which has no shore
+    // survey of its own.
+    this.riva=coast?new Riva(habitat,this.u,coast):emptyPiece('riva')
     this.scene.add(this.riva.root,this.nature.root,ivy.root,sprigs.root,cascade.root,understory.root)
     this.shadowCamera=new T.OrthographicCamera(-55,55,33,-33,1,238)
     this.sunCache=new SunCache()

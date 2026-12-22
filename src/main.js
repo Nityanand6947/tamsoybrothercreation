@@ -458,6 +458,11 @@ export class Ghat {
 }
 
 async function start(){
+  // Pick a road BEFORE anything is built. The renderer assembles the whole
+  // world from route.js at startup -- terrain survey, planting, signage --
+  // so a road cannot be swapped once that has happened.
+  const {roadAlreadyChosen,showStartScreen}=await import('./start-screen.js')
+  if(!roadAlreadyChosen())await showStartScreen()
   const release=showPlates(loader)
   try{const app=new Ghat();await app.prepare()}finally{release()}
 }

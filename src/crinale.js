@@ -3,7 +3,8 @@
 // Only elevation is stored; the route table provides x, z and heading.
 import * as T from 'three'
 import {binary} from './asset.js'
-import {sidePoint,LENGTH,clamp} from './route.js'
+import {sidePoint,LENGTH,clamp,terrainHeight} from './route.js'
+import {ROAD_RUNTIME} from './road-source.js'
 import {common} from './light.js'
 import {alpineSurface} from './alpine.js'
 
@@ -126,7 +127,33 @@ export class Crinale{
   }
 }
 export async function loadCrinale(u){
+  // A browser-baked road has no shipped survey: crinale.bin belongs to the
+  // road that was baked with it. Generate instead. terrainHeight is pure
+  // procedural noise over the road, which is exactly why tools/crinale.mjs
+  // can regenerate it offline -- the same call works here.
+  if(ROAD_RUNTIME)return new Crinale(u,surveyHere())
   const res=await binary('./models/crinale.bin')
   if(!res.ok)throw Error('Missing ridge elevations')
   return new Crinale(u,new Int16Array(await res.arrayBuffer()))
+}
+
+/**
+ * The ridge survey, computed rather than loaded.
+ *
+ * Same scaling as tools/crinale.mjs -- 32 steps per metre into an Int16 --
+ * so the shipped file and this produce identical numbers for the same road.
+ * On a 62 km road that is 158,000 samples, which costs a few hundred
+ * milliseconds once, during a load screen that is already waiting on
+ * textures.
+ */
+export function surveyHere(){
+  const data=new Int16Array(total)
+  let k=0
+  for(let d=lo;d<=hi;d+=pitch){
+    for(const x of offsets){
+      const y=terrainHeight(d,x)
+      data[k++]=Math.round(32*(Number.isFinite(y)?Math.max(-1000,Math.min(1000,y)):0))
+    }
+  }
+  return data
 }
