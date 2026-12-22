@@ -1,0 +1,25 @@
+GHAT · Bhor Sandhya
+===================
+
+A fork of STRADA — Passo Sera by Leon Lin (@LexnLin), used under the MIT
+licence. The renderer, physics, audio synthesis, cockpit and build tooling
+are theirs.
+
+    https://github.com/Leonxlnx/Strada
+    Fork point: 49c6e860c5370dbeac152e8b1a59f57cb88c219a
+    Full MIT notice: /LICENSE.txt
+
+What this fork changed: the road is real (OpenStreetMap geometry via OSRM,
+Lonavala down the Bhor Ghat), the elevation is real (AWS Terrain Tiles), the
+sun is computed from NOAA's solar position algorithm for the road's own
+coordinate and the actual instant, and the weather is live observations from
+Open-Meteo at that coordinate. The world is renamed to the Western Ghats.
+
+Data and attribution
+--------------------
+Road geometry      © OpenStreetMap contributors, ODbL — openstreetmap.org
+Routing            OSRM — project-osrm.org
+Elevation          AWS Terrain Tiles (SRTM / NED), open data
+Weather, timezone  Open-Meteo, CC BY 4.0 — open-meteo.com
+                   (the free tier is non-commercial)
+3D library         three.js, MIT
