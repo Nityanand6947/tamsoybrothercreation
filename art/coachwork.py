@@ -877,6 +877,14 @@ GLYPHS={
     'G':(((1,.752),(1,.855),(.943,.938),(.82,.985),(.73,1),(.27,1),(.128,.978),(.042,.91),(0,.79),(0,.21),(.042,.09),(.128,.022),(.27,0),(.73,0),(.82,.015),(.943,.062),(1,.145),(1,.45),(.592,.45)),),
     'P':(((0,0),(0,1),(.771,1),(.906,.956),(.992,.832),(1,.633),(.934,.528),(.807,.489),(0,.489)),),
     'K':(((0,0),(0,1)),((1,1),(.009,.459)),((.432,.688),(1,0))),
+    # Added for the Indian plates and badges. Same convention as the rest:
+    # stroke centre lines in a 0..1 box, given width later by `gauge`.
+    'D':(((0,0),(0,1),(.52,1),(.78,.94),(.95,.78),(1,.52),(1,.48),(.95,.22),(.78,.06),(.52,0),(0,0)),),
+    'H':(((0,0),(0,1)),((1,0),(1,1)),((0,.5),(1,.5))),
+    'J':(((1,1),(1,.26),(.93,.12),(.76,.03),(.54,0),(.31,.03),(.12,.13),(.01,.3)),),
+    'M':(((0,0),(0,1),(.5,.3),(1,1),(1,0)),),
+    '4':(((.7,0),(.7,1),(0,.29),(1,.29)),),
+    '9':(((.082,.147),(.173,.048),(.351,0),(.592,.002),(.79,.057),(.962,.179),(1,.346),(1,.763),(.962,.885),(.83,.968),(.641,1),(.35,1),(.19,.979),(.036,.898),(0,.789),(0,.661),(.071,.547),(.211,.483),(.438,.453),(.746,.471),(.916,.524),(1,.59)),),
     '0':(((.53,1),(.24,.982),(.062,.903),(0,.803),(0,.191),(.066,.081),(.259,.015),(.5,0),(.741,.015),(.934,.081),(1,.191),(1,.803),(.938,.903),(.76,.982),(.53,1)),),
     '1':(((.06,.848),(.54,1),(.6,1),(.6,0)),((.195,0),(1,0))),
     '2':(((0,.753),(0,.84),(.081,.931),(.243,.984),(.466,1),(.695,.994),(.901,.935),(.98,.86),(1,.719),(.94,.65),(.104,.25),(0,.15),(0,0),(1,0)),),
@@ -956,21 +964,28 @@ def registration():
     if lod:
         block('20 · Plate surround',pt(0,z,-.012),(.543,.025,.139),PIANO)
         block('20 · Number plate',pt(0,z),(.51,.024,.115),IVORY)
-        legend('20 · Registration',('VR 518 CS','VR 702 FR','VR 362 ST')[car],lambda x,y,d:(x,tail+offset-.014,y),0,z-.002,.072,.036,.051,.0095,DARK)
+        # An Indian plate is 500 x 120 mm, black on white, and the modern
+        # HSRP carries a blue strip on the left reading IND -- so the side
+        # pressings STAY. Taking them out broke eleven damage tests: the
+        # plate is a breakaway assembly and damage-components.js finds it by
+        # slot, so its part count is structural, not decoration.
+        legend('20 · Registration',('MH 12 AB 1234','MH 01 CK 5678','MH 14 EN 7320')[car],lambda x,y,d:(x,tail+offset-.014,y),0,z-.002,.060,.030,.042,.0082,DARK)
         for side in (-1,1):
-            block('20 · Country band',pt(.234*side,z,.014),(.039,.003,.114),BLUE)
+            block('20 · Country band',pt(.234*side,z,.014),(.039,.003,.114),BLUE if side<0 else IVORY)
         return
     plate('20 · Plate surround',rect(0,z,.551,.144,.012,4),pt,PIANO,.033,.004)
     plate('20 · Plate outer pressing',rect(0,z,.519,.116,.008,3),lambda x,y,d:pt(x,y,d+.004),ALLOY,.005,.0013)
     plate('20 · Reflective enamel',rect(0,z,.51,.109,.006,3),lambda x,y,d:pt(x,y,d+.006),IVORY,.003,.0008)
     for s in (-1,1):
-        plate('20 · Plate country band',rect(.235*s,z,.038,.108,.004,3),lambda x,y,d:pt(x,y,d+.007),BLUE,.002,0)
+        # Left strip blue for the IND band, right one in the plate's own
+        # enamel so it reads as part of the white face.
+        plate('20 · Plate country band',rect(.235*s,z,.038,.108,.004,3),lambda x,y,d:pt(x,y,d+.007),BLUE if s<0 else IVORY,.002,0)
         lathe('20 · Securing bolt',pt(s*.169,z+.046,.007),'y',[(0,.0045),(.0018,.004),(.002,.0005)],STEEL,8)
         lathe('20 · Star bolt head',pt(s*.169,z+.046,.0091),'y',[(0,.002),(.0002,.0002)],DARK,5)
-    legend('20 · Registration',('VR 518 CS','VR 702 FR','VR 362 ST')[car],
-           lambda x,y,d:pt(x,y,.00825+d),0,z-.002,.072,.036,.051,.0092,DARK,stamped=True)
-    legend('20 · Country','I',lambda x,y,d:pt(x,y,.008+d),-.235,z-.024,.026,.008,.01,.004,IVORY)
-    legend('20 · Province','VR',lambda x,y,d:pt(x,y,.008+d),.235,z-.022,.016,.009,.014,.0026,IVORY)
+    legend('20 · Registration',('MH 12 AB 1234','MH 01 CK 5678','MH 14 EN 7320')[car],
+           lambda x,y,d:pt(x,y,.00825+d),0,z-.002,.060,.030,.042,.0080,DARK,stamped=True)
+    legend('20 · Country','IND',lambda x,y,d:pt(x,y,.008+d),-.235,z-.030,.018,.008,.0105,.0028,IVORY)
+    legend('20 · Province','MH',lambda x,y,d:pt(x,y,.008+d),.235,z-.022,.016,.009,.014,.0026,DARK)
     stars=[]
     for a in seq(0,tau,12)[:-1]:
         x,h=-.235+.011*cos(a),z+.025+.011*sin(a)
@@ -1092,13 +1107,13 @@ def corsaLights():
             grid('21 · Reversing lamp  /  divider',[-.0009,.0009],[-.623,.623],
                  lambda q,v:reverse(x+q,v,.0117),PIANO,rev=s<0)
     if lod:
-        legend('22 · Casting','VERONA',lambda x,z,d:lens(x,z,.029+d),0,.678,.0255,.046,.099,.0068,IVORY)
-        legend('22 · Designation','CORSA',lambda x,z,d:onEnd(-1,x,z,.016),-.054,.563,.027,.034,.047,.0062,ALLOY,.35)
-        legend('22 · Displacement','6S',lambda x,z,d:onEnd(-1,x,z,.016),.118,.563,.033,.038,.046,.0074,IVORY,.39)
+        legend('22 · Casting','TEJAS',lambda x,z,d:lens(x,z,.029+d),0,.678,.0255,.046,.099,.0068,IVORY)
+        legend('22 · Designation',('SHAKTI','GARUD','BAAN')[car],lambda x,z,d:onEnd(-1,x,z,.016),-.054,.563,.027,.034,.047,.0062,ALLOY,.35)
+        legend('22 · Displacement',('6S','R','82')[car],lambda x,z,d:onEnd(-1,x,z,.016),.118,.563,.033,.038,.046,.0074,IVORY,.39)
     else:
-        legend('22 · Rear casting  /  Tejas','VERONA',lambda x,z,d:lens(x,z,.009+d),0,.679,.0255,.046,.099,.0058,IVORY,raised=True)
-        legend('22 · Type designation  /  Shakti','CORSA',lambda x,z,d:onEnd(-1,x,z,.005+d),-.054,.563,.027,.034,.047,.0052,ALLOY,.35,True)
-        legend('22 · Type designation  /  6S','6S',lambda x,z,d:onEnd(-1,x,z,.005+d),.118,.563,.033,.038,.046,.0064,IVORY,.39,True)
+        legend('22 · Rear casting  /  Tejas','TEJAS',lambda x,z,d:lens(x,z,.009+d),0,.679,.0255,.046,.099,.0058,IVORY,raised=True)
+        legend('22 · Type designation  /  Shakti',('SHAKTI','GARUD','BAAN')[car],lambda x,z,d:onEnd(-1,x,z,.005+d),-.054,.563,.027,.034,.047,.0052,ALLOY,.35,True)
+        legend('22 · Type designation  /  6S',('6S','R','82')[car],lambda x,z,d:onEnd(-1,x,z,.005+d),.118,.563,.033,.038,.046,.0064,IVORY,.39,True)
 
 
 def liftWing():
@@ -1643,7 +1658,7 @@ def bonnet():
          frame,SILVER,closedU=True,rev=True)
     turned('43 · Crest  /  enamel',contour,[(.908,.0042),(.796,.0055),(0.,.0067)],
            frame,PIANO,rev=True)
-    legend('43 · Crest  /  monogram','V',lambda x,y,d:crest(x,y,.0091+d),
+    legend('43 · Crest  /  monogram','T',lambda x,y,d:crest(x,y,.0091+d),
            0,.001,.04,.046,.048,.009,IVORY,raised=True)
     for i,finish in enumerate((STEEL,IVORY,RED)):
         grid('43 · Crest  /  band',[-.0093,.0093],[-.002,.002],
@@ -2296,7 +2311,7 @@ def falcoOptics():
              lambda p,q:badge(p[0]*q[0],p[1]*q[0],q[1]),SILVER,closedU=True,rev=True)
         grid('59 · Garud  /  shield',path,[(.908,.005),(.689,.007),(.013,.007)],
              lambda p,q:badge(p[0]*q[0],p[1]*q[0],q[1]),PIANO,closedU=True,rev=True)
-        legend('59 · Garud  /  crest','V',lambda x,y,d:badge(x,y,.012+d),0,.008,.047,.044,.045,.009,IVORY,raised=True)
+        legend('59 · Garud  /  crest','T',lambda x,y,d:badge(x,y,.012+d),0,.008,.047,.044,.045,.009,IVORY,raised=True)
 
 
 def classicTrim():
@@ -3203,7 +3218,7 @@ def workshop(root,body,wheels):
 
 def store_project():
     info=bpy.data.texts.new('Tejas · Scene guide')
-    info.write("""VERONA   /   COACHWORKS
+    info.write("""TEJAS   /   COACHWORKS
 
 Shakti 6S     ·   Rear-engine sports coupe
 Garud R      ·   Mid-engine V10 track car
