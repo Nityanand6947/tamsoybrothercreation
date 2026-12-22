@@ -18,6 +18,12 @@ import * as T from 'three'
 export function emptyPiece(name='placeholder'){
   const root=new T.Group()
   root.name='absent: '+name
+  // Hidden, and that is the whole point of it. The root is a real Group so
+  // that `basin.root.add(forte.root,wings.root,porto.root)` keeps working --
+  // which means the fort, the terraces and the harbour were being parented
+  // into it and drawn. Every surveyed road was driving across the harbour:
+  // that is the water under the car at Deoghar, in the middle of a town.
+  root.visible=false
   const base={root,group:root,object:root,visible:false,count:0,length:0}
   // Callable AND iterable, and every property of it is the same thing again.
   // Consumers do all of these to a set piece -- call `piece.update(dt)`,

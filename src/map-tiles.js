@@ -44,6 +44,11 @@ export function tile(z, x, y, onReady) {
   const wrapped = ((x % n) + n) % n
   const key = `${z}/${wrapped}/${y}`
 
+  // The tests drive the HUD in Node, where there is no Image constructor and
+  // no network worth using. A map without tiles still draws its route and its
+  // car; a module that throws takes the whole HUD down with it.
+  if (typeof Image === 'undefined') return null
+
   const hit = images.get(key)
   if (hit) return hit.complete && hit.naturalWidth ? hit : null
   if (failed.has(key) || pending.has(key) || pending.size > 10) return null

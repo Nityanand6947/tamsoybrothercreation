@@ -53,15 +53,23 @@ export class LightRig {
     let rain,wetness,cover
     if(realSky.weatherReady){
       rain=realSky.rain
-      // Upstream's `damp` is INVERTED: 1 is a dry road, falling as a wet one
-      // dries out. Feeding it a wetness directly leaves sunshine on a road
-      // that never stops looking soaked.
-      wetness=1-realSky.wetness
+      // `damp` is wetness, the plain way round: climate.js's 'Dry' mode sets
+      // it to 0, and the road shader reads `wet = damp`. I had it inverted
+      // here, so a dry road was sent damp = 1 and the whole world rendered
+      // soaking -- road and hillside alike became mirrors of the night sky.
+      // That is the water people kept finding their car parked on, on every
+      // surveyed road, at any altitude, nowhere near any lake.
+      wetness=realSky.wetness
       cover=realSky.cover
     }else({rain,wetness,cover}=climate(this.local,this.weather,d))
     u.rain.value=rain
     u.damp.value=wetness
-    u.rainCloud.value=cover
+    // rainCloud is upstream's STORM uniform: it thickens the aerial haze,
+    // and upstream only ever raised it during a scripted downpour. Feeding it
+    // cloud cover made a 99% overcast night at Deoghar into a thick fog that
+    // swallowed the road and everything beside it -- overcast is dark, not
+    // foggy. Rain drives it; cloud contributes a little, as cloud does.
+    u.rainCloud.value=Math.min(1,rain*.92+cover*.2)
 
     // The sun, computed rather than chosen. NOAA's algorithm makes elevation
     // and azimuth a pure function of the instant and the coordinate, so this
@@ -415,7 +423,13 @@ export function makeSky(u){
       void main(){
         vec3 d=normalize(vDir);
         vec3 c;
-        if(d.y<-.00001 && cameraPosition.y>0.)c=lake(d,cameraPosition);
+        // Everything below the horizon is Pawna lake, at y=0, out to the edge
+        // of the world. True on the shipped road, which runs along it. On a
+        // surveyed road it is an ocean at sea level that nothing on the map
+        // agrees with: at Deoghar the camera sits 150 m up in the middle of a
+        // town, and every ray past the terrain strip found open water. That is
+        // the sea the car kept appearing to be parked on.
+        if(alpineGate>.5 && d.y<-.00001 && cameraPosition.y>0.)c=lake(d,cameraPosition);
         else c=atmosphere(d);
         gl_FragColor=vec4(c,1.);
       }`,side:T.BackSide,depthWrite:false,depthTest:true,
