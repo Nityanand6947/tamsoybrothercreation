@@ -2,6 +2,7 @@ import {icon} from './icons.js'
 import {tyreMessage} from './casing.js'
 import {touchLayout,setTouch} from './touch.js'
 import {Chart} from './chart.js'
+import {LiveMap} from './live-map.js'
 import {timeToRepair} from './incident.js'
 import {clamp,sections,stageAt,STAGE,LENGTH,finishName,timeStr} from './route.js'
 import {realSky} from './real-sky.js'
@@ -76,6 +77,18 @@ export class HUD{
       `+touchLayout()
     this.chart=new Chart()
     this.drawMap=compass($('map'),this.chart)
+
+    // The minimap is drawn from the road's own geometry: good for the next
+    // corner, no use for "where am I". Clicking it opens the real map.
+    this.liveMap=new LiveMap()
+    const mapCanvas=$('map')
+    mapCanvas.style.cursor='pointer'
+    mapCanvas.title='Open the map'
+    mapCanvas.addEventListener('click',()=>this.liveMap.toggle(this.lastState))
+    addEventListener('keydown',(e)=>{
+      if(e.code==='KeyG'&&!e.repeat)this.liveMap.toggle(this.lastState)
+      else if(e.code==='Escape'&&this.liveMap.open){e.stopImmediatePropagation();this.liveMap.close()}
+    },true)
     this.redline=7850
     this.showTime=0;this.nextMap=0
     this.announce=''
@@ -113,6 +126,8 @@ export class HUD{
     if(this.showTime&&now>this.showTime){$('now').classList.remove('in');this.showTime=0}
   }
   update(s,now,fps){
+    this.lastState=s
+    if(this.liveMap?.open)this.liveMap.update(s)
     // The clock at the ROAD, not at the player, and the sun's real angle.
     // Without this on screen none of it is checkable from a screenshot.
     if(now-(this.realShown||0)>1000){
