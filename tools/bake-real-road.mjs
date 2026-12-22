@@ -22,23 +22,23 @@ import { ElevationSampler } from './harvest/ElevationSampler.js';
 
 /** Lonavala at the top, down the old highway through Bhor Ghat to the plain. */
 const WAYPOINTS = [
+  [73.4780, 18.6560], // Pawna Sarovar
   [73.4062, 18.7546], // Lonavala
   [73.3660, 18.7620], // Bhor Ghat, old highway
   [73.3434, 18.7857], // Khopoli
-  [73.3233, 18.9107], // on toward Karjat and the Konkan
+  [73.3233, 18.9107], // on toward Karjat and the Konkan plain
 ];
 
 /**
  * How much of it to keep.
  *
- * Not a preference -- a hard ceiling from upstream's ridge mesh, which
- * indexes its vertices with a Uint16Array. The survey is one row every 10 m
- * from -1590 to LENGTH+1590, 24 columns wide, so rows * 24 must stay under
- * 65,535. Their 24 km road comes to 65,256: tuned to just fit. 24 km is
- * therefore the longest road this engine can carry without widening that
- * index to 32 bits.
+ * This WAS a hard ceiling: the ridge mesh indexed its vertices with a
+ * Uint16Array, so rows * 24 columns had to stay under 65,535 and 24 km was
+ * the longest road the engine could carry. crinale.js now switches to 32-bit
+ * indices above that, so the limit is a default rather than a wall. Override
+ * with MAX_ROAD_M.
  */
-const MAX_LENGTH_M = 23920;
+const MAX_LENGTH_M = Number(process.env.MAX_ROAD_M || 23920);
 
 /** Matches route.js. Tables run from -PAD to LENGTH + PAD, one entry a metre. */
 const PAD = 1600;

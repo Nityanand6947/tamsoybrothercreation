@@ -10,13 +10,14 @@ export const LENGTH=ROAD_LENGTH, STAGE=Math.round(ROAD_LENGTH/6), CHUNK=80, PAVE
 // Six real places, in the order the road passes them going down the ghat.
 // Pawna lake is off this alignment and no longer appears; naming a stage
 // after somewhere the road does not go would be the one lie here.
+// Six real places, in the order the road passes them on the way down.
 export const sections=[
-  {name:'Lonavala',label:'Lonavala',start:0},
-  {name:'Kune Van',label:'Kune falls',start:Math.round(ROAD_LENGTH/6)},
-  {name:'Khandala',label:'Khandala',start:Math.round(ROAD_LENGTH*2/6)},
-  {name:'Bhor Ghat',label:'Bhor Ghat',start:Math.round(ROAD_LENGTH*3/6)},
-  {name:'Khopoli',label:'Khopoli town',start:Math.round(ROAD_LENGTH*4/6)},
-  {name:'Konkan Tat',label:'Konkan plain',start:Math.round(ROAD_LENGTH*5/6)}
+  {name:'Pawna Sarovar',label:'Pawna lakeside',start:0},
+  {name:'Lonavala',label:'Lonavala',start:Math.round(ROAD_LENGTH/6)},
+  {name:'Kune Van',label:'Kune falls',start:Math.round(ROAD_LENGTH*2/6)},
+  {name:'Khandala',label:'Khandala',start:Math.round(ROAD_LENGTH*3/6)},
+  {name:'Bhor Ghat',label:'Bhor Ghat',start:Math.round(ROAD_LENGTH*4/6)},
+  {name:'Khopoli',label:'Khopoli and the plain',start:Math.round(ROAD_LENGTH*5/6)}
 ]
 export const finishName='Konkan Tat'
 

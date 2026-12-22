@@ -83,9 +83,14 @@ export function crinaleMaterial(u){
 }
 export class Crinale{
   constructor(u,elev){
-    if(elev.length!==total||total>65535)throw Error('Missing mountain survey')
+    if(elev.length!==total)throw Error('Missing mountain survey')
     const pos=new Float32Array(3*total),station=new Float32Array(total)
-    const idx=new Uint16Array((rows-1)*step)
+    // 32-bit indices, not 16. The survey is one row every 10 m across 24
+    // columns, so a Uint16Array caps the road at about 24 km -- upstream's
+    // own route comes to 65,256 of a possible 65,535, tuned to just fit, and
+    // a real road of any length walks straight through it. WebGL 2 has
+    // OES_element_index_uint in core, which is already this game's floor.
+    const idx=total>65535?new Uint32Array((rows-1)*step):new Uint16Array((rows-1)*step)
     const p=new T.Vector3()
     for(let i=0,k=0,j=0;i<rows;i++){
       const d=lo+i*pitch
