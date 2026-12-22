@@ -1,4 +1,11 @@
 import {clamp,roadPoint,heading,LENGTH,STAGE,CHUNK} from './route.js'
+import {ROAD_ORIGIN} from './road-source.js'
+import {makeProjector} from './path-geometry.js'
+import {paintTiles} from './map-tiles.js'
+
+// Road-plane metres back to coordinates, so the corner map can fetch the
+// tiles for wherever the car actually is.
+const geo=makeProjector(ROAD_ORIGIN.lat,ROAD_ORIGIN.lon)
 
 const TAU=Math.PI*2
 const gold='#ffc353'
@@ -34,7 +41,14 @@ export function compass(canvas,chart){
   const bezel=c.createLinearGradient(22,0,153,196)
   bezel.addColorStop(0,'#fffdf4cb');bezel.addColorStop(.43,'#fffefa5d');bezel.addColorStop(1,'#e1e9ed48')
   let index,track
-  return (s,k)=>{
+  // A tile that arrives after the frame that asked for it needs a redraw, or
+  // the dial keeps whatever it had. That is invisible while driving, because
+  // the next frame comes anyway, and obvious when parked: the map stayed
+  // empty because nothing ever drew again.
+  let last=null
+  const repaint=()=>{if(last)draw(last[0],last[1])}
+  function draw(s,k){
+    last=[s,k]
     const d=s.d,pos=roadPoint(d,s.l),a=heading(d)+s.camYaw*.42
     const scale=.374-.093*clamp(Math.abs(s.vel)/66,0,1)
     const rc=Math.cos(a),rs=Math.sin(a)
@@ -53,7 +67,35 @@ export function compass(canvas,chart){
     c.beginPath();c.arc(100,100,95.2,0,TAU);c.clip()
     c.fillStyle=lens;c.fillRect(0,0,200,200)
     c.translate(100,125)
+    // A pale base under the tiles, so a tile still in flight reads as map
+    // rather than as a hole in the dial.
+    c.fillStyle='#e8e2d8';c.fillRect(-120,-145,240,240)
+
+    // The real map underneath: streets, buildings, water and woodland around
+    // the car, turned so the road ahead points up. The contour drawing that
+    // used to be the whole picture stays on top of it, faintly, because it
+    // comes from the road the car is actually on and the tiles do not.
+    let tiles=0
+    const [lat,lon]=geo.inverse(pos.x,pos.z)
+    if(Number.isFinite(lat)&&Number.isFinite(lon)){
+      c.save()
+      c.rotate(-a)
+      c.scale(scale,scale)
+      // The circle reaches ~254 m at rest; one zoom level finer when moving
+      // slowly, so the detail holds as the view zooms out with speed.
+      // No repaint callback: the HUD already redraws every frame, so a tile
+      // that lands between frames shows up on the next one.
+      tiles=paintTiles(c,lat,lon,17,110/scale,repaint)
+      c.restore()
+      // Just enough scrim to seat the route line and the car against the
+      // tiles. Any more and the map it is there to show stops being readable.
+      if(tiles){c.fillStyle='rgba(10,16,20,.14)';c.fillRect(-120,-145,240,240)}
+    }
+    // The contour drawing is the whole picture without tiles and a faint
+    // confirmation of the road's own shape with them.
+    c.globalAlpha=tiles?.26:1
     chart.paint(c,d,pos,a,scale)
+    c.globalAlpha=1
     c.save()
     c.rotate(-a);c.scale(scale,scale);c.translate(-pos.x,-pos.z)
     c.strokeStyle='#11191ed6';c.lineWidth=7.6/scale;c.stroke(track)
@@ -111,4 +153,5 @@ export function compass(canvas,chart){
     c.fillText('N',0,3.51)
     c.restore()
   }
+  return draw
 }

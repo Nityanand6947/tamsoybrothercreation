@@ -63,7 +63,7 @@ export class HUD{
         </div>
         <div id="fps" hidden></div>
       </div>
-      <div class="navigator"><canvas id="map" width="448" height="448" aria-label="Route ahead"></canvas></div>
+      <div class="navigator"><canvas id="map" width="448" height="448" aria-label="Route ahead"></canvas><span class="mapCredit">© OpenStreetMap</span></div>
       <div class="instruments">
         `+dial()+`
         <span id="gear">1</span>

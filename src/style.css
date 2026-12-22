@@ -125,6 +125,11 @@ kbd{font:450 1em/1 Bahnschrift,"Segoe UI",sans-serif;display:inline-flex;align-i
 .navigator,.instruments{position:absolute;aspect-ratio:1/1}
 .navigator{width:var(--map);height:var(--map);left:calc(var(--edge)*.87);bottom:calc(var(--bottom)*.83)}
 #map{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer}
+.mapCredit{
+  position:absolute;left:50%;bottom:-1.25em;transform:translateX(-50%);
+  font-size:.3em;letter-spacing:.06em;white-space:nowrap;
+  color:#ffffff8c;text-shadow:0 1px 3px #000a;
+}
 .instruments{width:1em;height:1em;bottom:calc(var(--bottom)*.52);right:calc(var(--edge)*.75);font-size:var(--dial);text-align:center;line-height:1;isolation:isolate}
 .instruments:before{content:"";position:absolute;inset:-15%;background:radial-gradient(circle,#080e14a6 0%,#0d131892 30%,#0e121763 45%,transparent 61%);z-index:-1}
 .rpm{position:absolute;inset:0;width:100%;height:100%;font-family:Bahnschrift,"Segoe UI",sans-serif}

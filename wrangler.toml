@@ -4,7 +4,7 @@
 # Private Drive. It is NOT deployed here: it needs a database and a host
 # secret, and solo play -- which is all this fork currently changes -- runs
 # entirely in the browser off these assets.
-name = "ghat-bhor-sandhya"
+name = "tamsoybrothercreation"
 compatibility_date = "2026-12-01"
 
 [assets]

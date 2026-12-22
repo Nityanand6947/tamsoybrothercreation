@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tamsoybrothercreation.tamsoy.workers.dev/sitemap.xml
