@@ -224,7 +224,7 @@ export class Menu {
       footer=done?'':backHint
     }
     if(this.page==='controls'){
-      const keys=[['Accelerate',['W','↑']],['Brake / Reverse',['S','↓']],['Steer',['A','D','←','→']],['Handbrake',['Space']],['Paddles down / up',['Z','X']],['Recover & repair',['R']],['Camera',['C']],['Look left / right',['Q','E']],['Look back',['B']],['Cruise',['V']],['Photo mode',['P']],['Toggle HUD',['H']],['Sound / Next song',['M','N']],['Fullscreen',['F']],['Pause',['Esc']]]
+      const keys=[['Accelerate',['W','↑']],['Brake / Reverse',['S','↓']],['Steer',['A','D','←','→']],['Handbrake',['Space']],['Paddles down / up',['Z','X']],['Recover & repair',['R']],['Camera',['C']],['Look left / right',['Q','E']],['Look back',['B']],['Cruise',['V']],['Photo mode',['P']],['Toggle HUD',['H']],['Sound / Next song',['K','N']],['Map',['M']],['Fullscreen',['F']],['Pause',['Esc']]]
       body='<div class="stack">'+stats(keys.map(([name,keys])=>[name,keys.map(v=>'<kbd>'+v+'</kbd>').join('')]))+'<div class="detail">Controller · Left stick to steer. Triggers for throttle and brake. Right stick to look around or pull it down to look back. LB and RB shift in Paddles mode. A for the handbrake, Y for camera, X for recovery and Menu to pause. In Photo mode, press C to cycle through three exterior views and four cabin views. Use F and G or LB and RB for aperture and focus.</div></div>'
       if(matchMedia('(pointer:coarse)').matches){
         const sliding=p.steering===0

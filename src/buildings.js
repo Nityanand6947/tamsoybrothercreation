@@ -4,6 +4,16 @@ import {ROAD_RUNTIME} from './road-source.js'
 import {terrainHeight,LENGTH,roadPoint,altitude} from './route.js'
 import {BUILDING_POINTS,BUILDING_STARTS,BUILDING_COUNTS,BUILDING_HEIGHTS,BUILDING_KINDS}
   from './building-data.js'
+import {loadBuildings} from './buildings-live.js'
+
+// The shipped road's buildings are baked; every other road's were surveyed
+// when it was chosen. Same shape either way, so nothing below cares which.
+const live=ROAD_RUNTIME?loadBuildings():null
+const POINTS=live?live.points:POINTS
+const STARTS=live?live.starts:STARTS
+const COUNTS=live?live.counts:COUNTS
+const HEIGHTS=live?live.heights:HEIGHTS
+const KINDS=live?live.kinds:KINDS
 
 /**
  * The buildings that are actually there.
@@ -75,10 +85,10 @@ export function buildBuildings(u){
   // Jharkhand: on the Patratu Valley drive they appeared as slabs hanging
   // over the valley, Lonavala's houses transplanted 1,500 km east.
   //
-  // A surveyed road gets no buildings until its own are fetched. An empty
-  // roadside is honest; someone else's town is not.
-  if(ROAD_RUNTIME)return null
-  const count=BUILDING_STARTS.length
+  // A surveyed road without a building survey gets none at all, rather than
+  // Lonavala's transplanted onto it.
+  if(ROAD_RUNTIME&&!live)return null
+  const count=STARTS.length
   if(!count)return null
 
   // The centreline, sampled every 20 m as [x,z,distance].
@@ -97,20 +107,20 @@ export function buildBuildings(u){
 
   let raised=0
   for(let b=0;b<count;b++){
-    const start=BUILDING_STARTS[b],n=BUILDING_COUNTS[b]
+    const start=STARTS[b],n=COUNTS[b]
     if(n<3)continue
     const ring=[]
     let cx=0,cz=0
     for(let i=0;i<n;i++){
-      const x=BUILDING_POINTS[2*(start+i)],z=BUILDING_POINTS[2*(start+i)+1]
+      const x=POINTS[2*(start+i)],z=POINTS[2*(start+i)+1]
       ring.push([x,z]);cx+=x;cz+=z
     }
     cx/=n;cz/=n
 
     const base=groundAt(cx,cz,samples)
     if(!Number.isFinite(base))continue
-    const top=base+BUILDING_HEIGHTS[b]
-    const wall=TINTS[BUILDING_KINDS[b]]||TINTS[0]
+    const top=base+HEIGHTS[b]
+    const wall=TINTS[KINDS[b]]||TINTS[0]
 
     for(let i=0;i<n;i++){
       const [ax,az]=ring[i]

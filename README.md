@@ -1,70 +1,141 @@
-# TAMSOY · Bhor Sandhya
+# TAMSOY
 
-Drive the Western Ghats — Lonavala at the top, down past Kune falls and
-Khandala, through the Bhor Ghat to Khopoli and out onto the Konkan plain.
-23.92 km of real road, under the real sun and the real weather.
+**[tamsoybrothercreation.tamsoy.workers.dev](https://tamsoybrothercreation.tamsoy.workers.dev)**
 
-> ### Attribution
+A driving game that builds its world out of a real road.
+
+Type two places, or pick one of the drives listed, and the game asks a routing
+server for the roads between them, offers you the choices, surveys the one you
+pick -- its shape, its gradients, its bridges and tunnels, the buildings along
+it -- and then you drive it. Under the sun where the sun actually is right now,
+in the weather that is actually falling there, on the clock at that road rather
+than the clock on your machine.
+
+It runs in a browser. There is nothing to install and no account.
+
+> ### A note on where this came from
 >
-> **This is a fork of [STRADA — Passo Sera](https://github.com/Leonxlnx/Strada)
-> by Leon Lin (`@LexnLin`), used under the MIT licence.** The renderer,
-> physics, audio synthesis, cockpit and build tooling are theirs. We have
-> renamed the world to the Western Ghats and are replacing its invented road,
-> sky and weather with real ones.
+> **TAMSOY is refined from [STRADA -- Passo Sera](https://github.com/Leonxlnx/Strada)
+> by Leon Lin (`@LexnLin`), used under the MIT licence.** The renderer, the
+> vehicle physics, the audio synthesis, the cockpit, the damage model and the
+> build tooling are that project's work, and they are the reason this one
+> exists at all. What has been done here is to take a world that was welded to
+> one invented road and teach it to accept a real one.
 >
-> Upstream fork point: `49c6e860c5370dbeac152e8b1a59f57cb88c219a`.
-> The original MIT notice is kept verbatim in [LICENSE](LICENSE), and
-> `git remote` keeps `upstream` pointed at their repository so fixes can be
-> pulled in.
->
-> **What is NOT yet ours:** the art. The village architecture, guardrails,
-> signage and lighthouse are still the original Italian alpine-to-coast set,
-> and the car still wears a European plate. Renaming changes the words, not
-> the models.
+> Fork point: `49c6e860c5370dbeac152e8b1a59f57cb88c219a`. The original MIT
+> notice is kept verbatim in [LICENSE.txt](public/LICENSE.txt), the `upstream`
+> remote still points at their repository, and
+> [ATTRIBUTION.txt](public/ATTRIBUTION.txt) records the detail.
 
-## What this fork is for
+---
 
-Upstream built one beautiful fictional road, by hand. The point of this fork
-is to drive **real** roads instead:
+## What it does
 
-| Goal | Upstream had | This fork has now |
-|---|---|---|
-| The road | A seeded procedural spline | ✅ OpenStreetMap geometry, Lonavala down Bhor Ghat, 23.92 km |
-| Elevation | 55 hand-placed control points | ✅ AWS Terrain Tiles, 627 m to 46 m |
-| The sun | Three fixed skies, azimuth a constant | ✅ NOAA solar position for this coordinate and instant |
-| Weather | Four scripted presets | ✅ Live Open-Meteo observations |
-| Time | None at all | ✅ The wall clock at the road, via its own IANA timezone |
-| Bridges and tunnels | Hand-placed on the invented road | ◐ Real spans from OSM tags; the viaduct models are still upstream's |
-| Terrain and shore | Surveyed to the invented road | ✅ Regenerated with upstream's own tools |
-| Set pieces | Lighthouse, fort, harbour, cable car | ❌ Off: each is modelled for an exact metre on the old road |
-| The art | Italian alpine to coast | ❌ Unchanged. Renaming moved the words, not the models |
+**Any road.** Pick a country, then a state, then either one of the drives
+listed there or any two place names you like. The route comes from OSRM over
+OpenStreetMap geometry; you are shown the alternatives with the roads they
+use, and you choose. The chosen line is resampled to one point per metre,
+smoothed the way a carriageway is smoothed, and given real elevation.
 
-The road is seven tables sampled every metre — heading, altitude, position,
-curvature, grade and bank — so substituting real geometry for the generated
-kind is a bounded change. The sky is not: upstream has no solar model at all,
-and that is the larger part of the work.
+Maharashtra and Jharkhand have drives picked for being worth the trip -- the
+Bhor Ghat, Tamhini, Malshej, Amboli, the Konkan coast, Patratu Valley,
+Netarhat. Those are a starting point, not a fence: the routing and geocoding
+services do not know the list exists, so a typed place name reaches any road
+on Earth.
 
-## First drive
+**Real sky.** The sun's position comes from the NOAA solar algorithm, for the
+road's own coordinate and the current instant -- no service involved, so it is
+right whether or not the network is. Weather and the road's timezone come from
+Open-Meteo. Until the weather arrives the road is dry and the clock runs on the
+road's own longitude, because inventing rain would be a lie and borrowing your
+machine's timezone would be a different one.
 
-Open the link above or double-click `play/Ghat.html` in the offline edition. A current desktop browser with WebGL 2, graphics acceleration and gzip decompression is recommended. The first launch loads the landscape and compiles shaders. The gallery of nine in-game photographs closes as soon as the first frame is ready.
+**Real buildings.** When a road is surveyed, the buildings beside it are
+surveyed with it, from OpenStreetMap: real footprints, and real heights where
+the data records them. Where a mirror will not answer, that stretch gets none
+-- an empty roadside rather than an invented one.
 
-Press **W** to set off. Browser audio starts with an input. Press **Esc** for **Change car**, **Route**, **Photo mode**, **Controls**, **Settings**, **Road race** and **Time trial**. Race and trial rules limit some actions after launch.
+**Two maps.** The dial in the corner shows the actual place, drawn from OSM
+raster tiles and turned so the road ahead points up. `M` opens the full map,
+which pans and zooms, with the route and your position on it.
+
+## Driving it
 
 | Key | Action |
 | --- | --- |
-| W / ↑ | Accelerate |
-| S / ↓ | Brake and reverse |
-| A D / ← → | Steer |
+| W / up | Accelerate |
+| S / down | Brake and reverse |
+| A D / left right | Steer |
 | Space | Handbrake |
 | Z / X | Shift down / up with Paddles selected |
 | C | Cycle chase, wide, hood, bumper and driver views |
 | Q / E / B | Look left, right or behind |
 | R | Recover and repair |
 | V | Engage or disengage cruise in free drive |
-| M / N | Toggle sound / change music |
+| M | Open or close the map |
+| K / N | Toggle sound / change music |
 | H / F | Toggle instruments / fullscreen |
 | P | Open or close Photo mode |
 | Esc | Pause or go back |
+
+## Running it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes `dist/`, and `npx wrangler deploy` puts it on
+Cloudflare. Needs a browser with WebGL 2 and graphics acceleration. The first
+launch loads the landscape and compiles shaders.
+
+## How it is put together
+
+The road is a set of arc-length tables sampled once per metre -- position,
+heading, grade, curvature, bank. Only **heading and altitude** are authored;
+everything else is derived from those two. That narrow seam is what makes a
+real road possible at all: survey a route into those two tables, and the rest
+of the world follows it.
+
+| | |
+|---|---|
+| `src/road-baker.js` | route, elevation and buildings into tables, in the browser |
+| `src/road-source.js` | which road is loaded -- the shipped one or a surveyed one |
+| `src/route.js` | the tables, and the terrain that hangs off them |
+| `src/buildings-live.js` | the building survey |
+| `src/live-map.js`, `src/map-tiles.js` | the two maps and the tiles they share |
+| `src/real-sky.js`, `src/solar.js` | sun, weather and local time |
+| `src/start-screen.js`, `src/regions.js` | choosing where to drive |
+| `tools/` | the bakers for the shipped road |
+
+## What is still the original's, and what is not real
+
+The art, mostly. The trees are European species, the distant skyline is a
+photograph of the Alps -- folded down to rock when you are not on the shipped
+road, which stops it reading as the Himalaya but does not make it right -- and
+the roadside architecture, guardrails and signage are Italian. Replacing them
+means new Blender work, and this README would rather say so than imply
+otherwise.
+
+The terrain either side of a surveyed road is procedural. Only the road itself
+is surveyed, so the ground beside it is inferred from the road's own altitude:
+plausible, and not the real hillside.
+
+The shipped Bhor Ghat road keeps its hand-built set pieces -- the lighthouse,
+the fort, the harbour, the cable car. Each is modelled to an exact metre on
+that road, so they stay off everywhere else.
+
+## Licence
+
+MIT, as upstream. Road geometry, buildings and map tiles are (c) OpenStreetMap
+contributors, [ODbL](https://www.openstreetmap.org/copyright). Weather by
+[Open-Meteo](https://open-meteo.com), routing by
+[OSRM](https://project-osrm.org), geocoding by
+[Nominatim](https://nominatim.openstreetmap.org).
+
+---
+
+## The rest of the controls, and everything else
 
 A standard gamepad uses the left stick for steering, triggers for braking and acceleration, the right stick for looking around, the bottom face button for the handbrake and the top face button for the camera. The two bumpers shift gears with Paddles enabled. On a touch screen, drag the steering wheel horizontally while pressing the accelerator with the other thumb. You can slide from the accelerator onto the brake without lifting. **Settings → Touch** switches between thumb steering and two buttons, swaps the pedal side and adjusts steering travel, size and visibility. Landscape orientation leaves more room for the road.
 

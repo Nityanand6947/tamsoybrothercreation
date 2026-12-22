@@ -319,3 +319,39 @@ export function clampGradient(elevation, stepM, maxGrade = 0.13) {
   }
   return out;
 }
+
+/** Signed area of a closed ring of [x, z] points. */
+export function shoelace(ring) {
+  let sum = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [ax, az] = ring[i];
+    const [bx, bz] = ring[(i + 1) % ring.length];
+    sum += ax * bz - bx * az;
+  }
+  return sum / 2;
+}
+
+/**
+ * Nearest point on a polyline of [x, z], for deciding whether a building is
+ * close enough to the road to be worth drawing and where along it it sits.
+ *
+ * A coarse pass every 25 points then a fine sweep around the winner: a
+ * 100 km road is 100,000 points and a town is thousands of buildings, so the
+ * straightforward search is tens of billions of comparisons.
+ */
+export function nearestOnPath(path, px, pz) {
+  const STRIDE = 25;
+  let best = 0, bestSq = Infinity;
+  for (let i = 0; i < path.length; i += STRIDE) {
+    const dx = path[i][0] - px, dz = path[i][1] - pz;
+    const sq = dx * dx + dz * dz;
+    if (sq < bestSq) { bestSq = sq; best = i; }
+  }
+  const lo = Math.max(0, best - STRIDE), hi = Math.min(path.length - 1, best + STRIDE);
+  for (let i = lo; i <= hi; i++) {
+    const dx = path[i][0] - px, dz = path[i][1] - pz;
+    const sq = dx * dx + dz * dz;
+    if (sq < bestSq) { bestSq = sq; best = i; }
+  }
+  return { index: best, distance: best, away: Math.sqrt(bestSq) };
+}

@@ -1,4 +1,5 @@
 import {makeProjector,resample} from './path-geometry.js'
+import {surveyBuildings,saveBuildings,clearBuildings} from './buildings-live.js'
 import {saveRoad} from './road-source.js'
 
 /**
@@ -126,6 +127,21 @@ export async function bakeRoad(option,name,onProgress=()=>{}){
   const stored=saveRoad({name,length,origin,heading:A,altitude:Y,
     tunnels:[],bridges:[],sections:sectionsFor(name,length)})
   if(!stored)throw Error('That road is too long for this browser to hold.')
+
+  // The buildings along it, from the same OpenStreetMap data. Surveyed on the
+  // shaped path, so they land in the carriageway's own coordinates. This is
+  // best-effort on purpose: if the mirrors will not answer, the road is still
+  // a road, and an empty roadside is honest where someone else's town is not.
+  clearBuildings()
+  onProgress('Looking for buildings',0.9)
+  try{
+    const found=await surveyBuildings(project,shaped.slice(0,last+1),
+      (f)=>onProgress('Looking for buildings',0.9+f*0.09))
+    if(found&&found.count)saveBuildings(found)
+  }catch(error){
+    console.warn('No buildings for this road:',error)
+  }
+
   onProgress('Ready',1)
   return {length,origin}
 }
